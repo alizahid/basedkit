@@ -9,6 +9,7 @@ import {
   type CSSProperties,
   type DragEvent,
   type ComponentProps as ReactComponentProps,
+  type ReactNode,
   type Ref,
   useEffect,
   useEffectEvent,
@@ -45,6 +46,7 @@ export type FileFieldProps = Omit<
   className?: string
   color?: ColorToken | 'gray'
   filesLabel?: string
+  icon?: ReactNode
   layout?: 'field' | 'zone'
   loading?: boolean
   locale?: string
@@ -112,7 +114,8 @@ function key(file: File) {
 // are the browser's own; this adds the drag states, checks dropped files
 // against `accept`, which browsers only apply to the picker, and against
 // `maxSize`, in bytes; the ones that fail go to `onReject`. it shows what was
-// picked: one file's name, or how many, with their size. with `multiple`,
+// picked: one file's name, or how many, with their size. `icon` replaces the
+// upload arrow. with `multiple`,
 // new files add to the ones already there. className and style go to the
 // dropzone, a flex container, and the ref is a handle that focuses the field;
 // everything else goes to the input. `layout` only
@@ -126,6 +129,7 @@ export function FileField({
   // ponytail: one template for every count. a function prop, if a locale's
   // plural forms matter
   filesLabel = '{count} files',
+  icon: glyph,
   layout = 'field',
   loading = false,
   locale,
@@ -330,7 +334,9 @@ export function FileField({
       {/* the spinner takes the icon's place and its space; its sizes are the
           icon's */}
       <Spinner loading={loading} size={scale}>
-        <UploadIcon {...stylex.props(icon.small, styles.icon)} />
+        <span {...stylex.props(styles.icon)}>
+          {glyph ?? <UploadIcon {...stylex.props(icon.small)} />}
+        </span>
       </Spinner>
 
       {files.length > 0 ? (
@@ -422,7 +428,9 @@ const hover =
 // ours: radix themes has no file field. the sizes and colours follow its
 // text field
 const styles = stylex.create({
+  // an `icon` is shown as it comes, at its own size
   icon: {
+    display: 'flex',
     flexShrink: 0,
   },
   // covers the dropzone, unseen: the click, the drop and the focus are its own
