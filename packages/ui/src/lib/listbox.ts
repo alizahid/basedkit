@@ -62,8 +62,11 @@ export const listbox = stylex.create({
     },
     cursor: 'default',
     display: 'flex',
-    height: 'var(--listbox-item-height)',
+    // a minimum, with the padding that centres one line in it: text that
+    // wraps makes the row taller and keeps the same room above and below
+    minHeight: 'var(--listbox-item-height)',
     outline: 'none',
+    paddingBlock: 'calc((var(--listbox-item-height) - 1lh) / 2)',
     // radix pads both sides by the indicator's width; the end only needs the
     // same margin as the separator
     paddingInlineEnd: 'var(--listbox-separator-margin)',
@@ -80,13 +83,15 @@ export const listbox = stylex.create({
     // stays a step smaller than the items at size 3. a menu doesn't set
     // these, and keeps the size it inherits
     fontSize: 'var(--listbox-label-font-size)',
-    height: 'var(--listbox-item-height)',
     lineHeight: 'var(--listbox-label-line-height)',
     // a label that comes straight after an item gets some room above it
     marginBlockStart: {
       ':is(:is([role="option"], [role^="menuitem"]) + *)':
         'calc(var(--ui-spacing) * 2)',
     },
+    // grows with wrapped text, as an item does
+    minHeight: 'var(--listbox-item-height)',
+    paddingBlock: 'calc((var(--listbox-item-height) - 1lh) / 2)',
     paddingInlineEnd: 'var(--listbox-separator-margin)',
     paddingInlineStart: 'var(--listbox-indicator-width)',
     userSelect: 'none',
