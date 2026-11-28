@@ -18,6 +18,16 @@ export const useFruits = () => ([
   { label: useText('combobox.strawberry'), value: 'strawberry' },
 ])
 
+export const useZones = () => ([
+  { label: useText('combobox.zone-gulf'), value: 'gulf' },
+  { label: useText('combobox.zone-pakistan'), value: 'pakistan' },
+  { label: useText('combobox.zone-turkmenistan'), value: 'turkmenistan' },
+  { label: useText('combobox.zone-samarkand'), value: 'samarkand' },
+  { label: useText('combobox.zone-tashkent'), value: 'tashkent' },
+  { label: useText('combobox.zone-aqtau'), value: 'aqtau' },
+  { label: useText('combobox.zone-atyrau'), value: 'atyrau' },
+])
+
 # <Text id="nav.combobox" />
 
 ## <Text id="common.examples" />
@@ -154,6 +164,20 @@ export const useFruits = () => ([
   <Combobox.Root items={useFruits()}>
     <Combobox.Trigger placeholder={useText('common.pick-a-fruit')} variant="soft" />
     <Combobox.Content empty={useText('combobox.no-fruits-found')} search={<Combobox.Search placeholder={useText('common.search')} />} />
+  </Combobox.Root>
+</Example>
+
+### <Text id="combobox.long-items" />
+
+<Example>
+  <Combobox.Root items={useZones()}>
+    <Combobox.Trigger placeholder={useText('combobox.pick-a-time-zone')} />
+    <Combobox.Content empty={useText('combobox.no-time-zones-found')} search={<Combobox.Search placeholder={useText('common.search')} />} />
+  </Combobox.Root>
+
+  <Combobox.Root items={useZones()}>
+    <Combobox.Input className="w-48" placeholder={useText('combobox.pick-a-time-zone')} />
+    <Combobox.Content empty={useText('combobox.no-time-zones-found')} />
   </Combobox.Root>
 </Example>
 
