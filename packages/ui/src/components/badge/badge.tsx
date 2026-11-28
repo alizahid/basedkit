@@ -74,7 +74,6 @@ const styles = stylex.create({
     backgroundColor: 'var(--badge-background)',
     boxShadow: 'var(--badge-shadow)',
     color: 'var(--badge-color)',
-    cursor: 'default',
     display: 'inline-flex',
     flexShrink: 0,
     fontWeight: '500',
@@ -89,6 +88,10 @@ const styles = stylex.create({
       [hasIcon]: 'var(--badge-padding-balanced)',
       default: 'calc(var(--badge-padding) + var(--badge-edge))',
     },
+    // no cursor of its own, so it keeps a parent's, a link's pointer for
+    // instance. text that can't be selected gets the arrow instead of the
+    // text cursor when no parent sets one
+    userSelect: 'none',
     whiteSpace: 'nowrap',
   },
 })
