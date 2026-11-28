@@ -1,0 +1,45 @@
+import { useText } from '@/components/text'
+import { title } from '@/intl/metadata'
+
+export const generateMetadata = title('focusable')
+
+export const useItems = () => ({
+  apple: useText('common.apple'),
+  banana: useText('common.banana'),
+  cherry: useText('common.cherry'),
+})
+
+# <Text id="nav.focusable" />
+
+<Text id="focusable.description" />
+
+## <Text id="common.examples" />
+
+### <Text id="common.basic" />
+
+<Example>
+  <FocusableDemo focus={useText('focusable.focus')} items={useItems()} label={useText('common.favourite-fruit')} />
+</Example>
+
+### <Text id="common.color" />
+
+<Example>
+  <FocusableDemo className="data-flashing:bg-(--red-a3)" focus={useText('focusable.focus')} items={useItems()} label={useText('common.favourite-fruit')} />
+  <FocusableDemo className="data-flashing:bg-(--green-a3)" focus={useText('focusable.focus')} items={useItems()} label={useText('common.favourite-fruit')} />
+</Example>
+
+### <Text id="common.radius" />
+
+<Example>
+  <FocusableDemo className="rounded-none" focus={useText('focusable.focus')} items={useItems()} label={useText('common.favourite-fruit')} />
+  <FocusableDemo className="rounded-2xl" focus={useText('focusable.focus')} items={useItems()} label={useText('common.favourite-fruit')} />
+</Example>
+
+### <Text id="focusable.padding" />
+
+<Example>
+  <FocusableDemo className="m-0 p-0" focus={useText('focusable.focus')} items={useItems()} label={useText('common.favourite-fruit')} />
+  <FocusableDemo className="-m-4 p-4" focus={useText('focusable.focus')} items={useItems()} label={useText('common.favourite-fruit')} />
+</Example>
+
+<Props page="focusable" />

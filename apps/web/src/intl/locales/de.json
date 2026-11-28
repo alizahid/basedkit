@@ -231,6 +231,11 @@
     "layout": "Layout",
     "pdfs-up-to-10-mb-each": "PDFs, jeweils bis zu 10 MB."
   },
+  "focusable": {
+    "description": "Gibt allem ein focus(), das eine Formularbibliothek aufrufen kann: Es scrollt sein Kind in den sichtbaren Bereich, fokussiert das erste Steuerelement darin und lässt dahinter kurz eine Tönung aufleuchten.",
+    "focus": "Fokussieren",
+    "padding": "Innenabstand"
+  },
   "header": {
     "close": "Schließen",
     "menu": "Menü",
@@ -300,6 +305,7 @@
     "drawer": "Drawer",
     "field": "Feld",
     "file-field": "Dateifeld",
+    "focusable": "Focusable",
     "hooks": "Hooks",
     "icon-button": "Icon-Button",
     "inset": "Inset",

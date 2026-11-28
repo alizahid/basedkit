@@ -231,6 +231,11 @@
     "layout": "Layout",
     "pdfs-up-to-10-mb-each": "PDFs, up to 10 MB each."
   },
+  "focusable": {
+    "description": "Gives anything a focus() for a form library to call: it scrolls its child into view, focuses the first control inside and flashes a tint behind it.",
+    "focus": "Focus",
+    "padding": "Padding"
+  },
   "header": {
     "close": "Close",
     "menu": "Menu",
@@ -300,6 +305,7 @@
     "drawer": "Drawer",
     "field": "Field",
     "file-field": "File Field",
+    "focusable": "Focusable",
     "hooks": "Hooks",
     "icon-button": "Icon Button",
     "inset": "Inset",

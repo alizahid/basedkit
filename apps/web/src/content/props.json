@@ -923,6 +923,22 @@
       ]
     }
   ],
+  "focusable": [
+    {
+      "name": "Focusable",
+      "props": [
+        {
+          "name": "children",
+          "required": true,
+          "type": "ReactElement"
+        },
+        {
+          "name": "ref",
+          "type": "Ref<FocusableHandle>"
+        }
+      ]
+    }
+  ],
   "icon-button": [
     {
       "name": "IconButton",

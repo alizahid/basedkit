@@ -8,6 +8,7 @@ import {
   Combobox,
   Field,
   FileField,
+  Focusable,
   NumberField,
   OTPField,
   RadioGroup,
@@ -404,27 +405,23 @@ export function ReactHookForm() {
 
       {row(
         'fruits',
-        'CheckboxGroup (ref on the first item)',
+        'CheckboxGroup (in a Focusable)',
         <Controller
           control={control}
           name="fruits"
           render={({ field }) => (
-            <CheckboxGroup.Root
-              onValueChange={field.onChange}
-              value={field.value}
-            >
-              {fruits.map((fruit, index) => (
-                <CheckboxGroup.Item
-                  key={fruit.value}
-                  // a group has no control of its own: the first box takes
-                  // the focus
-                  ref={index === 0 ? field.ref : undefined}
-                  value={fruit.value}
-                >
-                  {fruit.label}
-                </CheckboxGroup.Item>
-              ))}
-            </CheckboxGroup.Root>
+            <Focusable className="data-flashing:bg-(--red-a3)" ref={field.ref}>
+              <CheckboxGroup.Root
+                onValueChange={field.onChange}
+                value={field.value}
+              >
+                {fruits.map((fruit) => (
+                  <CheckboxGroup.Item key={fruit.value} value={fruit.value}>
+                    {fruit.label}
+                  </CheckboxGroup.Item>
+                ))}
+              </CheckboxGroup.Root>
+            </Focusable>
           )}
           rules={{
             validate: (value) => value.length > 0 || required,
