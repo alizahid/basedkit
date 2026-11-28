@@ -66,6 +66,7 @@ export function Toast({
             radius={radius}
             solid={variant === 'solid'}
             swipe={swipes[position]}
+            timeout={timeout}
           />
         </Component.Viewport>
       </Component.Portal>
@@ -97,21 +98,25 @@ type ListProps = {
   radius?: RadiusToken
   solid: boolean
   swipe: Array<Swipe>
+  timeout?: number
 }
 
-function List({ closeLabel, radius, solid, swipe }: ListProps) {
+function List({ closeLabel, radius, solid, swipe, timeout }: ListProps) {
   const { toasts } = Component.useToastManager()
 
   return toasts.map((item) => {
     const color = item.type ? colors[item.type] : undefined
     // a filled toast draws its own buttons, in its text color
     const filled = solid && Boolean(color)
+    // a toast that never times out is closed by whoever added it: it has no
+    // close button and can't be swiped away
+    const persistent = (item.timeout ?? timeout) === 0
 
     return (
       <Component.Root
         data-accent={color}
         key={item.id}
-        swipeDirection={swipe}
+        swipeDirection={persistent ? [] : swipe}
         toast={item}
         {...stylex.props(
           styles.main,
@@ -136,21 +141,32 @@ function List({ closeLabel, radius, solid, swipe }: ListProps) {
             />
           ) : null}
 
-          <Component.Close
-            aria-label={closeLabel}
-            render={
-              filled ? undefined : (
-                <IconButton color="gray" size="1" variant="ghost" />
-              )
-            }
-            {...stylex.props(filled && styles.button, filled && styles.close)}
-          >
-            <Cross2Icon {...stylex.props(icon.line)} />
-          </Component.Close>
+          {persistent ? null : <Close filled={filled} label={closeLabel} />}
         </Component.Content>
       </Component.Root>
     )
   })
+}
+
+type CloseProps = {
+  filled: boolean
+  label: string
+}
+
+function Close({ filled, label }: CloseProps) {
+  return (
+    <Component.Close
+      aria-label={label}
+      render={
+        filled ? undefined : (
+          <IconButton color="gray" size="1" variant="ghost" />
+        )
+      }
+      {...stylex.props(filled && styles.button, filled && styles.close)}
+    >
+      <Cross2Icon {...stylex.props(icon.line)} />
+    </Component.Close>
+  )
 }
 
 // stylex doesn't order these against each other, so they must not overlap
