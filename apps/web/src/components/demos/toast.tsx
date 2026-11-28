@@ -8,6 +8,7 @@ type Props = Options & {
   action?: string
   description?: string
   label: string
+  timeout?: number
   title: string
   type?: 'success' | 'error' | 'warning' | 'info'
 }
@@ -19,6 +20,7 @@ export function ToastDemo({
   description,
   label,
   position,
+  timeout,
   title,
   type,
   variant,
@@ -39,6 +41,7 @@ export function ToastDemo({
               }
             : undefined,
           description,
+          timeout,
           title,
           type,
         })

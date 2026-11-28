@@ -612,6 +612,7 @@
     "info": "Info",
     "message-deleted": "Nachricht gelöscht",
     "payment-received": "Zahlung erhalten",
+    "persistent": "Dauerhaft",
     "position": "Position",
     "promise": "Promise",
     "run-promise": "Promise ausführen",
