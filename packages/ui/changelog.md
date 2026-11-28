@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0 (2026-11-28)
+
+### Features
+
+* add an icon prop to FileField ([62584f6](https://github.com/alizahid/basedkit/commit/62584f693e606442008e62cccf7e0b51001bb3a3))
+* add Focusable ([f032245](https://github.com/alizahid/basedkit/commit/f032245afda28d0148667fa7ba5a9044d91b219a))
+* add InlineIcon ([d499955](https://github.com/alizahid/basedkit/commit/d499955a8dbf2d3c2db49a0da7538a7c52e1f2f7))
+* drop the close button from a toast that never times out ([d5b21e9](https://github.com/alizahid/basedkit/commit/d5b21e99b15418b3894b41b9238a0ea126a2f106))
+
+### Bug fixes
+
+* let a Badge keep its parent's cursor ([47633df](https://github.com/alizahid/basedkit/commit/47633df8455afcb1bf8cbe825733ac7b168de291))
+* let a list item grow when its text wraps ([336b97f](https://github.com/alizahid/basedkit/commit/336b97f179ee7daf31b5b989a31a1959e92b7b2c))
+
 ## 0.4.6 (2026-11-28)
 
 ### ⚠ Breaking changes
