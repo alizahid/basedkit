@@ -1,0 +1,86 @@
+import { CalendarDotsIcon, CheckCircleIcon, MagnifyingGlassIcon, SealCheckIcon } from '@phosphor-icons/react/ssr'
+
+import { useLocale } from 'next-intl'
+
+import { useText } from '@/components/text'
+import { title } from '@/intl/metadata'
+
+export const generateMetadata = title('inline-icon')
+
+# <Text id="nav.inline-icon" />
+
+<Text id="inline-icon.description" />
+
+## <Text id="inline-icon.supported-components" />
+
+<Text id="inline-icon.supported" />
+
+## <Text id="common.examples" />
+
+### <Text id="nav.button" />
+
+<Example>
+  <Button><InlineIcon><CheckCircleIcon weight="bold" /></InlineIcon><Text id="button.approve" /></Button>
+  <Button><CheckCircleIcon weight="bold" /><Text id="button.approve" /></Button>
+</Example>
+
+<Example>
+  <Button radius="full"><InlineIcon><CheckCircleIcon weight="bold" /></InlineIcon><Text id="button.approve" /></Button>
+  <Button radius="full"><CheckCircleIcon weight="bold" /><Text id="button.approve" /></Button>
+</Example>
+
+### <Text id="nav.badge" />
+
+<Example>
+  <Badge color="green" size="2"><InlineIcon><SealCheckIcon /></InlineIcon><Text id="badge.verified" /></Badge>
+  <Badge color="green" size="2"><SealCheckIcon /><Text id="badge.verified" /></Badge>
+</Example>
+
+<Example>
+  <Badge color="green" size="2" radius="full"><InlineIcon><SealCheckIcon /></InlineIcon><Text id="badge.verified" /></Badge>
+  <Badge color="green" size="2" radius="full"><SealCheckIcon /><Text id="badge.verified" /></Badge>
+</Example>
+
+### <Text id="nav.text-field" />
+
+<Example>
+  <TextField.Root className="w-64" placeholder={useText('common.search')}>
+    <TextField.Slot>
+      <InlineIcon><MagnifyingGlassIcon /></InlineIcon>
+    </TextField.Slot>
+  </TextField.Root>
+
+  <TextField.Root className="w-64" placeholder={useText('common.search')}>
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+  </TextField.Root>
+</Example>
+
+<Example>
+  <TextField.Root className="w-64" placeholder={useText('common.search')} radius="full">
+    <TextField.Slot>
+      <InlineIcon><MagnifyingGlassIcon /></InlineIcon>
+    </TextField.Slot>
+  </TextField.Root>
+
+  <TextField.Root className="w-64" placeholder={useText('common.search')} radius="full">
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+  </TextField.Root>
+</Example>
+
+### <Text id="nav.date-field" />
+
+<Example>
+  <DateField className="w-64" icon={<InlineIcon><CalendarDotsIcon /></InlineIcon>} locale={useLocale()} placeholder={useText('date-field.pick-a-date')} />
+  <DateField className="w-64" icon={<CalendarDotsIcon />} locale={useLocale()} placeholder={useText('date-field.pick-a-date')} />
+</Example>
+
+<Example>
+  <DateField className="w-64" icon={<InlineIcon><CalendarDotsIcon /></InlineIcon>} locale={useLocale()} placeholder={useText('date-field.pick-a-date')} radius="full" />
+  <DateField className="w-64" icon={<CalendarDotsIcon />} locale={useLocale()} placeholder={useText('date-field.pick-a-date')} radius="full" />
+</Example>
+
+<Props page="inline-icon" />

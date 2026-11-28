@@ -66,6 +66,32 @@ export const generateMetadata = title('text-field')
   </TextField.Root>
 </Example>
 
+### <Text id="common.inline-icon" />
+
+<Example>
+  <TextField.Root placeholder={useText('common.search')} size="1">
+    <TextField.Slot>
+      <InlineIcon><MagnifyingGlassIcon /></InlineIcon>
+    </TextField.Slot>
+  </TextField.Root>
+
+  <TextField.Root placeholder={useText('common.search')}>
+    <TextField.Slot>
+      <InlineIcon><MagnifyingGlassIcon /></InlineIcon>
+    </TextField.Slot>
+  </TextField.Root>
+
+  <TextField.Root placeholder={useText('common.email')} size="3" type="email" variant="soft">
+    <TextField.Slot>
+      <InlineIcon><EnvelopeSimpleIcon /></InlineIcon>
+    </TextField.Slot>
+
+    <TextField.Slot side="end">
+      <InlineIcon><XIcon /></InlineIcon>
+    </TextField.Slot>
+  </TextField.Root>
+</Example>
+
 ### <Text id="common.disabled" />
 
 <Example>

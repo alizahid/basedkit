@@ -67,4 +67,32 @@ export const generateMetadata = title('badge')
   <Badge className="ps-2.5" color="green" radius="full" size="3"><SealCheckIcon /><Text id="badge.verified" /></Badge>
 </Example>
 
+### <Text id="common.inline-icon" />
+
+<Example>
+  <Badge color="green"><InlineIcon><SealCheckIcon /></InlineIcon><Text id="badge.verified" /></Badge>
+  <Badge color="orange" radius="full"><InlineIcon><ClockIcon /></InlineIcon><Text id="badge.in-progress" /></Badge>
+  <Badge color="red"><InlineIcon><XCircleIcon /></InlineIcon><Text id="badge.rejected" /></Badge>
+  <Badge color="gray"><InlineIcon><PencilSimpleIcon /></InlineIcon><Text id="badge.draft" /></Badge>
+</Example>
+
+<Example>
+  <Badge color="green" radius="full" size="2" variant="solid"><InlineIcon><SealCheckIcon weight="fill" /></InlineIcon><Text id="badge.verified" /></Badge>
+  <Badge radius="full" size="2" variant="surface"><InlineIcon><TrendUpIcon /></InlineIcon><Text id="badge.trending" /></Badge>
+  <Badge color="gray" radius="full" size="2" variant="outline"><Text id="badge.docs" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
+  <Badge color="green" radius="full" size="3"><InlineIcon><SealCheckIcon /></InlineIcon><Text id="badge.verified" /></Badge>
+</Example>
+
+<Example>
+  <Badge color="gray"><Text id="badge.docs" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
+  <Badge color="gray" size="2"><Text id="badge.docs" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
+  <Badge color="gray" size="3"><Text id="badge.docs" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
+</Example>
+
+<Example>
+  <Badge radius="full"><Text id="badge.docs" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
+  <Badge radius="full" size="2" variant="surface"><Text id="badge.trending" /><InlineIcon><TrendUpIcon /></InlineIcon></Badge>
+  <Badge color="green" radius="full" size="3" variant="solid"><InlineIcon><SealCheckIcon weight="fill" /></InlineIcon><Text id="badge.verified" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
+</Example>
+
 <Props page="badge" />

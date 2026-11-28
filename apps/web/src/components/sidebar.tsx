@@ -1,5 +1,6 @@
 'use client'
 
+import { Badge } from 'basedkit'
 import { cn } from 'cn'
 import { useTranslations } from 'next-intl'
 import { Fragment, useEffect, useRef, useSyncExternalStore } from 'react'
@@ -13,10 +14,14 @@ type Props = {
   onNavigate?: () => void
 }
 
+// pages for components that may still change
+const preview = new Set<Page>(['inline-icon'])
+
 export function Sidebar({ sections, onNavigate }: Props) {
   const pathname = usePathname()
 
   const t = useTranslations('nav')
+  const header = useTranslations('header')
 
   const ref = useRef<HTMLElement>(null)
 
@@ -51,7 +56,7 @@ export function Sidebar({ sections, onNavigate }: Props) {
               <Link
                 aria-current={pathname === href ? 'page' : undefined}
                 className={cn(
-                  'mx-[calc(-6*var(--spacing)-1px)] flex h-8 items-center px-[calc(6*var(--spacing)+1px)] text-sm text-(--gray-12) ring-(--accent-a8) outline-none hover:bg-(--accent-a4) focus-visible:ring-2',
+                  'mx-[calc(-6*var(--spacing)-1px)] flex h-8 items-center justify-between gap-2 px-[calc(6*var(--spacing)+1px)] text-sm text-(--gray-12) ring-(--accent-a8) outline-none hover:bg-(--accent-a4) focus-visible:ring-2',
                   pathname === href && 'bg-(--accent-a5) font-medium',
                 )}
                 href={href}
@@ -59,6 +64,12 @@ export function Sidebar({ sections, onNavigate }: Props) {
                 onClick={onNavigate}
               >
                 {t(page)}
+
+                {preview.has(page) ? (
+                  <Badge color="amber" radius="full">
+                    {header('preview')}
+                  </Badge>
+                ) : null}
               </Link>
             )
           })}

@@ -863,6 +863,10 @@
           "type": "string"
         },
         {
+          "name": "icon",
+          "type": "ReactNode"
+        },
+        {
           "default": "'field'",
           "name": "layout",
           "type": "'field' | 'zone'"
@@ -973,6 +977,12 @@
           "type": "'solid' | 'soft' | 'surface' | 'outline' | 'ghost'"
         }
       ]
+    }
+  ],
+  "inline-icon": [
+    {
+      "name": "InlineIcon",
+      "props": []
     }
   ],
   "inset": [

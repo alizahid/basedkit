@@ -35,6 +35,7 @@
     "verified": "Verified"
   },
   "button": {
+    "approve": "Approve",
     "back": "Back",
     "button": "Button",
     "download": "Download",
@@ -137,6 +138,7 @@
     "high-contrast": "High contrast",
     "in-a-field": "In a field",
     "indeterminate": "Indeterminate",
+    "inline-icon": "Inline icon",
     "installation": "Installation",
     "installation-note": "This component is not part of the main entry. Install its dependencies and import it from its own path.",
     "loading": "Loading",
@@ -239,7 +241,8 @@
     "drop-images": "Drop images here or click to browse",
     "drop-pdfs": "Drop PDFs here or click to browse",
     "layout": "Layout",
-    "pdfs-up-to-10-mb-each": "PDFs, up to 10 MB each."
+    "pdfs-up-to-10-mb-each": "PDFs, up to 10 MB each.",
+    "with-an-icon": "With an icon"
   },
   "focusable": {
     "description": "Gives anything a focus() for a form library to call: it scrolls its child into view, focuses the first control inside and flashes a tint behind it.",
@@ -250,12 +253,18 @@
     "close": "Close",
     "menu": "Menu",
     "no-components-found": "No components found.",
+    "preview": "Preview",
     "search": "Search",
     "theme": "Toggle theme"
   },
   "icon-button": {
     "loading": "Loading",
     "search": "Search"
+  },
+  "inline-icon": {
+    "description": "An icon beside the text of a component, placed by the component's geometry instead of a hand-picked padding class. Its box is a line of the text tall and as wide, an icon sized in em fills it, and at an edge it sits as far from the side as from the top and the bottom.",
+    "supported": "Button and Badge place it, at either end or both. So do a TextField.Slot and the icon of a DateField. Placing it is always a choice: an icon without it is shown as it comes, at its own size. The one exception is Callout.Icon, which places its icon the same way by itself. Anywhere else it is only the box.",
+    "supported-components": "Supported components"
   },
   "inset": {
     "clip": "Clip",
@@ -318,6 +327,7 @@
     "focusable": "Focusable",
     "hooks": "Hooks",
     "icon-button": "Icon Button",
+    "inline-icon": "Inline Icon",
     "inset": "Inset",
     "kbd": "Kbd",
     "link": "Link",

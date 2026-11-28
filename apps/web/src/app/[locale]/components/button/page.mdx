@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ArrowRightIcon, CaretDownIcon, DownloadSimpleIcon } from '@phosphor-icons/react/ssr'
+import { ArrowLeftIcon, ArrowRightIcon, CaretDownIcon, CheckCircleIcon, DownloadSimpleIcon } from '@phosphor-icons/react/ssr'
 
 import { title } from '@/intl/metadata'
 
@@ -82,6 +82,26 @@ export const generateMetadata = title('button')
   <Button loading><ArrowLeftIcon className="-ms-0.5 rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
   <Button loading><Text id="button.next" /><ArrowRightIcon className="-me-0.5 rtl:-scale-x-100" weight="bold" /></Button>
   <Button loading><DownloadSimpleIcon className="-ms-0.5" weight="bold" /><Text id="button.download" /><CaretDownIcon className="-me-0.5" weight="bold" /></Button>
+</Example>
+
+### <Text id="common.inline-icon" />
+
+<Example>
+  <Button><InlineIcon><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon><Text id="button.back" /></Button>
+  <Button><Text id="button.next" /><InlineIcon><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon></Button>
+  <Button><InlineIcon><CheckCircleIcon weight="bold" /></InlineIcon><Text id="button.approve" /><InlineIcon><CaretDownIcon weight="bold" /></InlineIcon></Button>
+</Example>
+
+<Example>
+  <Button radius="full"><InlineIcon><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon><Text id="button.back" /></Button>
+  <Button radius="full"><Text id="button.next" /><InlineIcon><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon></Button>
+  <Button radius="full"><InlineIcon><CheckCircleIcon weight="bold" /></InlineIcon><Text id="button.approve" /><InlineIcon><CaretDownIcon weight="bold" /></InlineIcon></Button>
+</Example>
+
+<Example>
+  <Button radius="full" size="4" variant="soft"><InlineIcon><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon><Text id="button.back" /></Button>
+  <Button radius="full" size="4" variant="soft"><Text id="button.next" /><InlineIcon><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon></Button>
+  <Button radius="full" size="4" variant="soft"><InlineIcon><CheckCircleIcon weight="bold" /></InlineIcon><Text id="button.approve" /><InlineIcon><CaretDownIcon weight="bold" /></InlineIcon></Button>
 </Example>
 
 ### <Text id="common.disabled" />

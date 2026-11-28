@@ -35,6 +35,7 @@
     "verified": "Verifiziert"
   },
   "button": {
+    "approve": "Genehmigen",
     "back": "Zurück",
     "button": "Button",
     "download": "Herunterladen",
@@ -137,6 +138,7 @@
     "high-contrast": "Hoher Kontrast",
     "in-a-field": "In einem Feld",
     "indeterminate": "Unbestimmt",
+    "inline-icon": "Inline-Icon",
     "installation": "Installation",
     "installation-note": "Diese Komponente ist nicht Teil des Haupteinstiegs. Installiere ihre Abhängigkeiten und importiere sie über ihren eigenen Pfad.",
     "loading": "Laden",
@@ -239,7 +241,8 @@
     "drop-images": "Bilder hier ablegen oder klicken, um sie auszuwählen",
     "drop-pdfs": "PDFs hier ablegen oder klicken, um sie auszuwählen",
     "layout": "Layout",
-    "pdfs-up-to-10-mb-each": "PDFs, jeweils bis zu 10 MB."
+    "pdfs-up-to-10-mb-each": "PDFs, jeweils bis zu 10 MB.",
+    "with-an-icon": "Mit Symbol"
   },
   "focusable": {
     "description": "Gibt allem ein focus(), das eine Formularbibliothek aufrufen kann: Es scrollt sein Kind in den sichtbaren Bereich, fokussiert das erste Steuerelement darin und lässt dahinter kurz eine Tönung aufleuchten.",
@@ -250,12 +253,18 @@
     "close": "Schließen",
     "menu": "Menü",
     "no-components-found": "Keine Komponenten gefunden.",
+    "preview": "Vorschau",
     "search": "Suchen",
     "theme": "Design umschalten"
   },
   "icon-button": {
     "loading": "Laden",
     "search": "Suchen"
+  },
+  "inline-icon": {
+    "description": "Ein Icon neben dem Text einer Komponente, das durch deren Geometrie platziert wird statt durch eine von Hand gewählte Padding-Klasse. Seine Box ist so hoch und so breit wie eine Textzeile, ein in em bemessenes Icon füllt sie aus, und an einem Rand sitzt es so weit von der Seite entfernt wie von oben und unten.",
+    "supported": "Button und Badge platzieren es, an einem der Enden oder an beiden. Ebenso ein TextField.Slot und das Icon eines DateField. Es zu platzieren ist immer eine Entscheidung: Ein Icon ohne es wird so angezeigt, wie es kommt, in seiner eigenen Größe. Die einzige Ausnahme ist Callout.Icon, das sein Icon von sich aus auf dieselbe Weise platziert. Überall sonst ist es nur die Box.",
+    "supported-components": "Unterstützte Komponenten"
   },
   "inset": {
     "clip": "Beschnitt",
@@ -318,6 +327,7 @@
     "focusable": "Focusable",
     "hooks": "Hooks",
     "icon-button": "Icon-Button",
+    "inline-icon": "Inline-Icon",
     "inset": "Inset",
     "kbd": "Kbd",
     "link": "Link",

@@ -1,3 +1,4 @@
+import { FilePdfIcon, ImageIcon } from '@phosphor-icons/react/ssr'
 import { useLocale } from 'next-intl'
 
 import { useText } from '@/components/text'
@@ -26,6 +27,13 @@ export const generateMetadata = title('file-field')
 <Example>
   <FileField accept="image/*" className="w-80" locale={useLocale()} filesLabel={useText('file-field.count-files', { count: '{count}' })} multiple removeLabel={useText('common.remove')} placeholder={useText('file-field.drop-images')} />
   <FileField accept="application/pdf" className="w-80" locale={useLocale()} placeholder={useText('file-field.drop-a-pdf')} removeLabel={useText('common.remove')} />
+</Example>
+
+### <Text id="file-field.with-an-icon" />
+
+<Example>
+  <FileField accept="application/pdf" className="w-80" icon={<FilePdfIcon />} locale={useLocale()} removeLabel={useText('common.remove')} placeholder={useText('file-field.drop-a-pdf')} />
+  <FileField accept="image/*" className="w-80" icon={<ImageIcon />} layout="zone" locale={useLocale()} removeLabel={useText('common.remove')} placeholder={useText('file-field.drop-images')} />
 </Example>
 
 ### <Text id="common.variant" />
