@@ -46,6 +46,12 @@ const styles = stylex.create({
   icon: {
     color: 'var(--gray-a11)',
     flexShrink: 0,
+    // as far from the end as from the top and the bottom: the item's block
+    // padding and half a spacing unit, as the chevron is a step smaller than
+    // a line of the text, less its inline padding. Content sets its own, for
+    // its roomier rows
+    marginInlineEnd:
+      'var(--navigation-icon-edge, calc(var(--ui-spacing) * -1))',
     rotate: {
       ':is([data-popup-open])': 'var(--navigation-icon-open, 180deg)',
       default: 'var(--navigation-icon-rotate, 0deg)',

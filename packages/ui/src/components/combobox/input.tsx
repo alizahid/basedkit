@@ -129,7 +129,7 @@ export function Input({
 
         <Component.Trigger
           aria-label={openLabel}
-          {...stylex.props(input.action)}
+          {...stylex.props(input.action, input.edge)}
         >
           <ChevronDownIcon {...stylex.props(icon.small)} />
         </Component.Trigger>

@@ -61,7 +61,7 @@ export function Trigger({
 
       <Component.Icon
         render={<ChevronDownIcon />}
-        {...stylex.props(icon.small, trigger.icon)}
+        {...stylex.props(icon.small, trigger.icon, trigger.chevron)}
       />
     </Component.Trigger>
   )

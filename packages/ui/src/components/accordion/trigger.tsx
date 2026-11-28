@@ -47,6 +47,11 @@ const styles = stylex.create({
   icon: {
     color: 'var(--gray-a11)',
     flexShrink: 0,
+    // as far from the end as from the top and the bottom, where the trigger
+    // has inline padding. it is a step smaller than a line of the text. a
+    // trigger with none keeps it on the content's edge
+    marginInlineEnd:
+      'min(0px, calc(var(--accordion-padding-y) + var(--ui-spacing) / 2 - var(--accordion-padding-x)))',
     transform: {
       ':is([data-panel-open] > *)': 'rotate(180deg)',
       default: null,

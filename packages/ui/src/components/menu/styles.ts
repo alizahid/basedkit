@@ -12,8 +12,12 @@ const tinted = ':is([data-accent]:not([data-highlighted], [data-disabled]))'
 
 export const menu = stylex.create({
   // the chevron on a submenu trigger; flipped where text runs right to left
+  // as far from the item's end as from its top and bottom. it is a step
+  // smaller than a line of the text
   chevron: {
     color: 'var(--menu-chevron)',
+    marginInlineEnd:
+      'calc((var(--listbox-item-height) - 1lh + var(--ui-spacing)) / 2 - var(--listbox-separator-margin))',
     transform: {
       ':dir(rtl)': 'scaleX(-1)',
       default: null,

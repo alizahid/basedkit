@@ -55,6 +55,7 @@ const endDown = ':is([data-ending-style][data-activation-direction="down"])'
 const styles = stylex.create({
   main: {
     // links in here are roomier rows
+    '--navigation-icon-edge': 'calc(var(--ui-spacing) * -0.5)',
     '--navigation-item-justify': 'flex-start',
     '--navigation-item-padding':
       'calc(var(--ui-spacing) * 2) calc(var(--ui-spacing) * 3)',
