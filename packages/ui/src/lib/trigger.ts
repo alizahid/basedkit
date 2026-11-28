@@ -21,6 +21,12 @@ const hover =
 // ported from radix themes' select.css. the invalid state is ours, for Field. a ghost trigger is a standard
 // one with a transparent background, without radix's negative margins
 export const trigger = stylex.create({
+  // the chevron at the end moves in to sit as far from the edge as from the
+  // top and the bottom. it is a step smaller than a line of the text
+  chevron: {
+    marginInlineEnd:
+      'calc((var(--trigger-height) - 1lh + var(--ui-spacing)) / 2 - var(--trigger-padding))',
+  },
   icon: {
     color: 'var(--select-icon)',
     flexShrink: 0,
@@ -154,29 +160,35 @@ export const triggerVariants = stylex.create({
 export const triggerSizes = stylex.create({
   1: {
     '--outer-radius': 'var(--toolbar-inner-radius, var(--ui-radius-sm))',
+    '--trigger-height': 'calc(var(--ui-spacing) * 6)',
+    '--trigger-padding': 'calc(var(--ui-spacing) * 2)',
     borderRadius: 'var(--toolbar-inner-radius, var(--ui-radius-sm))',
     fontSize: 'var(--ui-text-xs)',
     gap: 'var(--ui-spacing)',
-    height: 'calc(var(--ui-spacing) * 6)',
+    height: 'var(--trigger-height)',
     lineHeight: 'var(--ui-text-xs--line-height)',
-    paddingInline: 'calc(var(--ui-spacing) * 2)',
+    paddingInline: 'var(--trigger-padding)',
   },
   2: {
     '--outer-radius': 'var(--toolbar-inner-radius, var(--ui-radius-sm))',
+    '--trigger-height': 'calc(var(--ui-spacing) * 8)',
+    '--trigger-padding': 'calc(var(--ui-spacing) * 3)',
     borderRadius: 'var(--toolbar-inner-radius, var(--ui-radius-sm))',
     fontSize: 'var(--ui-text-sm)',
     gap: 'calc(var(--ui-spacing) * 1.5)',
-    height: 'calc(var(--ui-spacing) * 8)',
+    height: 'var(--trigger-height)',
     lineHeight: 'var(--ui-text-sm--line-height)',
-    paddingInline: 'calc(var(--ui-spacing) * 3)',
+    paddingInline: 'var(--trigger-padding)',
   },
   3: {
     '--outer-radius': 'var(--toolbar-inner-radius, var(--ui-radius-md))',
+    '--trigger-height': 'calc(var(--ui-spacing) * 10)',
+    '--trigger-padding': 'calc(var(--ui-spacing) * 4)',
     borderRadius: 'var(--toolbar-inner-radius, var(--ui-radius-md))',
     fontSize: 'var(--ui-text-base)',
     gap: 'calc(var(--ui-spacing) * 2)',
-    height: 'calc(var(--ui-spacing) * 10)',
+    height: 'var(--trigger-height)',
     lineHeight: 'var(--ui-text-base--line-height)',
-    paddingInline: 'calc(var(--ui-spacing) * 4)',
+    paddingInline: 'var(--trigger-padding)',
   },
 })

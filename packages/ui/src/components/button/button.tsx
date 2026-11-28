@@ -79,11 +79,32 @@ const open = ':is([data-popup-open]:not([data-disabled]))'
 const hover = ':is(:hover:not(:active, [data-disabled], [data-popup-open]))'
 const active = ':is(:active:not([data-disabled], [data-popup-open]))'
 
+// an InlineIcon somewhere inside
+const hasIcon = ':has([data-inline-icon])'
+
 // ported from radix themes' base-button.css, with a pointer cursor and
 // without the classic variant. hover styles only apply where hovering is
 // possible, so they don't stick after a tap
 const styles = stylex.create({
   main: {
+    // a rounded end cuts into the corners, so the text beside one gets more
+    // room: none until the radius is half the pill's, then up to the fifth of
+    // it that a full pill takes (1 - pi / 4)
+    '--button-edge':
+      'calc(max(0px, min(var(--outer-radius), var(--button-height) / 2) - var(--button-height) / 4) * 0.4292)',
+    // with an InlineIcon the padding is halfway between the text's usual
+    // distance from the edge and the icon's: an icon is much closer to its
+    // edge, and the full padding across from it looks lopsided
+    '--button-padding-balanced':
+      'calc((var(--button-padding) + var(--button-edge) * 1.5 + (var(--button-height) - 1lh) / 2) / 2)',
+    // an InlineIcon moves out of that padding to sit as far from the edge as
+    // from the top and the bottom. in a rounded end it keeps half of the
+    // text's extra room: dead centre suits a round glyph, but leaves the
+    // corners of a square one against the curve. it moves out on both of its
+    // sides, as it can't tell which edge it is at, and the gap makes up for
+    // the side that faces the text
+    '--inline-icon-edge':
+      'calc(((var(--button-height) - 1lh) / 2 - var(--button-padding) - var(--button-edge) / 2) / 2)',
     // the spinner is fully opaque inside a disabled or loading button
     '--spinner-opacity': {
       [off]: '1',
@@ -138,6 +159,11 @@ const styles = stylex.create({
     display: 'inline-flex',
     flexShrink: 0,
     fontWeight: '500',
+    gap: {
+      [hasIcon]: 'calc(var(--button-gap) - var(--inline-icon-edge))',
+      default: 'var(--button-gap)',
+    },
+    height: 'var(--button-height)',
     justifyContent: 'center',
     // forced colors mode drops the ring's shadow and shows this instead
     outline: {
@@ -145,6 +171,10 @@ const styles = stylex.create({
       default: 'none',
     },
     outlineOffset: 'var(--button-outline-offset, -1px)',
+    paddingInline: {
+      [hasIcon]: 'var(--button-padding-balanced)',
+      default: 'calc(var(--button-padding) + var(--button-edge))',
+    },
     position: 'relative',
     textAlign: 'center',
     userSelect: 'none',
@@ -227,39 +257,39 @@ const contrast = stylex.create({
 // in a surface Toolbar the radius is the toolbar's, less half its padding
 const sizes = stylex.create({
   1: {
+    '--button-gap': 'var(--ui-spacing)',
+    '--button-height': 'calc(var(--ui-spacing) * 6)',
+    '--button-padding': 'calc(var(--ui-spacing) * 2)',
     '--outer-radius': 'var(--toolbar-inner-radius, var(--ui-radius-sm))',
     borderRadius: 'var(--toolbar-inner-radius, var(--ui-radius-sm))',
     fontSize: 'var(--ui-text-xs)',
-    gap: 'var(--ui-spacing)',
-    height: 'calc(var(--ui-spacing) * 6)',
     lineHeight: 'var(--ui-text-xs--line-height)',
-    paddingInline: 'calc(var(--ui-spacing) * 2)',
   },
   2: {
+    '--button-gap': 'calc(var(--ui-spacing) * 2)',
+    '--button-height': 'calc(var(--ui-spacing) * 8)',
+    '--button-padding': 'calc(var(--ui-spacing) * 3)',
     '--outer-radius': 'var(--toolbar-inner-radius, var(--ui-radius-sm))',
     borderRadius: 'var(--toolbar-inner-radius, var(--ui-radius-sm))',
     fontSize: 'var(--ui-text-sm)',
-    gap: 'calc(var(--ui-spacing) * 2)',
-    height: 'calc(var(--ui-spacing) * 8)',
     lineHeight: 'var(--ui-text-sm--line-height)',
-    paddingInline: 'calc(var(--ui-spacing) * 3)',
   },
   3: {
+    '--button-gap': 'calc(var(--ui-spacing) * 3)',
+    '--button-height': 'calc(var(--ui-spacing) * 10)',
+    '--button-padding': 'calc(var(--ui-spacing) * 4)',
     '--outer-radius': 'var(--toolbar-inner-radius, var(--ui-radius-md))',
     borderRadius: 'var(--toolbar-inner-radius, var(--ui-radius-md))',
     fontSize: 'var(--ui-text-base)',
-    gap: 'calc(var(--ui-spacing) * 3)',
-    height: 'calc(var(--ui-spacing) * 10)',
     lineHeight: 'var(--ui-text-base--line-height)',
-    paddingInline: 'calc(var(--ui-spacing) * 4)',
   },
   4: {
+    '--button-gap': 'calc(var(--ui-spacing) * 3)',
+    '--button-height': 'calc(var(--ui-spacing) * 12)',
+    '--button-padding': 'calc(var(--ui-spacing) * 6)',
     '--outer-radius': 'var(--toolbar-inner-radius, var(--ui-radius-lg))',
     borderRadius: 'var(--toolbar-inner-radius, var(--ui-radius-lg))',
     fontSize: 'var(--ui-text-lg)',
-    gap: 'calc(var(--ui-spacing) * 3)',
-    height: 'calc(var(--ui-spacing) * 12)',
     lineHeight: 'var(--ui-text-lg--line-height)',
-    paddingInline: 'calc(var(--ui-spacing) * 6)',
   },
 })

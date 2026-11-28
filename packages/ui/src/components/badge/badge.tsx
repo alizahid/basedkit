@@ -34,7 +34,6 @@ export function Badge({
           highContrast && contrast[variant],
           sizes[size],
           radius && radii[radius],
-          radius === 'full' && styles.full,
         ),
         className,
         style,
@@ -43,15 +42,34 @@ export function Badge({
   )
 }
 
+// an InlineIcon somewhere inside
+const hasIcon = ':has([data-inline-icon])'
+
 // ported from radix themes' badge.css, with a tighter gap and extra inline
-// padding on a pill. trimming the padding beside an icon is left to the
-// consumer's className
+// padding on a pill. an icon beside the text goes in an InlineIcon, which
+// works out its own place
 const styles = stylex.create({
-  // rounded ends cut into the corners, so a pill gets a little more room
-  full: {
-    paddingInline: 'calc(var(--badge-padding) + 2px)',
-  },
   main: {
+    // a rounded end cuts into the corners, so the text beside one gets more
+    // room: none until the radius is half the pill's, then up to the fifth of
+    // it that a full pill takes (1 - pi / 4). the pill's radius is half the
+    // badge's height
+    '--badge-edge':
+      'calc(max(0px, min(var(--outer-radius), var(--badge-pill)) - var(--badge-pill) / 2) * 0.4292)',
+    // with an InlineIcon the padding is halfway between the text's usual
+    // distance from the edge and the icon's: an icon is much closer to its
+    // edge, and the full padding across from it looks lopsided
+    '--badge-padding-balanced':
+      'calc((var(--badge-padding) + var(--badge-edge) * 1.5 + var(--badge-padding-block)) / 2)',
+    '--badge-pill': 'calc(0.5lh + var(--badge-padding-block))',
+    // an InlineIcon moves out of that padding to sit as far from the edge as
+    // from the top and the bottom. in a rounded end it keeps half of the
+    // text's extra room: dead centre suits a round glyph, but leaves the
+    // corners of a square one against the curve. it moves out on both of its
+    // sides, as it can't tell which edge it is at, and the gap makes up for
+    // the side that faces the text
+    '--inline-icon-edge':
+      'calc((var(--badge-padding-block) - var(--badge-padding) - var(--badge-edge) / 2) / 2)',
     alignItems: 'center',
     backgroundColor: 'var(--badge-background)',
     boxShadow: 'var(--badge-shadow)',
@@ -60,9 +78,17 @@ const styles = stylex.create({
     display: 'inline-flex',
     flexShrink: 0,
     fontWeight: '500',
+    gap: {
+      [hasIcon]: 'calc(var(--badge-gap) - var(--inline-icon-edge))',
+      default: 'var(--badge-gap)',
+    },
     // not stretched by a flex or grid parent
     height: 'fit-content',
-    paddingInline: 'var(--badge-padding)',
+    paddingBlock: 'var(--badge-padding-block)',
+    paddingInline: {
+      [hasIcon]: 'var(--badge-padding-balanced)',
+      default: 'calc(var(--badge-padding) + var(--badge-edge))',
+    },
     whiteSpace: 'nowrap',
   },
 })
@@ -111,27 +137,30 @@ const contrast = stylex.create({
 
 const sizes = stylex.create({
   1: {
+    '--badge-gap': 'var(--ui-spacing)',
     '--badge-padding': 'calc(var(--ui-spacing) * 1.5)',
+    '--badge-padding-block': 'calc(var(--ui-spacing) * 0.5)',
+    '--outer-radius': 'var(--ui-radius-xs)',
     borderRadius: 'var(--ui-radius-xs)',
     fontSize: 'var(--ui-text-xs)',
-    gap: 'var(--ui-spacing)',
     lineHeight: 'var(--ui-text-xs--line-height)',
-    paddingBlock: 'calc(var(--ui-spacing) * 0.5)',
   },
   2: {
+    '--badge-gap': 'var(--ui-spacing)',
     '--badge-padding': 'calc(var(--ui-spacing) * 2)',
+    '--badge-padding-block': 'var(--ui-spacing)',
+    '--outer-radius': 'var(--ui-radius-sm)',
     borderRadius: 'var(--ui-radius-sm)',
     fontSize: 'var(--ui-text-xs)',
-    gap: 'var(--ui-spacing)',
     lineHeight: 'var(--ui-text-xs--line-height)',
-    paddingBlock: 'var(--ui-spacing)',
   },
   3: {
+    '--badge-gap': 'calc(var(--ui-spacing) * 1.5)',
     '--badge-padding': 'calc(var(--ui-spacing) * 2.5)',
+    '--badge-padding-block': 'var(--ui-spacing)',
+    '--outer-radius': 'var(--ui-radius-sm)',
     borderRadius: 'var(--ui-radius-sm)',
     fontSize: 'var(--ui-text-sm)',
-    gap: 'calc(var(--ui-spacing) * 1.5)',
     lineHeight: 'var(--ui-text-sm--line-height)',
-    paddingBlock: 'var(--ui-spacing)',
   },
 })

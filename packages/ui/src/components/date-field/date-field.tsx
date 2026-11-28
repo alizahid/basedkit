@@ -268,7 +268,12 @@ export function DateField({
         ) : null}
 
         <ChevronDownIcon
-          {...stylex.props(icon.small, trigger.icon, styles.chevron)}
+          {...stylex.props(
+            icon.small,
+            trigger.icon,
+            trigger.chevron,
+            styles.chevron,
+          )}
         />
       </div>
 
@@ -343,7 +348,13 @@ const styles = stylex.create({
     width: 1,
   },
   // as tall as the line of text beside it, like the library's own icons
+  // the icon is shown as it comes. an InlineIcon around it moves in to sit as
+  // far from the field's edge as from its top and bottom. as in Button, it
+  // keeps half of the room a rounded end takes
   icon: {
+    '--inline-icon-end': '0px',
+    '--inline-icon-start':
+      'calc((var(--trigger-height) - 1lh) / 2 - var(--trigger-padding) + max(0px, min(var(--outer-radius), var(--trigger-height) / 2) - var(--trigger-height) / 4) * 0.2146)',
     display: 'flex',
     height: '1lh',
   },
