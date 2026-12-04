@@ -79,7 +79,6 @@ import { Text } from './components/text'
 const components: MDXComponents = {
   AsyncCombobox,
   Avatar,
-  a: Link,
   Badge,
   BaseProvider,
   Button,
