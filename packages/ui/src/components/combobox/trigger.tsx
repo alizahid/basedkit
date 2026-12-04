@@ -19,6 +19,7 @@ import { trigger, triggerSizes, triggerVariants } from '#lib/trigger.js'
 export type ComboboxTriggerProps = Omit<ComponentTriggerProps, 'children'> & {
   children?: ComboboxValueProps['children']
   className?: string
+  clearable?: boolean
   clearLabel?: string
   color?: ColorToken | 'gray'
   placeholder?: ReactNode
@@ -30,10 +31,12 @@ export type ComboboxTriggerProps = Omit<ComponentTriggerProps, 'children'> & {
 // a button that looks like Select.Trigger, for a combobox whose search input
 // lives inside the popup: use this in place of Combobox.Input, and pass
 // Combobox.Search to the content's `search`. a picked value can be cleared
-// with the cross, or with escape while the popup is shut
+// with the cross, or with escape while the popup is shut, unless `clearable`
+// is false: for a picker that always has a value
 export function Trigger({
   children,
   className,
+  clearable = true,
   clearLabel = 'Clear',
   color,
   placeholder,
@@ -82,21 +85,23 @@ export function Trigger({
       {/* a button can't hold another button, so this is a span. it is for the
           pointer, and keeps its presses from opening the popup. base ui only
           renders it while there is something to clear */}
-      <Component.Clear
-        aria-label={clearLabel}
-        data-clear=""
-        nativeButton={false}
-        onClick={(event) => {
-          event.stopPropagation()
-        }}
-        onMouseDown={(event) => {
-          event.stopPropagation()
-        }}
-        render={<span />}
-        {...stylex.props(input.action, trigger.icon)}
-      >
-        <CrossIcon {...stylex.props(icon.small)} />
-      </Component.Clear>
+      {clearable ? (
+        <Component.Clear
+          aria-label={clearLabel}
+          data-clear=""
+          nativeButton={false}
+          onClick={(event) => {
+            event.stopPropagation()
+          }}
+          onMouseDown={(event) => {
+            event.stopPropagation()
+          }}
+          render={<span />}
+          {...stylex.props(input.action, trigger.icon)}
+        >
+          <CrossIcon {...stylex.props(icon.small)} />
+        </Component.Clear>
+      ) : null}
 
       <Component.Icon
         render={<ChevronDownIcon />}

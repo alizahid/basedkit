@@ -526,6 +526,11 @@
           "type": "string"
         },
         {
+          "default": "true",
+          "name": "clearable",
+          "type": "boolean"
+        },
+        {
           "name": "color",
           "type": "ColorToken | 'gray'"
         },

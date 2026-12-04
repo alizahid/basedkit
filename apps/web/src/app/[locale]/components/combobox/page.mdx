@@ -167,6 +167,25 @@ export const useZones = () => ([
   </Combobox.Root>
 </Example>
 
+### <Text id="combobox.not-clearable" />
+
+<Example>
+  <Combobox.Root defaultValue={useFruits()[0]} items={useFruits()}>
+    <Combobox.Trigger placeholder={useText('common.pick-a-fruit')} />
+    <Combobox.Content empty={useText('combobox.no-fruits-found')} search={<Combobox.Search placeholder={useText('common.search')} />} />
+  </Combobox.Root>
+
+  <Combobox.Root defaultValue={useFruits()[0]} items={useFruits()}>
+    <Combobox.Trigger clearable={false} placeholder={useText('common.pick-a-fruit')} />
+    <Combobox.Content empty={useText('combobox.no-fruits-found')} search={<Combobox.Search placeholder={useText('common.search')} />} />
+  </Combobox.Root>
+
+  <Combobox.Root defaultValue={useFruits()[0]} items={useFruits()}>
+    <Combobox.Trigger clearable={false} placeholder={useText('common.pick-a-fruit')} variant="soft" />
+    <Combobox.Content empty={useText('combobox.no-fruits-found')} search={<Combobox.Search placeholder={useText('common.search')} />} />
+  </Combobox.Root>
+</Example>
+
 ### <Text id="combobox.long-items" />
 
 <Example>
