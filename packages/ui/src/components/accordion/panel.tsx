@@ -16,15 +16,21 @@ export type AccordionPanelProps = Omit<
 }
 
 // the content under a trigger. className and style go to the padded box
-// inside; the panel itself only animates its height
+// inside; the panel itself only animates its height. closed panels stay in
+// the dom as hidden="until-found", so find in page can open them
 export function Panel({
   children,
   className,
+  hiddenUntilFound = true,
   style,
   ...props
 }: AccordionPanelProps) {
   return (
-    <Component.Panel {...props} {...stylex.props(styles.main)}>
+    <Component.Panel
+      {...props}
+      hiddenUntilFound={hiddenUntilFound}
+      {...stylex.props(styles.main)}
+    >
       <div {...merge(stylex.props(styles.content), className, style)}>
         {children}
       </div>
