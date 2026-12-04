@@ -44,7 +44,7 @@ export function Trigger({
 
 const styles = stylex.create({
   icon: {
-    color: 'var(--gray-a11)',
+    color: 'var(--navigation-muted)',
     flexShrink: 0,
     // as far from the end as from the top and the bottom: the item's block
     // padding and half a spacing unit, as the chevron is a step smaller than

@@ -58,7 +58,7 @@ export function Link({
 
 const styles = stylex.create({
   description: {
-    color: 'var(--gray-a11)',
+    color: 'var(--navigation-muted)',
   },
   // the link fills it, so links in a grid row are as tall as each other
   main: {

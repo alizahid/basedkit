@@ -1256,6 +1256,14 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "name": "highContrast",
+          "type": "boolean"
+        },
+        {
+          "name": "radius",
+          "type": "'xs' | 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'"
+        },
+        {
           "name": "side",
           "type": "'bottom' | 'left' | 'right' | 'top' | 'inline-start' | 'inline-end'"
         },
@@ -1263,6 +1271,10 @@
           "default": "8",
           "name": "sideOffset",
           "type": "number | OffsetFunction"
+        },
+        {
+          "name": "variant",
+          "type": "'soft' | 'solid'"
         }
       ]
     },

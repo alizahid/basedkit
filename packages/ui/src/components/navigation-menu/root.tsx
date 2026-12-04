@@ -9,6 +9,7 @@ import * as stylex from '@stylexjs/stylex'
 import { type CSSProperties, use } from 'react'
 
 import { type ColorToken } from '#lib/colors.js'
+import { type RadiusToken } from '#lib/radii.js'
 import { merge } from '#lib/stylex.js'
 import { ThemeContext } from '#lib/theme.js'
 
@@ -24,7 +25,15 @@ export type NavigationMenuRootProps = Omit<
     // without one, the active link takes the theme's accent and the rest stay
     // gray
     color?: ColorToken | 'gray'
+    // the active item: darker text when soft, a darker fill when solid
+    highContrast?: boolean
+    // the corners of the items in the list. the rows in a popup follow the
+    // popup's corners instead
+    radius?: RadiusToken
     style?: CSSProperties
+    // the active item: tinted (soft, the default) or filled with the accent
+    // (solid). a submenu's root takes its parent's unless it sets one
+    variant?: 'soft' | 'solid'
   }
 
 // links for getting around a site, some of which open a popup of more links.
@@ -38,10 +47,13 @@ export function Root({
   children,
   className,
   color,
+  highContrast,
   orientation = 'horizontal',
+  radius,
   side,
   sideOffset = 8,
   style,
+  variant,
   ...props
 }: NavigationMenuRootProps) {
   const nested = use(ContentContext)
@@ -59,6 +71,9 @@ export function Root({
           styles.main,
           vertical && styles.vertical,
           color && styles.tinted,
+          variant && variants[variant],
+          highContrast && contrast[variant ?? 'soft'],
+          radius && radii[radius],
         ),
         className,
         style,
@@ -79,7 +94,12 @@ export function Root({
           <Component.Popup
             data-accent={color ?? theme.accent}
             data-gray={theme.gray}
-            {...stylex.props(styles.popup, color && styles.tinted)}
+            {...stylex.props(
+              styles.popup,
+              color && styles.tinted,
+              variant && variants[variant],
+              highContrast && contrast[variant ?? 'soft'],
+            )}
           >
             <Component.Viewport {...stylex.props(styles.viewport)} />
           </Component.Popup>
@@ -171,4 +191,44 @@ const styles = stylex.create({
     position: 'relative',
     width: '100%',
   },
+})
+
+// what an active item looks like, set on the root and the popup alike. soft
+// is also the items' fallback. the muted text (a trigger's chevron, a link's description) takes the item's
+// own color on a solid fill, where gray would be lost
+const variants = stylex.create({
+  soft: {
+    '--navigation-active': 'var(--accent-a3)',
+    '--navigation-active-color': 'var(--accent-a11)',
+    '--navigation-active-muted': 'var(--gray-a11)',
+  },
+  solid: {
+    '--navigation-active': 'var(--accent-9)',
+    '--navigation-active-color': 'var(--accent-contrast)',
+    '--navigation-active-muted': 'currentColor',
+  },
+})
+
+const contrast = stylex.create({
+  soft: {
+    '--navigation-active-color': 'var(--accent-12)',
+  },
+  solid: {
+    '--navigation-active': 'var(--accent-12)',
+    '--navigation-active-color': 'var(--accent-1)',
+  },
+})
+
+// biome-ignore assist/source/useSortedKeys: smallest to largest
+const radii = stylex.create({
+  xs: { '--navigation-item-radius': 'var(--ui-radius-xs)' },
+  sm: { '--navigation-item-radius': 'var(--ui-radius-sm)' },
+  md: { '--navigation-item-radius': 'var(--ui-radius-md)' },
+  lg: { '--navigation-item-radius': 'var(--ui-radius-lg)' },
+  xl: { '--navigation-item-radius': 'var(--ui-radius-xl)' },
+  '2xl': { '--navigation-item-radius': 'var(--ui-radius-2xl)' },
+  '3xl': { '--navigation-item-radius': 'var(--ui-radius-3xl)' },
+  '4xl': { '--navigation-item-radius': 'var(--ui-radius-4xl)' },
+  none: { '--navigation-item-radius': '0px' },
+  full: { '--navigation-item-radius': 'calc(infinity * 1px)' },
 })

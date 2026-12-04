@@ -2,7 +2,8 @@ import * as stylex from '@stylexjs/stylex'
 
 // stylex doesn't order these against each other, so they must not overlap
 const active = ':is([data-active])'
-const open = ':is([data-popup-open], [data-pressed])'
+// an active item keeps its own look while its popup is open
+const open = ':is([data-popup-open], [data-pressed]):not([data-active])'
 const hover =
   ':is(:hover:not([data-active], [data-popup-open], [data-pressed]))'
 
@@ -11,9 +12,14 @@ const hover =
 // row inside a popup. it grows to fill its li
 export const navigation = stylex.create({
   item: {
+    // the muted text inside: a trigger's chevron, a link's description
+    '--navigation-muted': {
+      [active]: 'var(--navigation-active-muted, var(--gray-a11))',
+      default: 'var(--gray-a11)',
+    },
     alignItems: 'center',
     backgroundColor: {
-      [active]: 'var(--accent-a3)',
+      [active]: 'var(--navigation-active, var(--accent-a3))',
       [hover]: {
         '@media (hover: hover)': 'var(--navigation-hover, var(--gray-a3))',
         default: null,
@@ -23,7 +29,7 @@ export const navigation = stylex.create({
     },
     borderRadius: 'var(--navigation-item-radius, var(--ui-radius-md))',
     color: {
-      [active]: 'var(--accent-a11)',
+      [active]: 'var(--navigation-active-color, var(--accent-a11))',
       default: 'var(--gray-12)',
     },
     cursor: 'pointer',

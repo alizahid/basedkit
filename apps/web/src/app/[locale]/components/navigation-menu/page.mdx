@@ -105,6 +105,175 @@ export const generateMetadata = title('navigation-menu')
   </NavigationMenu.Root>
 </Example>
 
+### <Text id="common.variant" />
+
+<Example orientation="vertical">
+  <NavigationMenu.Root aria-label={useText('navigation-menu.main')} variant="soft">
+    <NavigationMenu.List>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.overview" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="grid sm:w-110 sm:grid-cols-2">
+          <NavigationMenu.Link description={useText('navigation-menu.install-and-assemble-your-first-component')} active href="#"><Text id="navigation-menu.quick-start" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-how-we-build-accessible-components')} href="#"><Text id="navigation-menu.accessibility" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.see-whats-new-in-the-latest-versions')} href="#"><Text id="navigation-menu.releases" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-more-about-the-project')} href="#"><Text id="navigation-menu.about" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.handbook" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="sm:w-80">
+          <NavigationMenu.Link description={useText('navigation-menu.style-the-components-with-plain-css-or')} href="#"><Text id="navigation-menu.styling" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.animate-with-css-transitions-or-animations')} href="#"><Text id="navigation-menu.animation" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.replace-and-compose-parts-with-your-own')} href="#"><Text id="navigation-menu.composition" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Link active href="#">GitHub</NavigationMenu.Link>
+    </NavigationMenu.List>
+  </NavigationMenu.Root>
+  <NavigationMenu.Root aria-label={useText('navigation-menu.main')} variant="solid">
+    <NavigationMenu.List>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.overview" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="grid sm:w-110 sm:grid-cols-2">
+          <NavigationMenu.Link description={useText('navigation-menu.install-and-assemble-your-first-component')} active href="#"><Text id="navigation-menu.quick-start" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-how-we-build-accessible-components')} href="#"><Text id="navigation-menu.accessibility" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.see-whats-new-in-the-latest-versions')} href="#"><Text id="navigation-menu.releases" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-more-about-the-project')} href="#"><Text id="navigation-menu.about" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.handbook" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="sm:w-80">
+          <NavigationMenu.Link description={useText('navigation-menu.style-the-components-with-plain-css-or')} href="#"><Text id="navigation-menu.styling" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.animate-with-css-transitions-or-animations')} href="#"><Text id="navigation-menu.animation" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.replace-and-compose-parts-with-your-own')} href="#"><Text id="navigation-menu.composition" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Link active href="#">GitHub</NavigationMenu.Link>
+    </NavigationMenu.List>
+  </NavigationMenu.Root>
+</Example>
+
+### <Text id="common.high-contrast" />
+
+<Example orientation="vertical">
+  <NavigationMenu.Root aria-label={useText('navigation-menu.main')} highContrast variant="soft">
+    <NavigationMenu.List>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.overview" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="grid sm:w-110 sm:grid-cols-2">
+          <NavigationMenu.Link description={useText('navigation-menu.install-and-assemble-your-first-component')} active href="#"><Text id="navigation-menu.quick-start" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-how-we-build-accessible-components')} href="#"><Text id="navigation-menu.accessibility" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.see-whats-new-in-the-latest-versions')} href="#"><Text id="navigation-menu.releases" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-more-about-the-project')} href="#"><Text id="navigation-menu.about" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.handbook" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="sm:w-80">
+          <NavigationMenu.Link description={useText('navigation-menu.style-the-components-with-plain-css-or')} href="#"><Text id="navigation-menu.styling" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.animate-with-css-transitions-or-animations')} href="#"><Text id="navigation-menu.animation" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.replace-and-compose-parts-with-your-own')} href="#"><Text id="navigation-menu.composition" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Link active href="#">GitHub</NavigationMenu.Link>
+    </NavigationMenu.List>
+  </NavigationMenu.Root>
+  <NavigationMenu.Root aria-label={useText('navigation-menu.main')} highContrast variant="solid">
+    <NavigationMenu.List>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.overview" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="grid sm:w-110 sm:grid-cols-2">
+          <NavigationMenu.Link description={useText('navigation-menu.install-and-assemble-your-first-component')} active href="#"><Text id="navigation-menu.quick-start" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-how-we-build-accessible-components')} href="#"><Text id="navigation-menu.accessibility" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.see-whats-new-in-the-latest-versions')} href="#"><Text id="navigation-menu.releases" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-more-about-the-project')} href="#"><Text id="navigation-menu.about" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.handbook" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="sm:w-80">
+          <NavigationMenu.Link description={useText('navigation-menu.style-the-components-with-plain-css-or')} href="#"><Text id="navigation-menu.styling" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.animate-with-css-transitions-or-animations')} href="#"><Text id="navigation-menu.animation" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.replace-and-compose-parts-with-your-own')} href="#"><Text id="navigation-menu.composition" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Link active href="#">GitHub</NavigationMenu.Link>
+    </NavigationMenu.List>
+  </NavigationMenu.Root>
+</Example>
+
+### <Text id="common.radius" />
+
+<Example orientation="vertical">
+  <NavigationMenu.Root aria-label={useText('navigation-menu.main')} radius="none">
+    <NavigationMenu.List>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.overview" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="grid sm:w-110 sm:grid-cols-2">
+          <NavigationMenu.Link description={useText('navigation-menu.install-and-assemble-your-first-component')} active href="#"><Text id="navigation-menu.quick-start" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-how-we-build-accessible-components')} href="#"><Text id="navigation-menu.accessibility" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.see-whats-new-in-the-latest-versions')} href="#"><Text id="navigation-menu.releases" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-more-about-the-project')} href="#"><Text id="navigation-menu.about" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.handbook" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="sm:w-80">
+          <NavigationMenu.Link description={useText('navigation-menu.style-the-components-with-plain-css-or')} href="#"><Text id="navigation-menu.styling" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.animate-with-css-transitions-or-animations')} href="#"><Text id="navigation-menu.animation" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.replace-and-compose-parts-with-your-own')} href="#"><Text id="navigation-menu.composition" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Link active href="#">GitHub</NavigationMenu.Link>
+    </NavigationMenu.List>
+  </NavigationMenu.Root>
+  <NavigationMenu.Root aria-label={useText('navigation-menu.main')} radius="full">
+    <NavigationMenu.List>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.overview" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="grid sm:w-110 sm:grid-cols-2">
+          <NavigationMenu.Link description={useText('navigation-menu.install-and-assemble-your-first-component')} active href="#"><Text id="navigation-menu.quick-start" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-how-we-build-accessible-components')} href="#"><Text id="navigation-menu.accessibility" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.see-whats-new-in-the-latest-versions')} href="#"><Text id="navigation-menu.releases" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-more-about-the-project')} href="#"><Text id="navigation-menu.about" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.handbook" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="sm:w-80">
+          <NavigationMenu.Link description={useText('navigation-menu.style-the-components-with-plain-css-or')} href="#"><Text id="navigation-menu.styling" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.animate-with-css-transitions-or-animations')} href="#"><Text id="navigation-menu.animation" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.replace-and-compose-parts-with-your-own')} href="#"><Text id="navigation-menu.composition" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Link active href="#">GitHub</NavigationMenu.Link>
+    </NavigationMenu.List>
+  </NavigationMenu.Root>
+  <NavigationMenu.Root aria-label={useText('navigation-menu.main')} radius="full" variant="solid">
+    <NavigationMenu.List>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.overview" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="grid sm:w-110 sm:grid-cols-2">
+          <NavigationMenu.Link description={useText('navigation-menu.install-and-assemble-your-first-component')} active href="#"><Text id="navigation-menu.quick-start" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-how-we-build-accessible-components')} href="#"><Text id="navigation-menu.accessibility" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.see-whats-new-in-the-latest-versions')} href="#"><Text id="navigation-menu.releases" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.learn-more-about-the-project')} href="#"><Text id="navigation-menu.about" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Item>
+        <NavigationMenu.Trigger><Text id="navigation-menu.handbook" /></NavigationMenu.Trigger>
+        <NavigationMenu.Content className="sm:w-80">
+          <NavigationMenu.Link description={useText('navigation-menu.style-the-components-with-plain-css-or')} href="#"><Text id="navigation-menu.styling" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.animate-with-css-transitions-or-animations')} href="#"><Text id="navigation-menu.animation" /></NavigationMenu.Link>
+          <NavigationMenu.Link description={useText('navigation-menu.replace-and-compose-parts-with-your-own')} href="#"><Text id="navigation-menu.composition" /></NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Link active href="#">GitHub</NavigationMenu.Link>
+    </NavigationMenu.List>
+  </NavigationMenu.Root>
+</Example>
+
 ### <Text id="common.vertical" />
 
 <Example>
