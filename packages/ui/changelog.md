@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.1 (2026-12-04)
+
+### Features
+
+* clear a Combobox.Trigger with a cross or escape ([5d6e9e6](https://github.com/alizahid/basedkit/commit/5d6e9e67e01e7254505e676afb6db3d71bec1ba9))
+
+### Bug fixes
+
+* match the icons in fields to a trigger's ([36b7c0c](https://github.com/alizahid/basedkit/commit/36b7c0c9896c01392dccfda5f058a4f7bb679c42))
+* match the text inset of fields and dropdown triggers ([aa01be7](https://github.com/alizahid/basedkit/commit/aa01be76535777b9c210e506964a612cf621eaf3))
+
 ## 0.6.0 (2026-12-04)
 
 ### Features
