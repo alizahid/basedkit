@@ -2,7 +2,11 @@
 
 import { createContext, type ReactElement, type ReactNode } from 'react'
 
+import { type ColorToken } from '#lib/colors.js'
+
 export type CommandBarItem = {
+  // tints the row, red for a destructive action
+  color?: ColorToken | 'gray'
   disabled?: boolean
   icon?: ReactNode
   // more words to match what is typed against, besides the label

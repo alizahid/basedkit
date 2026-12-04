@@ -1,4 +1,4 @@
-import { BriefcaseIcon, CalendarDotsIcon, GearIcon, SquaresFourIcon, UsersIcon } from '@phosphor-icons/react/ssr'
+import { BriefcaseIcon, CalendarDotsIcon, GearIcon, SignOutIcon, SquaresFourIcon, UsersIcon } from '@phosphor-icons/react/ssr'
 
 import { useText } from '@/components/text'
 import { title } from '@/intl/metadata'
@@ -43,6 +43,20 @@ export const generateMetadata = title('command-bar')
         { icon: <GearIcon />, label: useText('command-bar.settings'), render: <a href="#" />, shortcut: <KbdGroup><Kbd size="1">⌘</Kbd><Kbd size="1">,</Kbd></KbdGroup> },
       ]}
       label={useText('command-bar.navigation')}
+    />
+    <CommandBar.Trigger render={<Button color="gray" variant="soft" />}><Text id="command-bar.open-command-bar" /></CommandBar.Trigger>
+  </CommandBar.Root>
+</Example>
+
+### <Text id="common.color" />
+
+<Example>
+  <CommandBar.Root empty={useText('command-bar.no-commands-found')} placeholder={useText('command-bar.type-a-command-or-search')}>
+    <CommandBar.Items
+      items={[
+        { icon: <GearIcon />, label: useText('command-bar.settings'), render: <a href="#" /> },
+        { color: 'red', icon: <SignOutIcon />, label: useText('command-bar.sign-out'), render: <a href="#" /> },
+      ]}
     />
     <CommandBar.Trigger render={<Button color="gray" variant="soft" />}><Text id="command-bar.open-command-bar" /></CommandBar.Trigger>
   </CommandBar.Root>

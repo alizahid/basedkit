@@ -113,7 +113,6 @@ export function Root({
                 {...stylex.props(
                   dialog.content,
                   ...listboxSize('2'),
-                  listboxVariants[variant],
                   styles.popup,
                 )}
               >
@@ -168,6 +167,7 @@ export function Root({
                           <Autocomplete.Collection>
                             {(item: CommandBarItem) => (
                               <Autocomplete.Item
+                                data-accent={item.color}
                                 disabled={item.disabled}
                                 key={item.label}
                                 onClick={() => {
@@ -179,6 +179,10 @@ export function Root({
                                 {...stylex.props(
                                   listbox.item,
                                   flush.row,
+                                  // on each row rather than the popup, as
+                                  // in Menu, so a row with its own `color`
+                                  // highlights in that color
+                                  listboxVariants[variant],
                                   styles.item,
                                 )}
                               >
@@ -247,7 +251,10 @@ const styles = stylex.create({
     // and an underline nobody sees
     '--link-color': 'currentColor',
     '--link-decoration': 'transparent',
+    // a `color` on an item tints its text
     color: {
+      ':is([data-accent]:not([data-highlighted], [data-disabled]))':
+        'var(--accent-a11)',
       ':is([data-disabled])': 'var(--gray-a8)',
       ':is([data-highlighted]:not([data-disabled]))':
         'var(--listbox-highlight-color)',
