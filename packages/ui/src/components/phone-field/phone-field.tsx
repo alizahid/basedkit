@@ -31,7 +31,7 @@ import { Root } from '#components/combobox/root.js'
 import { Search } from '#components/combobox/search.js'
 import { useRefs } from '#hooks/use-refs.js'
 import { type ColorToken } from '#lib/colors.js'
-import { ChevronDownIcon, icon } from '#lib/icons.js'
+import { CaretDownIcon, icon } from '#lib/icons.js'
 import { input, inputSizes, inputVariants } from '#lib/input.js'
 import { type RadiusToken, radii } from '#lib/radii.js'
 import { merge } from '#lib/stylex.js'
@@ -278,7 +278,7 @@ export function PhoneField({
             >
               <Flag country={state.country} />
 
-              <ChevronDownIcon {...stylex.props(icon.small)} />
+              <CaretDownIcon {...stylex.props(icon.small)} />
             </Component.Trigger>
 
             <Content

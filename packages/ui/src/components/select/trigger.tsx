@@ -9,7 +9,7 @@ import * as stylex from '@stylexjs/stylex'
 import { type CSSProperties, type ReactNode, use } from 'react'
 
 import { type ColorToken } from '#lib/colors.js'
-import { ChevronDownIcon, icon } from '#lib/icons.js'
+import { CaretDownIcon, icon } from '#lib/icons.js'
 import { type RadiusToken, radii } from '#lib/radii.js'
 import { SizeContext } from '#lib/size.js'
 import { merge } from '#lib/stylex.js'
@@ -63,7 +63,7 @@ export function Trigger({
       </Component.Value>
 
       <Component.Icon
-        render={<ChevronDownIcon />}
+        render={<CaretDownIcon />}
         {...stylex.props(icon.small, trigger.icon, trigger.chevron)}
       />
     </Component.Trigger>

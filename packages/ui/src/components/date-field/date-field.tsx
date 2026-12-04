@@ -15,7 +15,7 @@ import {
   type PopoverContentProps,
 } from '#components/popover/content.js'
 import { type ColorToken } from '#lib/colors.js'
-import { ChevronDownIcon, CrossIcon, icon } from '#lib/icons.js'
+import { CaretDownIcon, CrossIcon, icon } from '#lib/icons.js'
 import { input } from '#lib/input.js'
 import { type RadiusToken, radii } from '#lib/radii.js'
 import { merge } from '#lib/stylex.js'
@@ -267,7 +267,7 @@ export function DateField({
           </button>
         ) : null}
 
-        <ChevronDownIcon
+        <CaretDownIcon
           {...stylex.props(
             icon.small,
             trigger.icon,

@@ -7,7 +7,7 @@ import {
 import * as stylex from '@stylexjs/stylex'
 import { type CSSProperties, use } from 'react'
 
-import { ChevronRightIcon, icon } from '#lib/icons.js'
+import { CaretRightIcon, icon } from '#lib/icons.js'
 import { merge } from '#lib/stylex.js'
 
 import { MenuContext } from './context.js'
@@ -43,7 +43,7 @@ export function SubTrigger({
       {children}
 
       <div {...stylex.props(menu.shortcut)}>
-        <ChevronRightIcon {...stylex.props(icon.small, menu.chevron)} />
+        <CaretRightIcon {...stylex.props(icon.small, menu.chevron)} />
       </div>
     </Component.SubmenuTrigger>
   )

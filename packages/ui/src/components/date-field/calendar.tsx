@@ -6,7 +6,7 @@ import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { type Day, useLilius } from 'use-lilius'
 
 import { IconButton } from '#components/icon-button/icon-button.js'
-import { ChevronRightIcon, icon } from '#lib/icons.js'
+import { CaretLeftIcon, CaretRightIcon, icon } from '#lib/icons.js'
 
 export type CalendarMode = 'multiple' | 'range' | 'single'
 
@@ -121,7 +121,7 @@ export function Calendar({
           size="1"
           variant="ghost"
         >
-          <ChevronRightIcon {...stylex.props(icon.line, styles.previous)} />
+          <CaretLeftIcon {...stylex.props(icon.line, styles.flip)} />
         </IconButton>
 
         <span aria-live="polite" {...stylex.props(styles.month)}>
@@ -138,7 +138,7 @@ export function Calendar({
           size="1"
           variant="ghost"
         >
-          <ChevronRightIcon {...stylex.props(icon.line, styles.next)} />
+          <CaretRightIcon {...stylex.props(icon.line, styles.flip)} />
         </IconButton>
       </div>
 
@@ -345,6 +345,13 @@ const styles = stylex.create({
     outlineOffset: 2,
     width: 'calc(var(--ui-spacing) * 8)',
   },
+  // the previous and next carets swap sides where text runs right to left
+  flip: {
+    transform: {
+      ':dir(rtl)': 'scaleX(-1)',
+      default: null,
+    },
+  },
   header: {
     alignItems: 'center',
     display: 'flex',
@@ -364,20 +371,6 @@ const styles = stylex.create({
   },
   month: {
     fontWeight: '500',
-  },
-  // the chevron points right; it turns round for "next" where text runs
-  // right to left, and for "previous" everywhere else
-  next: {
-    transform: {
-      ':dir(rtl)': 'scaleX(-1)',
-      default: null,
-    },
-  },
-  previous: {
-    transform: {
-      ':dir(rtl)': 'none',
-      default: 'scaleX(-1)',
-    },
   },
   table: {
     borderCollapse: 'collapse',

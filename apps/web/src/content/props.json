@@ -1030,15 +1030,27 @@
   ],
   "lib": [
     {
+      "name": "CaretDownIcon",
+      "props": []
+    },
+    {
+      "name": "CaretLeftIcon",
+      "props": []
+    },
+    {
+      "name": "CaretRightIcon",
+      "props": []
+    },
+    {
+      "name": "CaretSortIcon",
+      "props": []
+    },
+    {
+      "name": "CaretUpIcon",
+      "props": []
+    },
+    {
       "name": "CheckIcon",
-      "props": []
-    },
-    {
-      "name": "ChevronDownIcon",
-      "props": []
-    },
-    {
-      "name": "ChevronRightIcon",
       "props": []
     },
     {

@@ -5,7 +5,7 @@ import {
 import * as stylex from '@stylexjs/stylex'
 import { type CSSProperties } from 'react'
 
-import { ChevronDownIcon, icon } from '#lib/icons.js'
+import { CaretDownIcon, icon } from '#lib/icons.js'
 import { merge } from '#lib/stylex.js'
 
 export type AccordionTriggerProps = Omit<
@@ -31,7 +31,7 @@ export function Trigger({
       >
         {children}
 
-        <ChevronDownIcon {...stylex.props(icon.small, styles.icon)} />
+        <CaretDownIcon {...stylex.props(icon.small, styles.icon)} />
       </Component.Trigger>
     </Component.Header>
   )

@@ -9,7 +9,7 @@ import * as stylex from '@stylexjs/stylex'
 import { type CSSProperties, use } from 'react'
 
 import { type ColorToken } from '#lib/colors.js'
-import { ChevronDownIcon, icon } from '#lib/icons.js'
+import { CaretDownIcon, CaretUpIcon, icon } from '#lib/icons.js'
 import { listbox, listboxSize, listboxVariants } from '#lib/listbox.js'
 import { panel } from '#lib/panel.js'
 import { SizeContext } from '#lib/size.js'
@@ -69,7 +69,7 @@ export function Content({
           <Component.ScrollUpArrow
             {...stylex.props(styles.arrow, styles.arrowUp)}
           >
-            <ChevronDownIcon {...stylex.props(icon.small, styles.flip)} />
+            <CaretUpIcon {...stylex.props(icon.small)} />
           </Component.ScrollUpArrow>
 
           <Component.List {...stylex.props(listbox.list)}>
@@ -79,7 +79,7 @@ export function Content({
           <Component.ScrollDownArrow
             {...stylex.props(styles.arrow, styles.arrowDown)}
           >
-            <ChevronDownIcon {...stylex.props(icon.small)} />
+            <CaretDownIcon {...stylex.props(icon.small)} />
           </Component.ScrollDownArrow>
         </Component.Popup>
       </Component.Positioner>
@@ -129,9 +129,6 @@ const styles = stylex.create({
     borderStartEndRadius: 'inherit',
     borderStartStartRadius: 'inherit',
     top: 0,
-  },
-  flip: {
-    transform: 'scaleY(-1)',
   },
   // a select with nothing to pick shows no popup, as in radix
   positioner: {

@@ -74,9 +74,12 @@ export type { RadiusToken } from './lib/radii.js'
 // icons
 
 export {
+  CaretDownIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  CaretSortIcon,
+  CaretUpIcon,
   CheckIcon,
-  ChevronDownIcon,
-  ChevronRightIcon,
   CrossIcon,
   MinusIcon,
   PlusIcon,

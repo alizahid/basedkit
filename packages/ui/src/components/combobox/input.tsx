@@ -9,7 +9,7 @@ import { type CSSProperties, use } from 'react'
 
 import { chipSizes, chips, chipVariants } from '#lib/chips.js'
 import { type ColorToken } from '#lib/colors.js'
-import { ChevronDownIcon, CrossIcon, icon } from '#lib/icons.js'
+import { CaretDownIcon, CrossIcon, icon } from '#lib/icons.js'
 import { input, inputSizes, inputVariants } from '#lib/input.js'
 import { type RadiusToken, radii } from '#lib/radii.js'
 import { SizeContext } from '#lib/size.js'
@@ -136,7 +136,7 @@ export function Input({
           aria-label={openLabel}
           {...stylex.props(input.action, input.edge)}
         >
-          <ChevronDownIcon {...stylex.props(icon.small)} />
+          <CaretDownIcon {...stylex.props(icon.small)} />
         </Component.Trigger>
       </div>
     </Component.InputGroup>
