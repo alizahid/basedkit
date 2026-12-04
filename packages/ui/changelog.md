@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.2 (2026-12-04)
+
+### Features
+
+* add clearable to Combobox.Trigger ([ec7a2dc](https://github.com/alizahid/basedkit/commit/ec7a2dc0d25b7735e2d126eb3d8afa1d34c95b38))
+
 ## 0.6.1 (2026-12-04)
 
 ### Features
