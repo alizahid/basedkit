@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 (2026-12-04)
+
+### Features
+
+* export the icons, with Cross2 renamed to Cross ([60ded41](https://github.com/alizahid/basedkit/commit/60ded41d0b89e802454b5ff5a7d1e4a13ee1efe5))
+
 ## 0.5.0 (2026-11-28)
 
 ### Features
