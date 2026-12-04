@@ -59,8 +59,10 @@ const styles = stylex.create({
     '--navigation-item-justify': 'flex-start',
     '--navigation-item-padding':
       'calc(var(--ui-spacing) * 2) calc(var(--ui-spacing) * 3)',
-    // the popup's radius less half the padding around the links
-    '--navigation-item-radius': 'calc(var(--ui-radius-xl) - var(--ui-spacing))',
+    // the rows share the popup's corner centre: its radius less the padding,
+    // and never under half its radius. the popup has no border, only a shadow
+    '--navigation-item-radius':
+      'max(calc(var(--ui-radius-xl) - var(--ui-spacing) * 2), calc(var(--ui-radius-xl) / 2))',
     '--navigation-item-width': '100%',
     height: '100%',
     maxHeight: 'var(--available-height)',

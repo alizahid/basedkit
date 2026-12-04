@@ -85,7 +85,10 @@ const styles = stylex.create({
     },
     '::before': {
       backgroundColor: 'var(--segmented-control-fill)',
-      borderRadius: 'inherit',
+      // shares the root's corner centre: its radius less the inset, and never
+      // under half its radius
+      borderRadius:
+        'max(calc(var(--outer-radius) - var(--segmented-control-inset)), calc(var(--outer-radius) / 2))',
       boxShadow: 'var(--segmented-control-ring)',
       content: '""',
       inset: 'var(--segmented-control-inset)',
@@ -151,6 +154,7 @@ const styles = stylex.create({
 
 const sizes = stylex.create({
   1: {
+    '--outer-radius': 'var(--ui-radius-sm)',
     '--segmented-control-gap': 'var(--ui-spacing)',
     '--segmented-control-padding': 'calc(var(--ui-spacing) * 3)',
     borderRadius: 'var(--ui-radius-sm)',
@@ -159,6 +163,7 @@ const sizes = stylex.create({
     lineHeight: 'var(--ui-text-xs--line-height)',
   },
   2: {
+    '--outer-radius': 'var(--ui-radius-sm)',
     '--segmented-control-gap': 'calc(var(--ui-spacing) * 2)',
     '--segmented-control-padding': 'calc(var(--ui-spacing) * 4)',
     borderRadius: 'var(--ui-radius-sm)',
@@ -167,6 +172,7 @@ const sizes = stylex.create({
     lineHeight: 'var(--ui-text-sm--line-height)',
   },
   3: {
+    '--outer-radius': 'var(--ui-radius-md)',
     '--segmented-control-gap': 'calc(var(--ui-spacing) * 3)',
     '--segmented-control-padding': 'calc(var(--ui-spacing) * 4)',
     borderRadius: 'var(--ui-radius-md)',

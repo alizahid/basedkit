@@ -107,6 +107,11 @@ export const menuContrast = stylex.create({
   },
 })
 
+// the items share the popup's corner centre: its radius less the padding,
+// and never under half its radius
+const itemRadius =
+  'max(calc(var(--listbox-radius) - var(--listbox-content-padding)), calc(var(--listbox-radius) / 2))'
+
 // rows get a wider start gutter once the menu has a checkbox or radio item,
 // to make room for the checkmark
 const checkable = ':has([role="menuitemcheckbox"], [role="menuitemradio"])'
@@ -119,8 +124,7 @@ export const menuSizes = stylex.create({
       default: 'calc(var(--ui-spacing) * 2)',
     },
     '--listbox-item-height': 'calc(var(--ui-spacing) * 6)',
-    '--listbox-item-radius':
-      'calc(var(--listbox-radius) - var(--listbox-content-padding) / 2)',
+    '--listbox-item-radius': itemRadius,
     '--listbox-radius': 'var(--ui-radius-md)',
     '--listbox-separator-margin': 'calc(var(--ui-spacing) * 2)',
     borderRadius: 'var(--listbox-radius)',
@@ -134,8 +138,7 @@ export const menuSizes = stylex.create({
       default: 'calc(var(--ui-spacing) * 3)',
     },
     '--listbox-item-height': 'calc(var(--ui-spacing) * 8)',
-    '--listbox-item-radius':
-      'calc(var(--listbox-radius) - var(--listbox-content-padding) / 2)',
+    '--listbox-item-radius': itemRadius,
     '--listbox-radius': 'var(--ui-radius-lg)',
     '--listbox-separator-margin': 'calc(var(--ui-spacing) * 3)',
     borderRadius: 'var(--listbox-radius)',

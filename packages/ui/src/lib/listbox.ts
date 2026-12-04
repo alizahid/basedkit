@@ -131,6 +131,11 @@ export const listboxVariants = stylex.create({
   },
 })
 
+// the items share the popup's corner centre: its radius less the padding,
+// and never under half its radius
+const itemRadius =
+  'max(calc(var(--listbox-radius) - var(--listbox-content-padding)), calc(var(--listbox-radius) / 2))'
+
 // set on the popup; the items, labels and separators inside inherit them.
 // --listbox-align-extra is how far the popup overhangs a select trigger of the
 // same size on both sides combined: its padding and gutters less the
@@ -141,8 +146,7 @@ const listboxSizes = stylex.create({
     '--listbox-content-padding': 'var(--ui-spacing)',
     '--listbox-indicator-width': 'calc(var(--ui-spacing) * 5)',
     '--listbox-item-height': 'calc(var(--ui-spacing) * 6)',
-    '--listbox-item-radius':
-      'calc(var(--listbox-radius) - var(--listbox-content-padding) / 2)',
+    '--listbox-item-radius': itemRadius,
     '--listbox-label-font-size': 'var(--ui-text-xs)',
     '--listbox-label-line-height': 'var(--ui-text-xs--line-height)',
     '--listbox-radius': 'var(--ui-radius-md)',
@@ -156,8 +160,7 @@ const listboxSizes = stylex.create({
     '--listbox-content-padding': 'calc(var(--ui-spacing) * 2)',
     '--listbox-indicator-width': 'calc(var(--ui-spacing) * 6)',
     '--listbox-item-height': 'calc(var(--ui-spacing) * 8)',
-    '--listbox-item-radius':
-      'calc(var(--listbox-radius) - var(--listbox-content-padding) / 2)',
+    '--listbox-item-radius': itemRadius,
     '--listbox-label-font-size': 'var(--ui-text-sm)',
     '--listbox-label-line-height': 'var(--ui-text-sm--line-height)',
     '--listbox-radius': 'var(--ui-radius-lg)',

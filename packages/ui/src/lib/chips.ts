@@ -11,10 +11,10 @@ export const chips = stylex.create({
       ':is([data-highlighted])': 'var(--combobox-chip-highlight)',
       default: 'var(--combobox-chip)',
     },
-    // the field's radius less half the space around the chip: a little
-    // rounder than sharing a centre with the field's corner, as it is so
-    // small. a result below zero is square
-    borderRadius: 'calc(var(--outer-radius) - var(--combobox-chip-space) / 2)',
+    // shares the field's corner centre: its radius less the space around the
+    // chip, which counts the field's border, and never under half its radius
+    borderRadius:
+      'max(calc(var(--outer-radius) - var(--combobox-chip-space)), calc(var(--outer-radius) / 2))',
     cursor: 'default',
     display: 'inline-flex',
     gap: 'calc(var(--ui-spacing) * 0.5)',
