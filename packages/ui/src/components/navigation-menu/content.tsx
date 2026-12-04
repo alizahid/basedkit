@@ -64,6 +64,10 @@ const styles = stylex.create({
     '--navigation-item-radius':
       'max(calc(var(--ui-radius-xl) - var(--ui-spacing) * 2), calc(var(--ui-radius-xl) / 2))',
     '--navigation-item-width': '100%',
+    // a grid, so a className can lay the links out in columns, with a little
+    // air between them, so a highlighted row never touches its neighbour
+    display: 'grid',
+    gap: 'var(--ui-spacing)',
     height: '100%',
     maxHeight: 'var(--available-height)',
     maxWidth:
