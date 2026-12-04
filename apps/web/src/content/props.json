@@ -521,6 +521,11 @@
           "type": "ReactNode | ((selectedValue: any) => ReactNode)"
         },
         {
+          "default": "'Clear'",
+          "name": "clearLabel",
+          "type": "string"
+        },
+        {
           "name": "color",
           "type": "ColorToken | 'gray'"
         },
@@ -1015,6 +1020,36 @@
     },
     {
       "name": "KbdGroup",
+      "props": []
+    }
+  ],
+  "lib": [
+    {
+      "name": "CheckIcon",
+      "props": []
+    },
+    {
+      "name": "ChevronDownIcon",
+      "props": []
+    },
+    {
+      "name": "ChevronRightIcon",
+      "props": []
+    },
+    {
+      "name": "CrossIcon",
+      "props": []
+    },
+    {
+      "name": "MinusIcon",
+      "props": []
+    },
+    {
+      "name": "PlusIcon",
+      "props": []
+    },
+    {
+      "name": "UploadIcon",
       "props": []
     }
   ],
