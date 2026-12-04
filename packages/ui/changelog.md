@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.7.0 (2026-12-04)
+
+### ⚠ Breaking changes
+
+* Avatar sizes 4 to 9 are removed. Size 1 is now 16px (was 24px) and size 3 is 64px (was 40px). Use className for any other size.
+* Card sizes 4 and 5 are removed, and the default size is now 2. Size 1 has md corners, and size 3 has 5 spacing units of padding instead of 6.
+
+### Features
+
+* add anchor to NavigationMenu ([c05902c](https://github.com/alizahid/basedkit/commit/c05902c72436117d130f4b995778c0101b328ac8))
+* add variant, highContrast and radius to NavigationMenu ([48b4e80](https://github.com/alizahid/basedkit/commit/48b4e80e012a55dde3f45074d9dd11904e4ce279))
+* default hiddenUntilFound on Accordion.Panel ([6cf27a7](https://github.com/alizahid/basedkit/commit/6cf27a795aaebaea48305a9c39ac60e5377b326b))
+
+### Bug fixes
+
+* make nested corners concentric ([4b23134](https://github.com/alizahid/basedkit/commit/4b23134641bbbfc52840a45fe749854a63b871b0))
+* space the rows in a NavigationMenu popup ([445d67e](https://github.com/alizahid/basedkit/commit/445d67ebaada92ca3e924a95f9a5ac1095e45550))
+* trim Avatar to three sizes ([7b0a756](https://github.com/alizahid/basedkit/commit/7b0a75688dcefaa2e78eeab4d855a41f23b07500))
+* trim Card to three sizes ([e5a60f0](https://github.com/alizahid/basedkit/commit/e5a60f0708656c87b7dbcd72798315653d0ccc82))
+
 ## 0.6.4 (2026-12-04)
 
 ### Features
