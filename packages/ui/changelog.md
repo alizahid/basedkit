@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.4 (2026-12-04)
+
+### Features
+
+* add color to command bar items ([dca6795](https://github.com/alizahid/basedkit/commit/dca679581843146fc66486b5b2ed43efb9b5e3b8))
+
 ## 0.6.3 (2026-12-04)
 
 ### ⚠ Breaking changes
