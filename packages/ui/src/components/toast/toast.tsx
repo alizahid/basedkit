@@ -9,7 +9,7 @@ import { type CSSProperties, use } from 'react'
 
 import { Button } from '#components/button/button.js'
 import { IconButton } from '#components/icon-button/icon-button.js'
-import { Cross2Icon, icon } from '#lib/icons.js'
+import { CrossIcon, icon } from '#lib/icons.js'
 import { type RadiusToken, radii } from '#lib/radii.js'
 import { merge } from '#lib/stylex.js'
 import { ThemeContext } from '#lib/theme.js'
@@ -164,7 +164,7 @@ function Close({ filled, label }: CloseProps) {
       }
       {...stylex.props(filled && styles.button, filled && styles.close)}
     >
-      <Cross2Icon {...stylex.props(icon.line)} />
+      <CrossIcon {...stylex.props(icon.line)} />
     </Component.Close>
   )
 }

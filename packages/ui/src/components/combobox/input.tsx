@@ -9,7 +9,7 @@ import { type CSSProperties, use } from 'react'
 
 import { chipSizes, chips, chipVariants } from '#lib/chips.js'
 import { type ColorToken } from '#lib/colors.js'
-import { ChevronDownIcon, Cross2Icon, icon } from '#lib/icons.js'
+import { ChevronDownIcon, CrossIcon, icon } from '#lib/icons.js'
 import { input, inputSizes, inputVariants } from '#lib/input.js'
 import { type RadiusToken, radii } from '#lib/radii.js'
 import { SizeContext } from '#lib/size.js'
@@ -101,7 +101,7 @@ export function Input({
                       aria-label={removeLabel}
                       {...stylex.props(input.action, chips.remove)}
                     >
-                      <Cross2Icon {...stylex.props(chips.cross)} />
+                      <CrossIcon {...stylex.props(chips.cross)} />
                     </Component.ChipRemove>
                   </Component.Chip>
                 )
@@ -124,7 +124,7 @@ export function Input({
           aria-label={clearLabel}
           {...stylex.props(input.action)}
         >
-          <Cross2Icon {...stylex.props(icon.small)} />
+          <CrossIcon {...stylex.props(icon.small)} />
         </Component.Clear>
 
         <Component.Trigger

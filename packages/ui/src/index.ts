@@ -70,3 +70,15 @@ export * from './hooks/use-refs.js'
 
 export * from './lib/colors.js'
 export type { RadiusToken } from './lib/radii.js'
+
+// icons
+
+export {
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  CrossIcon,
+  MinusIcon,
+  PlusIcon,
+  UploadIcon,
+} from './lib/icons.js'

@@ -20,7 +20,7 @@ import {
 
 import { Spinner } from '#components/spinner/spinner.js'
 import { type ColorToken } from '#lib/colors.js'
-import { Cross2Icon, icon, UploadIcon } from '#lib/icons.js'
+import { CrossIcon, icon, UploadIcon } from '#lib/icons.js'
 import { input } from '#lib/input.js'
 import { type RadiusToken, radii } from '#lib/radii.js'
 import { merge } from '#lib/stylex.js'
@@ -407,7 +407,7 @@ export function FileField({
           type="button"
           {...stylex.props(input.action, styles.remove)}
         >
-          <Cross2Icon {...stylex.props(icon.small)} />
+          <CrossIcon {...stylex.props(icon.small)} />
         </button>
       ) : null}
     </div>
