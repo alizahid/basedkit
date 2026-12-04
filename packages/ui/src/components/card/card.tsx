@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex'
 import { merge } from '#lib/stylex.js'
 
 export type CardProps = useRender.ComponentProps<'div'> & {
-  size?: '1' | '2' | '3' | '4' | '5'
+  size?: '1' | '2' | '3'
   variant?: 'surface' | 'ghost'
 }
 
@@ -15,7 +15,7 @@ export type CardProps = useRender.ComponentProps<'div'> & {
 export function Card({
   className,
   render,
-  size = '1',
+  size = '2',
   style,
   variant = 'surface',
   ...props
@@ -126,22 +126,14 @@ const variants = stylex.create({
 const sizes = stylex.create({
   1: {
     '--inset-padding': 'calc(var(--ui-spacing) * 3)',
-    '--inset-radius': 'var(--ui-radius-lg)',
+    '--inset-radius': 'var(--ui-radius-md)',
   },
   2: {
     '--inset-padding': 'calc(var(--ui-spacing) * 4)',
     '--inset-radius': 'var(--ui-radius-lg)',
   },
   3: {
-    '--inset-padding': 'calc(var(--ui-spacing) * 6)',
+    '--inset-padding': 'calc(var(--ui-spacing) * 5)',
     '--inset-radius': 'var(--ui-radius-xl)',
-  },
-  4: {
-    '--inset-padding': 'calc(var(--ui-spacing) * 8)',
-    '--inset-radius': 'var(--ui-radius-xl)',
-  },
-  5: {
-    '--inset-padding': 'calc(var(--ui-spacing) * 12)',
-    '--inset-radius': 'var(--ui-radius-2xl)',
   },
 })
