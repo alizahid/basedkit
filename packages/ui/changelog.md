@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.3 (2026-12-04)
+
+### ⚠ Breaking changes
+
+* ChevronDownIcon and ChevronRightIcon are no longer exported. Use CaretDownIcon and CaretRightIcon instead.
+
+### Features
+
+* replace the chevron icons with carets ([2ba6cad](https://github.com/alizahid/basedkit/commit/2ba6cad5bfe1f44cf39bfe78b167e7b05fa45a78))
+
 ## 0.6.2 (2026-12-04)
 
 ### Features
