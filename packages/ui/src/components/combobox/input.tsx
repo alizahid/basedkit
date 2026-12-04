@@ -117,7 +117,12 @@ export function Input({
 
       <div
         data-side="end"
-        {...stylex.props(input.slot, input.end, multiple && chips.slot)}
+        {...stylex.props(
+          input.slot,
+          input.end,
+          gaps[size],
+          multiple && chips.slot,
+        )}
       >
         {/* base ui only renders this while there is something to clear */}
         <Component.Clear
@@ -137,3 +142,16 @@ export function Input({
     </Component.InputGroup>
   )
 }
+
+// between the cross and the chevron, as in Combobox.Trigger
+const gaps = stylex.create({
+  1: {
+    gap: 'var(--ui-spacing)',
+  },
+  2: {
+    gap: 'calc(var(--ui-spacing) * 1.5)',
+  },
+  3: {
+    gap: 'calc(var(--ui-spacing) * 2)',
+  },
+})

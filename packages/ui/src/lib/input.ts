@@ -13,12 +13,14 @@ const date =
 
 // ported from radix themes' text-field.css. the invalid state is ours, for Field
 export const input = stylex.create({
-  // a bare icon button inside the field: clear, open, remove a chip
+  // a bare icon button inside the field: clear, open, remove a chip. it has
+  // the colour of the text, as the icons in a Select's trigger do, not the
+  // slot's
   action: {
     alignItems: 'center',
     color: {
       ':is([data-disabled])': 'var(--gray-a9)',
-      default: null,
+      default: 'var(--text-field-color)',
     },
     cursor: {
       ':is([data-disabled])': 'not-allowed',

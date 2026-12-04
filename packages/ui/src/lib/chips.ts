@@ -75,6 +75,8 @@ export const chips = stylex.create({
     width: 'auto',
   },
   remove: {
+    // the chip's, not the field's
+    color: 'inherit',
     opacity: {
       ':hover': {
         '@media (hover: hover)': 1,
