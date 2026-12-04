@@ -18,7 +18,7 @@ export type AvatarProps = ComponentProps & {
   fallback: string
   highContrast?: boolean
   radius?: RadiusToken
-  size?: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
+  size?: '1' | '2' | '3'
   src?: string
   style?: CSSProperties
   variant?: 'solid' | 'soft'
@@ -138,11 +138,13 @@ const contrast = stylex.create({
   },
 })
 
+// a class sets any other size: the library's styles sit in a lower cascade
+// layer, so a width and height in className win over these
 const sizes = stylex.create({
   1: {
     borderRadius: 'var(--ui-radius-xs)',
-    height: 'calc(var(--ui-spacing) * 6)',
-    width: 'calc(var(--ui-spacing) * 6)',
+    height: 'calc(var(--ui-spacing) * 4)',
+    width: 'calc(var(--ui-spacing) * 4)',
   },
   2: {
     borderRadius: 'var(--ui-radius-sm)',
@@ -150,38 +152,8 @@ const sizes = stylex.create({
     width: 'calc(var(--ui-spacing) * 8)',
   },
   3: {
-    borderRadius: 'var(--ui-radius-md)',
-    height: 'calc(var(--ui-spacing) * 10)',
-    width: 'calc(var(--ui-spacing) * 10)',
-  },
-  4: {
-    borderRadius: 'var(--ui-radius-lg)',
-    height: 'calc(var(--ui-spacing) * 12)',
-    width: 'calc(var(--ui-spacing) * 12)',
-  },
-  5: {
     borderRadius: 'var(--ui-radius-xl)',
     height: 'calc(var(--ui-spacing) * 16)',
     width: 'calc(var(--ui-spacing) * 16)',
-  },
-  6: {
-    borderRadius: 'var(--ui-radius-2xl)',
-    height: 'calc(var(--ui-spacing) * 20)',
-    width: 'calc(var(--ui-spacing) * 20)',
-  },
-  7: {
-    borderRadius: 'var(--ui-radius-3xl)',
-    height: 'calc(var(--ui-spacing) * 24)',
-    width: 'calc(var(--ui-spacing) * 24)',
-  },
-  8: {
-    borderRadius: 'var(--ui-radius-4xl)',
-    height: 'calc(var(--ui-spacing) * 32)',
-    width: 'calc(var(--ui-spacing) * 32)',
-  },
-  9: {
-    borderRadius: 'calc(infinity * 1px)',
-    height: 'calc(var(--ui-spacing) * 40)',
-    width: 'calc(var(--ui-spacing) * 40)',
   },
 })

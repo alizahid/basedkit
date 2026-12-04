@@ -14,12 +14,14 @@ export const src = 'https://i.pravatar.cc/256?img=5'
   <Avatar fallback="A" size="1" src={src} />
   <Avatar fallback="A" size="2" src={src} />
   <Avatar fallback="A" size="3" src={src} />
-  <Avatar fallback="A" size="4" src={src} />
-  <Avatar fallback="A" size="5" src={src} />
-  <Avatar fallback="A" size="6" src={src} />
-  <Avatar fallback="A" size="7" src={src} />
-  <Avatar fallback="A" size="8" src={src} />
-  <Avatar fallback="A" size="9" src={src} />
+</Example>
+
+### <Text id="avatar.custom-size" />
+
+<Example>
+  <Avatar className="size-12" fallback="A" src={src} />
+  <Avatar className="size-24" fallback="A" radius="2xl" src={src} />
+  <Avatar className="size-32" fallback="A" radius="full" src={src} />
 </Example>
 
 ### <Text id="common.variant" />
@@ -68,11 +70,11 @@ export const src = 'https://i.pravatar.cc/256?img=5'
 ### <Text id="avatar.fallback" />
 
 <Example>
-  <Avatar fallback="A" size="6" />
-  <Avatar fallback="AZ" size="6" />
-  <Avatar fallback="W" size="6" />
-  <Avatar fallback="WW" size="6" />
-  <Avatar fallback="IL" size="6" />
+  <Avatar fallback="A" size="3" />
+  <Avatar fallback="AZ" size="3" />
+  <Avatar fallback="W" size="3" />
+  <Avatar fallback="WW" size="3" />
+  <Avatar fallback="IL" size="3" />
 </Example>
 
 <Props page="avatar" />

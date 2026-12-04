@@ -22,6 +22,7 @@
     "with-an-icon": "With an icon"
   },
   "avatar": {
+    "custom-size": "Custom size",
     "fallback": "Fallback"
   },
   "badge": {

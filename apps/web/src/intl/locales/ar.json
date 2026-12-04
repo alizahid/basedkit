@@ -22,6 +22,7 @@
     "with-an-icon": "مع أيقونة"
   },
   "avatar": {
+    "custom-size": "حجم مخصّص",
     "fallback": "البديل"
   },
   "badge": {
