@@ -172,7 +172,7 @@ export const triggerSizes = stylex.create({
   2: {
     '--outer-radius': 'var(--toolbar-inner-radius, var(--ui-radius-sm))',
     '--trigger-height': 'calc(var(--ui-spacing) * 8)',
-    '--trigger-padding': 'calc(var(--ui-spacing) * 3)',
+    '--trigger-padding': 'calc(var(--ui-spacing) * 2.5)',
     borderRadius: 'var(--toolbar-inner-radius, var(--ui-radius-sm))',
     fontSize: 'var(--ui-text-sm)',
     gap: 'calc(var(--ui-spacing) * 1.5)',
@@ -183,7 +183,7 @@ export const triggerSizes = stylex.create({
   3: {
     '--outer-radius': 'var(--toolbar-inner-radius, var(--ui-radius-md))',
     '--trigger-height': 'calc(var(--ui-spacing) * 10)',
-    '--trigger-padding': 'calc(var(--ui-spacing) * 4)',
+    '--trigger-padding': 'calc(var(--ui-spacing) * 3.5)',
     borderRadius: 'var(--toolbar-inner-radius, var(--ui-radius-md))',
     fontSize: 'var(--ui-text-base)',
     gap: 'calc(var(--ui-spacing) * 2)',

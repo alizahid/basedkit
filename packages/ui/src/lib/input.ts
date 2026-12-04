@@ -242,7 +242,7 @@ export const inputSizes = stylex.create({
     '--outer-radius': 'var(--ui-radius-sm)',
     '--text-field-height': 'calc(var(--ui-spacing) * 6)',
     '--text-field-padding':
-      'calc(var(--ui-spacing) * 1.5 - var(--text-field-border-width))',
+      'calc(var(--ui-spacing) * 2 - var(--text-field-border-width))',
     '--text-field-slot-gap': 'calc(var(--ui-spacing) * 2)',
     '--text-field-slot-padding': 'var(--ui-spacing)',
     borderRadius: 'var(--ui-radius-sm)',
@@ -253,7 +253,7 @@ export const inputSizes = stylex.create({
     '--outer-radius': 'var(--ui-radius-sm)',
     '--text-field-height': 'calc(var(--ui-spacing) * 8)',
     '--text-field-padding':
-      'calc(var(--ui-spacing) * 2 - var(--text-field-border-width))',
+      'calc(var(--ui-spacing) * 2.5 - var(--text-field-border-width))',
     '--text-field-slot-gap': 'calc(var(--ui-spacing) * 2)',
     '--text-field-slot-padding': 'calc(var(--ui-spacing) * 2)',
     borderRadius: 'var(--ui-radius-sm)',
@@ -264,7 +264,7 @@ export const inputSizes = stylex.create({
     '--outer-radius': 'var(--ui-radius-md)',
     '--text-field-height': 'calc(var(--ui-spacing) * 10)',
     '--text-field-padding':
-      'calc(var(--ui-spacing) * 3 - var(--text-field-border-width))',
+      'calc(var(--ui-spacing) * 3.5 - var(--text-field-border-width))',
     '--text-field-slot-gap': 'calc(var(--ui-spacing) * 3)',
     '--text-field-slot-padding': 'calc(var(--ui-spacing) * 3)',
     borderRadius: 'var(--ui-radius-md)',
@@ -334,7 +334,7 @@ export const textAreaSizes = stylex.create({
     '--text-area-padding-y':
       'calc(var(--ui-spacing) - var(--text-field-border-width))',
     '--text-field-padding':
-      'calc(var(--ui-spacing) * 1.5 - var(--text-field-border-width))',
+      'calc(var(--ui-spacing) * 2 - var(--text-field-border-width))',
     '--text-field-slot-gap': 'calc(var(--ui-spacing) * 2)',
     '--text-field-slot-padding': 'var(--ui-spacing)',
     borderRadius: 'var(--ui-radius-sm)',
@@ -346,7 +346,7 @@ export const textAreaSizes = stylex.create({
     '--text-area-padding-y':
       'calc(var(--ui-spacing) * 1.5 - var(--text-field-border-width))',
     '--text-field-padding':
-      'calc(var(--ui-spacing) * 2 - var(--text-field-border-width))',
+      'calc(var(--ui-spacing) * 2.5 - var(--text-field-border-width))',
     '--text-field-slot-gap': 'calc(var(--ui-spacing) * 2)',
     '--text-field-slot-padding': 'calc(var(--ui-spacing) * 2)',
     borderRadius: 'var(--ui-radius-sm)',
@@ -358,7 +358,7 @@ export const textAreaSizes = stylex.create({
     '--text-area-padding-y':
       'calc(var(--ui-spacing) * 2 - var(--text-field-border-width))',
     '--text-field-padding':
-      'calc(var(--ui-spacing) * 3 - var(--text-field-border-width))',
+      'calc(var(--ui-spacing) * 3.5 - var(--text-field-border-width))',
     '--text-field-slot-gap': 'calc(var(--ui-spacing) * 3)',
     '--text-field-slot-padding': 'calc(var(--ui-spacing) * 3)',
     borderRadius: 'var(--ui-radius-md)',
