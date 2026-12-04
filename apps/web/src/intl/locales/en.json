@@ -261,6 +261,11 @@
     "loading": "Loading",
     "search": "Search"
   },
+  "icons": {
+    "add": "Add",
+    "description": "The icons the components use, from Radix Icons, exported for your own use. Each takes the props of an svg. It is 1em wide and tall unless a class sizes it, and takes the color of the text around it.",
+    "upload": "Upload"
+  },
   "inline-icon": {
     "description": "An icon beside the text of a component, placed by the component's geometry instead of a hand-picked padding class. Its box is a line of the text tall and as wide, an icon sized in em fills it, and at an edge it sits as far from the side as from the top and the bottom.",
     "supported": "Button and Badge place it, at either end or both. So do a TextField.Slot and the icon of a DateField. Placing it is always a choice: an icon without it is shown as it comes, at its own size. The one exception is Callout.Icon, which places its icon the same way by itself. Anywhere else it is only the box.",
@@ -327,6 +332,7 @@
     "focusable": "Focusable",
     "hooks": "Hooks",
     "icon-button": "Icon Button",
+    "icons": "Icons",
     "inline-icon": "Inline Icon",
     "inset": "Inset",
     "kbd": "Kbd",

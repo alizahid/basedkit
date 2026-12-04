@@ -1,0 +1,45 @@
+import { CheckIcon, ChevronDownIcon, ChevronRightIcon, CrossIcon, MinusIcon, PlusIcon, UploadIcon } from 'basedkit'
+
+import { title } from '@/intl/metadata'
+
+export const generateMetadata = title('icons')
+
+# <Text id="nav.icons" />
+
+<Text id="icons.description" />
+
+## <Text id="common.examples" />
+
+### <Text id="common.basic" />
+
+<Example>
+  <CheckIcon />
+  <ChevronDownIcon />
+  <ChevronRightIcon />
+  <CrossIcon />
+  <MinusIcon />
+  <PlusIcon />
+  <UploadIcon />
+</Example>
+
+### <Text id="common.size" />
+
+<Example>
+  <UploadIcon className="size-4" />
+  <UploadIcon className="size-6" />
+  <UploadIcon className="size-8" />
+</Example>
+
+### <Text id="common.color" />
+
+<Example>
+  <CheckIcon className="size-6 text-(--green-11)" />
+  <CrossIcon className="size-6 text-(--red-11)" />
+</Example>
+
+### <Text id="nav.button" />
+
+<Example>
+  <Button><InlineIcon><PlusIcon /></InlineIcon><Text id="icons.add" /></Button>
+  <Button variant="soft"><InlineIcon><UploadIcon /></InlineIcon><Text id="icons.upload" /></Button>
+</Example>

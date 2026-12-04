@@ -261,6 +261,11 @@
     "loading": "Laden",
     "search": "Suchen"
   },
+  "icons": {
+    "add": "Hinzufügen",
+    "description": "Die Icons, die die Komponenten verwenden, aus Radix Icons, zur eigenen Verwendung exportiert. Jedes nimmt die Props eines svg entgegen. Es ist 1em breit und hoch, sofern keine Klasse seine Größe festlegt, und übernimmt die Farbe des umgebenden Texts.",
+    "upload": "Hochladen"
+  },
   "inline-icon": {
     "description": "Ein Icon neben dem Text einer Komponente, das durch deren Geometrie platziert wird statt durch eine von Hand gewählte Padding-Klasse. Seine Box ist so hoch und so breit wie eine Textzeile, ein in em bemessenes Icon füllt sie aus, und an einem Rand sitzt es so weit von der Seite entfernt wie von oben und unten.",
     "supported": "Button und Badge platzieren es, an einem der Enden oder an beiden. Ebenso ein TextField.Slot und das Icon eines DateField. Es zu platzieren ist immer eine Entscheidung: Ein Icon ohne es wird so angezeigt, wie es kommt, in seiner eigenen Größe. Die einzige Ausnahme ist Callout.Icon, das sein Icon von sich aus auf dieselbe Weise platziert. Überall sonst ist es nur die Box.",
@@ -327,6 +332,7 @@
     "focusable": "Focusable",
     "hooks": "Hooks",
     "icon-button": "Icon-Button",
+    "icons": "Icons",
     "inline-icon": "Inline-Icon",
     "inset": "Inset",
     "kbd": "Kbd",
