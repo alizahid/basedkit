@@ -380,6 +380,7 @@
   "navigation-menu": {
     "about": "About",
     "accessibility": "Accessibility",
+    "anchor": "Anchor",
     "animate-with-css-transitions-or-animations": "Animate with CSS transitions or animations.",
     "animation": "Animation",
     "composition": "Composition",

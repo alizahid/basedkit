@@ -19,7 +19,10 @@ export type NavigationMenuRootProps = Omit<
   ComponentProps,
   'className' | 'color' | 'style'
 > &
-  Pick<NavigationMenuPositionerProps, 'align' | 'side' | 'sideOffset'> & {
+  Pick<
+    NavigationMenuPositionerProps,
+    'align' | 'anchor' | 'side' | 'sideOffset'
+  > & {
     className?: string
     // tints the active link, and the hover and open states to match it.
     // without one, the active link takes the theme's accent and the rest stay
@@ -39,11 +42,14 @@ export type NavigationMenuRootProps = Omit<
 // links for getting around a site, some of which open a popup of more links.
 // one popup is shared by every trigger and moves and resizes between them;
 // the root renders it, so there is no portal or positioner to assemble.
-// `side`, `align` and `sideOffset` place it. put a vertical root inside a
-// Content for a submenu: it becomes an item of that list. radix themes has no navigation menu, so the look is
-// our own
+// `side`, `align` and `sideOffset` place it. `anchor` (an element or a ref)
+// puts it under that element instead, as wide as it and lined up with its
+// start, for a menu that spans a header; horizontal menus only. put a
+// vertical root inside a Content for a submenu: it becomes an item of that
+// list. radix themes has no navigation menu, so the look is our own
 export function Root({
   align,
+  anchor,
   children,
   className,
   color,
@@ -59,6 +65,13 @@ export function Root({
   const nested = use(ContentContext)
   const theme = use(ThemeContext)
   const vertical = orientation === 'vertical'
+  const anchored = Boolean(anchor) && !(vertical || nested)
+  // how the items look, on the root and again on the portaled popup
+  const look = [
+    color && styles.tinted,
+    variant && variants[variant],
+    highContrast && contrast[variant ?? 'soft'],
+  ]
 
   return (
     <Component.Root
@@ -70,9 +83,7 @@ export function Root({
         stylex.props(
           styles.main,
           vertical && styles.vertical,
-          color && styles.tinted,
-          variant && variants[variant],
-          highContrast && contrast[variant ?? 'soft'],
+          look,
           radius && radii[radius],
         ),
         className,
@@ -83,23 +94,20 @@ export function Root({
 
       <Component.Portal>
         <Component.Positioner
-          align={align ?? (vertical ? 'start' : 'center')}
-          collisionPadding={8}
+          align={align ?? (vertical || anchored ? 'start' : 'center')}
+          anchor={anchored ? anchor : undefined}
+          // an anchor may span the screen, and the popup matches it
+          collisionPadding={anchored ? 0 : 8}
           side={side ?? (vertical ? 'inline-end' : 'bottom')}
           sideOffset={sideOffset}
-          {...stylex.props(styles.positioner)}
+          {...stylex.props(styles.positioner, anchored && styles.anchored)}
         >
           {/* portaled out of the provider's element, so its colors are set
               again for everything inside */}
           <Component.Popup
             data-accent={color ?? theme.accent}
             data-gray={theme.gray}
-            {...stylex.props(
-              styles.popup,
-              color && styles.tinted,
-              variant && variants[variant],
-              highContrast && contrast[variant ?? 'soft'],
-            )}
+            {...stylex.props(styles.popup, anchored && styles.anchored, look)}
           >
             <Component.Viewport {...stylex.props(styles.viewport)} />
           </Component.Popup>
@@ -113,6 +121,14 @@ const hidden = ':is([data-starting-style], [data-ending-style])'
 const still = '@media (prefers-reduced-motion: reduce)'
 
 const styles = stylex.create({
+  // the positioner and the popup are as wide as the anchor, and the content
+  // fills them
+  anchored: {
+    '--navigation-content-max-width': 'none',
+    '--navigation-content-width': '100%',
+    maxWidth: 'none',
+    width: 'var(--anchor-width)',
+  },
   main: {
     minWidth: 'max-content',
   },

@@ -380,6 +380,7 @@
   "navigation-menu": {
     "about": "حول",
     "accessibility": "إمكانية الوصول",
+    "anchor": "مرساة",
     "animate-with-css-transitions-or-animations": "حرّك باستخدام انتقالات CSS أو حركاتها.",
     "animation": "الحركة",
     "composition": "التركيب",

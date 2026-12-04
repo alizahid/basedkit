@@ -380,6 +380,7 @@
   "navigation-menu": {
     "about": "Über uns",
     "accessibility": "Barrierefreiheit",
+    "anchor": "Anker",
     "animate-with-css-transitions-or-animations": "Mit CSS-Übergängen oder -Animationen animieren.",
     "animation": "Animation",
     "composition": "Komposition",

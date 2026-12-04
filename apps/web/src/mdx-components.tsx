@@ -63,6 +63,7 @@ import { CollapsedCombobox } from './components/demos/combobox-collapsed'
 import { CommandBarDemo } from './components/demos/command-bar'
 import { FocusableDemo } from './components/demos/focusable'
 import { LoadingOverlayDemo } from './components/demos/loading-overlay'
+import { NavigationMenuAnchorDemo } from './components/demos/navigation-menu-anchor'
 import { PhoneFieldDemo } from './components/demos/phone-field'
 import { CollapsedSelect } from './components/demos/select'
 import { StepperDemo } from './components/demos/stepper'
@@ -110,6 +111,7 @@ const components: MDXComponents = {
   Link,
   LoadingOverlay,
   LoadingOverlayDemo,
+  NavigationMenuAnchorDemo,
   NumberField,
   OTPField,
   Overlay,

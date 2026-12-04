@@ -70,8 +70,9 @@ const styles = stylex.create({
     gap: 'var(--ui-spacing)',
     height: '100%',
     maxHeight: 'var(--available-height)',
+    // the root's anchor makes it fill the popup
     maxWidth:
-      'min(calc(var(--ui-spacing) * 128), calc(100vw - var(--ui-spacing) * 5))',
+      'var(--navigation-content-max-width, min(calc(var(--ui-spacing) * 128), calc(100vw - var(--ui-spacing) * 5)))',
     opacity: {
       ':is([data-starting-style], [data-ending-style])': 0,
       default: null,
@@ -96,6 +97,6 @@ const styles = stylex.create({
       default: 'opacity, transform',
     },
     transitionTimingFunction: 'ease, cubic-bezier(0.16, 1, 0.3, 1)',
-    width: 'max-content',
+    width: 'var(--navigation-content-width, max-content)',
   },
 })

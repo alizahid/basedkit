@@ -1252,6 +1252,10 @@
           "type": "'center' | 'end' | 'start'"
         },
         {
+          "name": "anchor",
+          "type": "Element | VirtualElement | RefObject<Element | null> | (() => Element | VirtualElement | null) | null"
+        },
+        {
           "name": "color",
           "type": "ColorToken | 'gray'"
         },
