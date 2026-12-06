@@ -4,9 +4,41 @@
       "name": "Accordion.Root",
       "props": [
         {
+          "name": "defaultValue",
+          "type": "AccordionValue<any>"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "keepMounted",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "multiple",
+          "type": "boolean"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: AccordionValue<any>, eventDetails: AccordionRootChangeEventDetails) => void"
+        },
+        {
+          "default": "'vertical'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
+        },
+        {
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "AccordionValue<any>"
         },
         {
           "default": "'ghost'",
@@ -17,11 +49,31 @@
     },
     {
       "name": "Accordion.Item",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, eventDetails: AccordionItemChangeEventDetails) => void"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ]
     },
     {
       "name": "Accordion.Panel",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "keepMounted",
+          "type": "boolean"
+        }
+      ]
     },
     {
       "name": "Accordion.Trigger",
@@ -31,7 +83,21 @@
   "alert-dialog": [
     {
       "name": "AlertDialog.Root",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, eventDetails: AlertDialogRootChangeEventDetails) => void"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        }
+      ]
     },
     {
       "name": "AlertDialog.Action",
@@ -74,9 +140,62 @@
       "name": "Autocomplete.Root",
       "props": [
         {
+          "default": "false",
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[]"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "items",
+          "type": "readonly Value[] | readonly Group<Value>[]"
+        },
+        {
+          "default": "false",
+          "name": "modal",
+          "type": "boolean"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, eventDetails: AutocompleteRootOpenChangeEventDetails) => void"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, eventDetails: AutocompleteRootChangeEventDetails) => void"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "required",
+          "type": "boolean"
+        },
+        {
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "string | number | readonly string[]"
         }
       ]
     },
@@ -129,7 +248,12 @@
     },
     {
       "name": "Autocomplete.Group",
-      "props": []
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly any[]"
+        }
+      ]
     },
     {
       "name": "Autocomplete.Input",
@@ -144,6 +268,11 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
           "name": "radius",
           "type": "'xs' | 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'"
         },
@@ -156,7 +285,18 @@
     },
     {
       "name": "Autocomplete.Item",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "default": "null",
+          "name": "value",
+          "type": "any"
+        }
+      ]
     },
     {
       "name": "Autocomplete.Label",
@@ -164,7 +304,13 @@
     },
     {
       "name": "Autocomplete.Separator",
-      "props": []
+      "props": [
+        {
+          "default": "'horizontal'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
+        }
+      ]
     }
   ],
   "avatar": [
@@ -332,16 +478,57 @@
       "name": "Checkbox",
       "props": [
         {
+          "name": "checked",
+          "type": "boolean"
+        },
+        {
           "name": "color",
           "type": "ColorToken | 'gray'"
+        },
+        {
+          "default": "false",
+          "name": "defaultChecked",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
         },
         {
           "name": "highContrast",
           "type": "boolean"
         },
         {
+          "default": "false",
+          "name": "indeterminate",
+          "type": "boolean"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean, eventDetails: CheckboxRootChangeEventDetails) => void"
+        },
+        {
+          "default": "false",
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "required",
+          "type": "boolean"
+        },
+        {
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "string"
         },
         {
           "name": "variant",
@@ -359,12 +546,29 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "name": "defaultValue",
+          "type": "string[]"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
           "name": "highContrast",
           "type": "boolean"
         },
         {
+          "name": "onValueChange",
+          "type": "(value: string[], eventDetails: CheckboxGroupChangeEventDetails) => void"
+        },
+        {
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "string[]"
         },
         {
           "name": "variant",
@@ -376,16 +580,57 @@
       "name": "CheckboxGroup.Item",
       "props": [
         {
+          "name": "checked",
+          "type": "boolean"
+        },
+        {
           "name": "color",
           "type": "ColorToken | 'gray'"
+        },
+        {
+          "default": "false",
+          "name": "defaultChecked",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
         },
         {
           "name": "highContrast",
           "type": "boolean"
         },
         {
+          "default": "false",
+          "name": "indeterminate",
+          "type": "boolean"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean, eventDetails: CheckboxRootChangeEventDetails) => void"
+        },
+        {
+          "default": "false",
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "required",
+          "type": "boolean"
+        },
+        {
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "string"
         },
         {
           "name": "variant",
@@ -399,9 +644,67 @@
       "name": "Combobox.Root",
       "props": [
         {
+          "default": "false",
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "defaultValue",
+          "type": "ComboboxInputValue<Value, Multiple> | null"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "items",
+          "type": "readonly any[] | readonly Group<any>[] | ComboboxItemCollection<Value, Value>"
+        },
+        {
+          "default": "false",
+          "name": "modal",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "multiple",
+          "type": "Multiple"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, eventDetails: OpenChangeEventDetails) => void"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: ComboboxOutputValue<Value, Multiple> | (Multiple extends true ? never : null), eventDetails: ChangeEventDetails) => void"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "required",
+          "type": "boolean"
+        },
+        {
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "ComboboxInputValue<Value, Multiple> | null"
         }
       ]
     },
@@ -462,7 +765,12 @@
     },
     {
       "name": "Combobox.Group",
-      "props": []
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly any[]"
+        }
+      ]
     },
     {
       "name": "Combobox.Input",
@@ -475,6 +783,11 @@
         {
           "name": "color",
           "type": "ColorToken | 'gray'"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
         },
         {
           "default": "'Open'",
@@ -499,7 +812,18 @@
     },
     {
       "name": "Combobox.Item",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "default": "null",
+          "name": "value",
+          "type": "any"
+        }
+      ]
     },
     {
       "name": "Combobox.Label",
@@ -507,11 +831,23 @@
     },
     {
       "name": "Combobox.Search",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        }
+      ]
     },
     {
       "name": "Combobox.Separator",
-      "props": []
+      "props": [
+        {
+          "default": "'horizontal'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
+        }
+      ]
     },
     {
       "name": "Combobox.Trigger",
@@ -533,6 +869,11 @@
         {
           "name": "color",
           "type": "ColorToken | 'gray'"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
         },
         {
           "name": "placeholder",
@@ -758,7 +1099,26 @@
   "dialog": [
     {
       "name": "Dialog.Root",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "default": "true",
+          "name": "modal",
+          "type": "boolean | 'trap-focus'"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, eventDetails: DialogRootChangeEventDetails) => void"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        }
+      ]
     },
     {
       "name": "Dialog.Close",
@@ -796,6 +1156,24 @@
     {
       "name": "Drawer.Root",
       "props": [
+        {
+          "default": "false",
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "default": "true",
+          "name": "modal",
+          "type": "boolean | 'trap-focus'"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, eventDetails: DrawerRootChangeEventDetails) => void"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
         {
           "default": "'end'",
           "name": "side",
@@ -845,6 +1223,11 @@
       "name": "Field",
       "props": [
         {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
           "name": "error",
           "type": "string"
         },
@@ -855,6 +1238,10 @@
         {
           "name": "label",
           "type": "ReactNode"
+        },
+        {
+          "name": "name",
+          "type": "string"
         }
       ]
     }
@@ -1110,14 +1497,66 @@
   "menu": [
     {
       "name": "Menu.Root",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "default": "true",
+          "name": "modal",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, eventDetails: MenuRootChangeEventDetails) => void"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "default": "'vertical'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
+        }
+      ]
     },
     {
       "name": "Menu.CheckboxItem",
       "props": [
         {
+          "name": "checked",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "closeOnClick",
+          "type": "boolean"
+        },
+        {
           "name": "color",
           "type": "ColorToken | 'gray'"
+        },
+        {
+          "default": "false",
+          "name": "defaultChecked",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean, eventDetails: MenuRootChangeEventDetails) => void"
         },
         {
           "name": "shortcut",
@@ -1174,8 +1613,18 @@
       "name": "Menu.Item",
       "props": [
         {
+          "default": "true",
+          "name": "closeOnClick",
+          "type": "boolean"
+        },
+        {
           "name": "color",
           "type": "ColorToken | 'gray'"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
         },
         {
           "name": "shortcut",
@@ -1189,28 +1638,91 @@
     },
     {
       "name": "Menu.RadioGroup",
-      "props": []
+      "props": [
+        {
+          "name": "defaultValue",
+          "type": "any"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: any, eventDetails: MenuRootChangeEventDetails) => void"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ]
     },
     {
       "name": "Menu.RadioItem",
       "props": [
         {
+          "default": "false",
+          "name": "closeOnClick",
+          "type": "boolean"
+        },
+        {
           "name": "color",
           "type": "ColorToken | 'gray'"
         },
         {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
           "name": "shortcut",
           "type": "ReactNode"
+        },
+        {
+          "name": "value",
+          "required": true,
+          "type": "any"
         }
       ]
     },
     {
       "name": "Menu.Separator",
-      "props": []
+      "props": [
+        {
+          "default": "'horizontal'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
+        }
+      ]
     },
     {
       "name": "Menu.Sub",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, eventDetails: MenuRootChangeEventDetails) => void"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "default": "'vertical'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
+        }
+      ]
     },
     {
       "name": "Menu.SubContent",
@@ -1236,11 +1748,52 @@
     },
     {
       "name": "Menu.SubTrigger",
-      "props": []
+      "props": [
+        {
+          "default": "0",
+          "name": "closeDelay",
+          "type": "number"
+        },
+        {
+          "default": "100",
+          "name": "delay",
+          "type": "number"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "default": "true",
+          "name": "openOnHover",
+          "type": "boolean"
+        }
+      ]
     },
     {
       "name": "Menu.Trigger",
-      "props": []
+      "props": [
+        {
+          "default": "0",
+          "name": "closeDelay",
+          "type": "number"
+        },
+        {
+          "default": "100",
+          "name": "delay",
+          "type": "number"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "openOnHover",
+          "type": "boolean"
+        }
+      ]
     }
   ],
   "navigation-menu": [
@@ -1256,12 +1809,36 @@
           "type": "Element | VirtualElement | RefObject<Element | null> | (() => Element | VirtualElement | null) | null"
         },
         {
+          "default": "50",
+          "name": "closeDelay",
+          "type": "number"
+        },
+        {
           "name": "color",
           "type": "ColorToken | 'gray'"
         },
         {
+          "default": "null",
+          "name": "defaultValue",
+          "type": "any"
+        },
+        {
+          "default": "50",
+          "name": "delay",
+          "type": "number"
+        },
+        {
           "name": "highContrast",
           "type": "boolean"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: any, eventDetails: NavigationMenuRootChangeEventDetails) => void"
+        },
+        {
+          "default": "'horizontal'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
         },
         {
           "name": "radius",
@@ -1277,6 +1854,11 @@
           "type": "number | OffsetFunction"
         },
         {
+          "default": "null",
+          "name": "value",
+          "type": "any"
+        },
+        {
           "name": "variant",
           "type": "'soft' | 'solid'"
         }
@@ -1284,15 +1866,31 @@
     },
     {
       "name": "NavigationMenu.Content",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "keepMounted",
+          "type": "boolean"
+        }
+      ]
     },
     {
       "name": "NavigationMenu.Item",
-      "props": []
+      "props": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ]
     },
     {
       "name": "NavigationMenu.Link",
       "props": [
+        {
+          "default": "false",
+          "name": "closeOnClick",
+          "type": "boolean"
+        },
         {
           "name": "description",
           "type": "ReactNode"
@@ -1305,7 +1903,13 @@
     },
     {
       "name": "NavigationMenu.Trigger",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        }
+      ]
     }
   ],
   "number-field": [
@@ -1317,6 +1921,31 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "name": "defaultValue",
+          "type": "number"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "max",
+          "type": "number"
+        },
+        {
+          "name": "min",
+          "type": "number"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number | null, eventDetails: NumberFieldRootChangeEventDetails) => void"
+        },
+        {
           "name": "placeholder",
           "type": "string"
         },
@@ -1325,13 +1954,32 @@
           "type": "'xs' | 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'"
         },
         {
+          "default": "false",
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
           "name": "ref",
           "type": "Ref<HTMLInputElement>"
+        },
+        {
+          "default": "false",
+          "name": "required",
+          "type": "boolean"
         },
         {
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "default": "1",
+          "name": "step",
+          "type": "number | 'any'"
+        },
+        {
+          "name": "value",
+          "type": "number | null"
         },
         {
           "default": "'surface'",
@@ -1350,17 +1998,53 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "name": "defaultValue",
+          "type": "string"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "length",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, eventDetails: OTPFieldRootChangeEventDetails) => void"
+        },
+        {
           "name": "radius",
           "type": "'xs' | 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'"
+        },
+        {
+          "default": "false",
+          "name": "readOnly",
+          "type": "boolean"
         },
         {
           "name": "ref",
           "type": "Ref<HTMLInputElement>"
         },
         {
+          "default": "false",
+          "name": "required",
+          "type": "boolean"
+        },
+        {
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "string"
         },
         {
           "default": "'surface'",
@@ -1463,7 +2147,26 @@
   "popover": [
     {
       "name": "Popover.Root",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "modal",
+          "type": "boolean | 'trap-focus'"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, eventDetails: PopoverRootChangeEventDetails) => void"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        }
+      ]
     },
     {
       "name": "Popover.Close",
@@ -1499,13 +2202,43 @@
     },
     {
       "name": "Popover.Trigger",
-      "props": []
+      "props": [
+        {
+          "default": "0",
+          "name": "closeDelay",
+          "type": "number"
+        },
+        {
+          "default": "300",
+          "name": "delay",
+          "type": "number"
+        },
+        {
+          "default": "false",
+          "name": "openOnHover",
+          "type": "boolean"
+        }
+      ]
     }
   ],
   "preview-card": [
     {
       "name": "PreviewCard.Root",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, eventDetails: PreviewCardRootChangeEventDetails) => void"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        }
+      ]
     },
     {
       "name": "PreviewCard.Content",
@@ -1533,7 +2266,18 @@
     },
     {
       "name": "PreviewCard.Trigger",
-      "props": []
+      "props": [
+        {
+          "default": "300",
+          "name": "closeDelay",
+          "type": "number"
+        },
+        {
+          "default": "600",
+          "name": "delay",
+          "type": "number"
+        }
+      ]
     }
   ],
   "progress": [
@@ -1547,6 +2291,16 @@
         {
           "name": "highContrast",
           "type": "boolean"
+        },
+        {
+          "default": "100",
+          "name": "max",
+          "type": "number"
+        },
+        {
+          "default": "0",
+          "name": "min",
+          "type": "number"
         },
         {
           "name": "radius",
@@ -1623,12 +2377,29 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
           "name": "highContrast",
+          "type": "boolean"
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
+          "name": "required",
           "type": "boolean"
         },
         {
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "required": true,
+          "type": "any"
         },
         {
           "name": "variant",
@@ -1646,12 +2417,43 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "name": "defaultValue",
+          "type": "any"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
           "name": "highContrast",
+          "type": "boolean"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: Value, eventDetails: RadioGroup.ChangeEventDetails) => void"
+        },
+        {
+          "default": "false",
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "required",
           "type": "boolean"
         },
         {
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "any"
         },
         {
           "name": "variant",
@@ -1667,12 +2469,29 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
           "name": "highContrast",
+          "type": "boolean"
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
+          "name": "required",
           "type": "boolean"
         },
         {
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "required": true,
+          "type": "any"
         },
         {
           "name": "variant",
@@ -1708,19 +2527,68 @@
       "name": "SegmentedControl.Root",
       "props": [
         {
+          "name": "defaultValue",
+          "type": "any"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: Value, eventDetails: RadioGroup.ChangeEventDetails) => void"
+        },
+        {
           "name": "radius",
           "type": "'xs' | 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'"
+        },
+        {
+          "default": "false",
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "required",
+          "type": "boolean"
         },
         {
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "any"
         }
       ]
     },
     {
       "name": "SegmentedControl.Item",
-      "props": []
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
+          "name": "required",
+          "type": "boolean"
+        },
+        {
+          "name": "value",
+          "required": true,
+          "type": "any"
+        }
+      ]
     }
   ],
   "select": [
@@ -1728,9 +2596,67 @@
       "name": "Select.Root",
       "props": [
         {
+          "default": "false",
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "defaultValue",
+          "type": "SelectInputValue<Value, Multiple> | null"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "items",
+          "type": "readonly Group<any>[] | Record<string, ReactNode> | readonly { label: ReactNode; value: any; }[]"
+        },
+        {
+          "default": "true",
+          "name": "modal",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "multiple",
+          "type": "Multiple"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean, eventDetails: SelectRootOpenChangeEventDetails) => void"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: SelectOutputValue<Value, Multiple> | (Multiple extends true ? never : null), eventDetails: SelectRootChangeEventDetails) => void"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "required",
+          "type": "boolean"
+        },
+        {
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "SelectInputValue<Value, Multiple> | null"
         }
       ]
     },
@@ -1771,7 +2697,18 @@
     },
     {
       "name": "Select.Item",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "default": "null",
+          "name": "value",
+          "type": "any"
+        }
+      ]
     },
     {
       "name": "Select.Label",
@@ -1779,7 +2716,13 @@
     },
     {
       "name": "Select.Separator",
-      "props": []
+      "props": [
+        {
+          "default": "'horizontal'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
+        }
+      ]
     },
     {
       "name": "Select.Trigger",
@@ -1791,6 +2734,10 @@
         {
           "name": "color",
           "type": "ColorToken | 'gray'"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
         },
         {
           "name": "placeholder",
@@ -1815,6 +2762,11 @@
         {
           "name": "color",
           "type": "ColorToken | 'gray'"
+        },
+        {
+          "default": "'horizontal'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
         },
         {
           "default": "'1'",
@@ -1845,8 +2797,35 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "name": "defaultValue",
+          "type": "number | readonly number[]"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
           "name": "highContrast",
           "type": "boolean"
+        },
+        {
+          "default": "100",
+          "name": "max",
+          "type": "number"
+        },
+        {
+          "default": "0",
+          "name": "min",
+          "type": "number"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number | readonly number[], eventDetails: SliderRootChangeEventDetails) => void"
         },
         {
           "name": "radius",
@@ -1856,6 +2835,15 @@
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "default": "1",
+          "name": "step",
+          "type": "number"
+        },
+        {
+          "name": "value",
+          "type": "number | readonly number[]"
         },
         {
           "default": "'surface'",
@@ -1991,21 +2979,57 @@
       "name": "Switch",
       "props": [
         {
+          "name": "checked",
+          "type": "boolean"
+        },
+        {
           "name": "color",
           "type": "ColorToken | 'gray'"
+        },
+        {
+          "default": "false",
+          "name": "defaultChecked",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
         },
         {
           "name": "highContrast",
           "type": "boolean"
         },
         {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean, eventDetails: SwitchRoot.ChangeEventDetails) => void"
+        },
+        {
           "name": "radius",
           "type": "'xs' | 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'"
+        },
+        {
+          "default": "false",
+          "name": "readOnly",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "required",
+          "type": "boolean"
         },
         {
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "string"
         },
         {
           "default": "'surface'",
@@ -2109,13 +3133,26 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "default": "0",
+          "name": "defaultValue",
+          "type": "any"
+        },
+        {
           "name": "highContrast",
           "type": "boolean"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: any, eventDetails: TabsRootChangeEventDetails) => void"
         },
         {
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2'"
+        },
+        {
+          "name": "value",
+          "type": "any"
         }
       ]
     },
@@ -2125,11 +3162,32 @@
     },
     {
       "name": "Tabs.Panel",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "keepMounted",
+          "type": "boolean"
+        },
+        {
+          "name": "value",
+          "required": true,
+          "type": "any"
+        }
+      ]
     },
     {
       "name": "Tabs.Tab",
-      "props": []
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "value",
+          "required": true,
+          "type": "any"
+        }
+      ]
     }
   ],
   "tags-field": [
@@ -2206,7 +3264,7 @@
         },
         {
           "name": "onValueChange",
-          "type": "(value: string, eventDetails: { reason: 'none'; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+          "type": "(value: string, eventDetails: Input.ChangeEventDetails) => void"
         },
         {
           "name": "radius",
@@ -2252,6 +3310,14 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[]"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, eventDetails: Input.ChangeEventDetails) => void"
+        },
+        {
           "name": "radius",
           "type": "'xs' | 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'"
         },
@@ -2259,6 +3325,10 @@
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "value",
+          "type": "string | number | readonly string[]"
         },
         {
           "default": "'surface'",
@@ -2325,8 +3395,31 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "name": "defaultValue",
+          "type": "readonly string[]"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
           "name": "highContrast",
           "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "multiple",
+          "type": "boolean"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(groupValue: Value[], eventDetails: ToggleGroup.ChangeEventDetails) => void"
+        },
+        {
+          "default": "'horizontal'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
         },
         {
           "name": "radius",
@@ -2338,6 +3431,10 @@
           "type": "'1' | '2' | '3'"
         },
         {
+          "name": "value",
+          "type": "readonly string[]"
+        },
+        {
           "default": "'soft'",
           "name": "variant",
           "type": "'soft' | 'solid'"
@@ -2346,17 +3443,72 @@
     },
     {
       "name": "ToggleGroup.IconItem",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "defaultPressed",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "onPressedChange",
+          "type": "(pressed: boolean, eventDetails: Toggle.ChangeEventDetails) => void"
+        },
+        {
+          "name": "pressed",
+          "type": "boolean"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ]
     },
     {
       "name": "ToggleGroup.Item",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "defaultPressed",
+          "type": "boolean"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "onPressedChange",
+          "type": "(pressed: boolean, eventDetails: Toggle.ChangeEventDetails) => void"
+        },
+        {
+          "name": "pressed",
+          "type": "boolean"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ]
     }
   ],
   "toolbar": [
     {
       "name": "Toolbar.Root",
       "props": [
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "default": "'horizontal'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
+        },
         {
           "default": "'surface'",
           "name": "variant",
@@ -2371,6 +3523,11 @@
           "default": "'gray'",
           "name": "color",
           "type": "ColorToken | 'gray'"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
         },
         {
           "name": "highContrast",
@@ -2397,7 +3554,13 @@
     },
     {
       "name": "Toolbar.Group",
-      "props": []
+      "props": [
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
+        }
+      ]
     },
     {
       "name": "Toolbar.Input",
@@ -2405,6 +3568,15 @@
         {
           "name": "color",
           "type": "ColorToken | 'gray'"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[]"
+        },
+        {
+          "default": "false",
+          "name": "disabled",
+          "type": "boolean"
         },
         {
           "name": "radius",
@@ -2427,7 +3599,13 @@
     },
     {
       "name": "Toolbar.Separator",
-      "props": []
+      "props": [
+        {
+          "default": "'horizontal'",
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'"
+        }
+      ]
     }
   ],
   "tooltip": [

@@ -7,7 +7,8 @@ import { basename, dirname, resolve } from 'node:path'
 import ts from 'ts-api'
 
 // writes src/content/props.json: for each docs page, the props its components
-// declare themselves, read from the library's types. run with `bun run generate`
+// declare themselves, and the key ones they take from base ui, read from the
+// library's types. run with `bun run generate`
 
 const ui = resolve(import.meta.dirname, '../../../packages/ui/src')
 
@@ -32,6 +33,44 @@ const checker = program.getTypeChecker()
 // every element takes these; listing them on each table is noise
 const skipped = new Set(['className', 'style'])
 
+// the base ui props worth a row wherever a part takes them. the rest are on
+// base ui's own docs
+const featured = new Set([
+  'align',
+  'checked',
+  'closeDelay',
+  'closeOnClick',
+  'defaultChecked',
+  'defaultOpen',
+  'defaultPressed',
+  'defaultValue',
+  'delay',
+  'disabled',
+  'indeterminate',
+  'items',
+  'keepMounted',
+  'length',
+  'max',
+  'min',
+  'modal',
+  'multiple',
+  'name',
+  'onCheckedChange',
+  'onOpenChange',
+  'onPressedChange',
+  'onValueChange',
+  'open',
+  'openOnHover',
+  'orientation',
+  'pressed',
+  'readOnly',
+  'required',
+  'side',
+  'sideOffset',
+  'step',
+  'value',
+])
+
 const flags =
   ts.TypeFormatFlags.NoTruncation |
   ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope |
@@ -41,6 +80,7 @@ const capital = /^[A-Z]/u
 const undefinedEnd = / \| undefined$/u
 const space = /\s+/gu
 const pipe = /^\| /u
+const outer = /^\((?<inner>.*)\)$/u
 const literal = /^(?:'[^']*'|-?\d+(?:\.\d+)?|true|false|null)$/u
 
 type Prop = {
@@ -59,6 +99,12 @@ type Part = {
 
 function local(node: ts.Node) {
   return node.getSourceFile().fileName.startsWith(ui)
+}
+
+function base(symbol: ts.Symbol) {
+  return (symbol.declarations ?? []).some((declaration) =>
+    declaration.getSourceFile().fileName.includes('/@base-ui/'),
+  )
 }
 
 // the string literals a type is made of: the keys of a Pick or an Omit
@@ -174,6 +220,25 @@ function print(symbol: ts.Symbol, at: ts.Node) {
   const [declaration, ...rest] = symbol.declarations ?? []
 
   if (
+    declaration &&
+    !local(declaration) &&
+    ts.isPropertySignature(declaration) &&
+    declaration.type
+  ) {
+    const text = expand(checker.getTypeOfSymbolAtLocation(symbol, at))
+
+    // event details that come out as an object literal read better by the
+    // name base ui gives them, even if a type parameter shows with it
+    return text.includes('{ reason:')
+      ? declaration.type
+          .getText()
+          .replace(space, ' ')
+          .replace(undefinedEnd, '')
+          .replace(outer, '$<inner>')
+      : text
+  }
+
+  if (
     !declaration ||
     rest.length > 0 ||
     !ts.isPropertySignature(declaration) ||
@@ -193,6 +258,16 @@ function print(symbol: ts.Symbol, at: ts.Node) {
   return local(node) && !ts.isIndexedAccessTypeNode(node)
     ? node.getText().replace(space, ' ').replace(pipe, '')
     : text
+}
+
+// a base ui prop's default, from its `@default` tag
+function documented(symbol: ts.Symbol) {
+  const tag = symbol
+    .getJsDocTags(checker)
+    .find((item) => item.name === 'default')
+  const text = ts.displayPartsToString(tag?.text).trim()
+
+  return literal.test(text) ? text : undefined
 }
 
 function part(name: string, type: ts.Type): Part | undefined {
@@ -227,10 +302,21 @@ function part(name: string, type: ts.Type): Part | undefined {
   }
 
   const props = checker.getTypeAtLocation(parameter)
+  const names = own(parameter.type)
+
+  // the featured props the part passes through untouched. base ui's default
+  // holds only for these: one the library declares or picks, it may set itself
+  const passed = new Set<string>()
+
+  for (const symbol of props.getProperties()) {
+    if (featured.has(symbol.name) && base(symbol) && !names.has(symbol.name)) {
+      passed.add(symbol.name)
+    }
+  }
 
   return {
     name,
-    props: [...own(parameter.type)]
+    props: [...names, ...passed]
       .filter((prop) => !skipped.has(prop))
       .sort()
       .flatMap((prop) => {
@@ -242,7 +328,9 @@ function part(name: string, type: ts.Type): Part | undefined {
 
         return [
           {
-            default: defaults.get(prop),
+            default:
+              defaults.get(prop) ??
+              (passed.has(prop) ? documented(symbol) : undefined),
             name: prop,
             required: symbol.flags & ts.SymbolFlags.Optional ? undefined : true,
             type: print(symbol, parameter),
