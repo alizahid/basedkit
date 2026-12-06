@@ -2316,6 +2316,43 @@
       ]
     }
   ],
+  "toggle-group": [
+    {
+      "name": "ToggleGroup.Root",
+      "props": [
+        {
+          "name": "color",
+          "type": "ColorToken | 'gray'"
+        },
+        {
+          "name": "highContrast",
+          "type": "boolean"
+        },
+        {
+          "name": "radius",
+          "type": "'xs' | 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'"
+        },
+        {
+          "default": "'2'",
+          "name": "size",
+          "type": "'1' | '2' | '3'"
+        },
+        {
+          "default": "'soft'",
+          "name": "variant",
+          "type": "'soft' | 'solid'"
+        }
+      ]
+    },
+    {
+      "name": "ToggleGroup.IconItem",
+      "props": []
+    },
+    {
+      "name": "ToggleGroup.Item",
+      "props": []
+    }
+  ],
   "toolbar": [
     {
       "name": "Toolbar.Root",

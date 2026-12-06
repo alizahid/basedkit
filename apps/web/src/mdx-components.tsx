@@ -50,6 +50,7 @@ import {
   TagsField,
   TextArea,
   TextField,
+  ToggleGroup,
   Toolbar,
   Tooltip,
 } from 'basedkit'
@@ -230,6 +231,7 @@ export function useMDXComponents(): MDXComponents {
       Root: TextField.Root,
       Slot: TextField.Slot,
     },
+    ToggleGroup,
     Toolbar: {
       Button: Toolbar.Button,
       Group: Toolbar.Group,

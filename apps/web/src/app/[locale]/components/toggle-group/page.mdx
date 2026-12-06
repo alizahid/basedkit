@@ -1,0 +1,177 @@
+import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TextBIcon, TextItalicIcon, TextUnderlineIcon } from '@phosphor-icons/react/ssr'
+
+import { useText } from '@/components/text'
+import { title } from '@/intl/metadata'
+
+export const generateMetadata = title('toggle-group')
+
+# <Text id="nav.toggle-group" />
+
+## <Text id="common.examples" />
+
+### <Text id="common.basic" />
+
+<Example>
+  <ToggleGroup.Root aria-label={useText('toolbar.alignment')} defaultValue={['left']}>
+    <ToggleGroup.Item value="left"><Text id="toolbar.align-left" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="center"><Text id="toolbar.align-center" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="right"><Text id="toolbar.align-right" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+</Example>
+
+### <Text id="common.multiple" />
+
+<Example>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} defaultValue={['bold', 'italic']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+</Example>
+
+### <Text id="common.variant" />
+
+<Example orientation="vertical">
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} variant="soft" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} variant="solid" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+</Example>
+
+### <Text id="common.size" />
+
+<Example orientation="vertical">
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} size="1" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} size="2" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} size="3" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+</Example>
+
+### <Text id="common.color" />
+
+<Example orientation="vertical">
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} color="indigo" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} color="cyan" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} color="orange" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} color="crimson" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} color="gray" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+</Example>
+
+### <Text id="common.high-contrast" />
+
+<Example orientation="vertical">
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} highContrast defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} highContrast variant="solid" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} color="gray" highContrast defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} color="gray" highContrast variant="solid" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+</Example>
+
+### <Text id="common.radius-2" />
+
+<Example orientation="vertical">
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} radius="none" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} radius="full" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+</Example>
+
+### <Text id="common.with-icons" />
+
+<Example>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} defaultValue={['bold']} multiple>
+    <ToggleGroup.IconItem aria-label={useText('toolbar.bold')} value="bold"><TextBIcon /></ToggleGroup.IconItem>
+    <ToggleGroup.IconItem aria-label={useText('toolbar.italic')} value="italic"><TextItalicIcon /></ToggleGroup.IconItem>
+    <ToggleGroup.IconItem aria-label={useText('toolbar.underline')} value="underline"><TextUnderlineIcon /></ToggleGroup.IconItem>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.alignment')} variant="solid" defaultValue={['left']}>
+    <ToggleGroup.IconItem aria-label={useText('toolbar.align-left')} value="left"><TextAlignLeftIcon /></ToggleGroup.IconItem>
+    <ToggleGroup.IconItem aria-label={useText('toolbar.align-center')} value="center"><TextAlignCenterIcon /></ToggleGroup.IconItem>
+    <ToggleGroup.IconItem aria-label={useText('toolbar.align-right')} value="right"><TextAlignRightIcon /></ToggleGroup.IconItem>
+  </ToggleGroup.Root>
+</Example>
+
+### <Text id="common.disabled" />
+
+<Example orientation="vertical">
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} disabled defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+  <ToggleGroup.Root aria-label={useText('toolbar.style')} disabled variant="solid" defaultValue={['bold']} multiple>
+    <ToggleGroup.Item value="bold"><Text id="toolbar.bold" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="italic"><Text id="toolbar.italic" /></ToggleGroup.Item>
+    <ToggleGroup.Item value="underline"><Text id="toolbar.underline" /></ToggleGroup.Item>
+  </ToggleGroup.Root>
+</Example>
+
+### <Text id="common.vertical" />
+
+<Example>
+  <ToggleGroup.Root aria-label={useText('toolbar.alignment')} orientation="vertical" defaultValue={['left']}>
+    <ToggleGroup.IconItem aria-label={useText('toolbar.align-left')} value="left"><TextAlignLeftIcon /></ToggleGroup.IconItem>
+    <ToggleGroup.IconItem aria-label={useText('toolbar.align-center')} value="center"><TextAlignCenterIcon /></ToggleGroup.IconItem>
+    <ToggleGroup.IconItem aria-label={useText('toolbar.align-right')} value="right"><TextAlignRightIcon /></ToggleGroup.IconItem>
+  </ToggleGroup.Root>
+</Example>
+
+<Props page="toggle-group" />
