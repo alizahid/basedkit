@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.1 (2026-12-06)
+
+### Features
+
+* add ToggleGroup ([e51178f](https://github.com/alizahid/basedkit/commit/e51178f69a5ee3d9052c461a3d88e745652033a9))
+
+### Bug fixes
+
+* ring a solid NavigationMenu's active item outside its fill ([b280624](https://github.com/alizahid/basedkit/commit/b280624e7c544d257e8df230885a59e10bae0b33))
+
 ## 0.7.0 (2026-12-04)
 
 ### ⚠ Breaking changes
