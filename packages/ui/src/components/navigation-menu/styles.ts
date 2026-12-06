@@ -39,12 +39,17 @@ export const navigation = stylex.create({
     gap: 'var(--ui-spacing)',
     justifyContent: 'var(--navigation-item-justify, center)',
     lineHeight: 'var(--ui-text-sm--line-height)',
-    // inside the item, as the popup clips whatever leaves it
+    // inside the item, as the popup clips whatever leaves it. a solid active
+    // item has it 2px out, as a solid Button does, where it shows against the
+    // fill; the popup's padding has room for it
     outline: {
       ':focus-visible': '2px solid var(--focus-8)',
       default: 'none',
     },
-    outlineOffset: -2,
+    outlineOffset: {
+      [active]: 'var(--navigation-active-outline-offset, -2px)',
+      default: -2,
+    },
     // the height comes from the padding around one line of text, not a
     // min-height: safari doesn't center inside a stretched one
     padding:

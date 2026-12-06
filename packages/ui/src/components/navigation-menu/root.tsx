@@ -222,6 +222,7 @@ const variants = stylex.create({
     '--navigation-active': 'var(--accent-9)',
     '--navigation-active-color': 'var(--accent-contrast)',
     '--navigation-active-muted': 'currentColor',
+    '--navigation-active-outline-offset': '2px',
   },
 })
 
