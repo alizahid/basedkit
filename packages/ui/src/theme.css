@@ -176,6 +176,31 @@
   --ui-radius-factor: 1.5;
 }
 
+/* whether icons and text are spaced for the corners of a rounded end, 1 or 0.
+   set on the root, like the radius, so portaled popups follow. a component's
+   own `smartRadius` sets it on itself */
+:root {
+  --ui-smart-radius: 1;
+}
+
+:root:has([data-smart-radius="false"]) {
+  --ui-smart-radius: 0;
+}
+
+/* an svg beside the text of a Button or a Badge moves out by the room they
+   work out for it, `--smart-icon-edge`: 0 with smartRadius off. a style of
+   the page's own wins, as :where adds no specificity. the second selector is
+   the same svg while a Button loads, inside its spinner's wrapper */
+:where([data-smart-icon] > svg:is(:first-child, :last-child)),
+:where(
+  [data-smart-icon]
+    > span
+    > span[aria-hidden]
+    > svg:is(:first-child, :last-child)
+) {
+  margin-inline: var(--smart-icon-edge, 0px);
+}
+
 :is(.dark, .dark-theme) {
   --high-contrast-shade: 0%;
   --segmented-control-indicator: var(--gray-a3);

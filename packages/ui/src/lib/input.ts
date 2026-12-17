@@ -46,10 +46,14 @@ export const input = stylex.create({
   // the edge-side padding gives up the border's width. radix uses a negative
   // margin for this; padding leaves margin free for a consumer's className
   end: {
-    '--inline-icon-end': 'var(--text-field-icon-edge)',
-    '--inline-icon-start': '0px',
-    paddingInlineEnd:
-      'calc(var(--text-field-slot-padding) - var(--text-field-border-width))',
+    // an svg at the edge moves in to sit as far from the field's edge as from
+    // its top and bottom
+    paddingInlineEnd: {
+      ':has(> svg:last-child)':
+        'calc(var(--text-field-slot-padding) - var(--text-field-border-width) + var(--text-field-icon-edge))',
+      default:
+        'calc(var(--text-field-slot-padding) - var(--text-field-border-width))',
+    },
     paddingInlineStart: 'var(--text-field-slot-padding)',
   },
   input: {
@@ -162,11 +166,11 @@ export const input = stylex.create({
     textAlign: 'start',
   },
   slot: {
-    // an InlineIcon moves in to sit as far from the field's edge as from its
-    // top and bottom. as in Button, it keeps half of the room a rounded end
-    // takes
+    // an svg at the edge moves in to sit as far from the field's edge as from
+    // its top and bottom. as in Button, it keeps half of the room a rounded
+    // end takes
     '--text-field-icon-edge':
-      'calc((var(--text-field-height) - 1lh) / 2 - var(--text-field-slot-padding) + max(0px, min(var(--outer-radius), var(--text-field-height) / 2) - var(--text-field-height) / 4) * 0.2146)',
+      'calc(((var(--text-field-height) - 1lh) / 2 - var(--text-field-slot-padding) + max(0px, min(var(--outer-radius), var(--text-field-height) / 2) - var(--text-field-height) / 4) * 0.2146) * var(--ui-smart-radius, 1))',
     alignItems: 'center',
     // a `color` on the slot tints it, as in radix
     color: {
@@ -179,12 +183,15 @@ export const input = stylex.create({
     gap: 'var(--text-field-slot-gap)',
   },
   start: {
-    '--inline-icon-end': '0px',
-    '--inline-icon-start': 'var(--text-field-icon-edge)',
     order: -1,
     paddingInlineEnd: 'var(--text-field-slot-padding)',
-    paddingInlineStart:
-      'calc(var(--text-field-slot-padding) - var(--text-field-border-width))',
+    // an svg at the edge moves in, as in the end slot
+    paddingInlineStart: {
+      ':has(> svg:first-child)':
+        'calc(var(--text-field-slot-padding) - var(--text-field-border-width) + var(--text-field-icon-edge))',
+      default:
+        'calc(var(--text-field-slot-padding) - var(--text-field-border-width))',
+    },
   },
 })
 

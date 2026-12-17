@@ -377,6 +377,10 @@
           "type": "'1' | '2' | '3'"
         },
         {
+          "name": "smartRadius",
+          "type": "boolean"
+        },
+        {
           "default": "'soft'",
           "name": "variant",
           "type": "'solid' | 'soft' | 'surface' | 'outline'"
@@ -411,6 +415,10 @@
         {
           "name": "size",
           "type": "'1' | '2' | '3' | '4'"
+        },
+        {
+          "name": "smartRadius",
+          "type": "boolean"
         },
         {
           "name": "variant",
@@ -1081,6 +1089,10 @@
           "type": "'1' | '2' | '3'"
         },
         {
+          "name": "smartRadius",
+          "type": "boolean"
+        },
+        {
           "name": "value",
           "type": "Date | Date[] | DateFieldRange | null"
         },
@@ -1370,16 +1382,14 @@
           "type": "'1' | '2' | '3' | '4'"
         },
         {
+          "name": "smartRadius",
+          "type": "boolean"
+        },
+        {
           "name": "variant",
           "type": "'solid' | 'soft' | 'surface' | 'outline' | 'ghost'"
         }
       ]
-    }
-  ],
-  "inline-icon": [
-    {
-      "name": "InlineIcon",
-      "props": []
     }
   ],
   "inset": [
@@ -2364,6 +2374,11 @@
           "default": "'medium'",
           "name": "radius",
           "type": "'none' | 'small' | 'medium' | 'large'"
+        },
+        {
+          "default": "true",
+          "name": "smartRadius",
+          "type": "boolean"
         }
       ]
     }
@@ -3325,6 +3340,10 @@
           "default": "'2'",
           "name": "size",
           "type": "'1' | '2' | '3'"
+        },
+        {
+          "name": "smartRadius",
+          "type": "boolean"
         },
         {
           "name": "value",

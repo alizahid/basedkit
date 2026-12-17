@@ -67,41 +67,69 @@ export const generateMetadata = title('button')
 ### <Text id="button.with-icons" />
 
 <Example>
-  <Button><ArrowLeftIcon className="-ms-0.5 rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
-  <Button><Text id="button.next" /><ArrowRightIcon className="-me-0.5 rtl:-scale-x-100" weight="bold" /></Button>
-  <Button><DownloadSimpleIcon className="-ms-0.5" weight="bold" /><Text id="button.download" /><CaretDownIcon className="-me-0.5" weight="bold" /></Button>
+  <Button><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
+  <Button><Text id="button.next" /><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></Button>
+  <Button><CheckCircleIcon weight="bold" /><Text id="button.approve" /><CaretDownIcon weight="bold" /></Button>
 </Example>
 
 <Example>
-  <Button variant="soft"><ArrowLeftIcon className="-ms-0.5 rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
-  <Button variant="soft"><Text id="button.next" /><ArrowRightIcon className="-me-0.5 rtl:-scale-x-100" weight="bold" /></Button>
-  <Button variant="soft"><DownloadSimpleIcon className="-ms-0.5" weight="bold" /><Text id="button.download" /><CaretDownIcon className="-me-0.5" weight="bold" /></Button>
+  <Button radius="full"><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
+  <Button radius="full"><Text id="button.next" /><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></Button>
+  <Button radius="full"><CheckCircleIcon weight="bold" /><Text id="button.approve" /><CaretDownIcon weight="bold" /></Button>
 </Example>
 
 <Example>
-  <Button loading><ArrowLeftIcon className="-ms-0.5 rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
-  <Button loading><Text id="button.next" /><ArrowRightIcon className="-me-0.5 rtl:-scale-x-100" weight="bold" /></Button>
-  <Button loading><DownloadSimpleIcon className="-ms-0.5" weight="bold" /><Text id="button.download" /><CaretDownIcon className="-me-0.5" weight="bold" /></Button>
-</Example>
-
-### <Text id="common.inline-icon" />
-
-<Example>
-  <Button><InlineIcon><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon><Text id="button.back" /></Button>
-  <Button><Text id="button.next" /><InlineIcon><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon></Button>
-  <Button><InlineIcon><CheckCircleIcon weight="bold" /></InlineIcon><Text id="button.approve" /><InlineIcon><CaretDownIcon weight="bold" /></InlineIcon></Button>
+  <Button radius="full" size="4" variant="soft"><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
+  <Button radius="full" size="4" variant="soft"><Text id="button.next" /><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></Button>
+  <Button radius="full" size="4" variant="soft"><CheckCircleIcon weight="bold" /><Text id="button.approve" /><CaretDownIcon weight="bold" /></Button>
 </Example>
 
 <Example>
-  <Button radius="full"><InlineIcon><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon><Text id="button.back" /></Button>
-  <Button radius="full"><Text id="button.next" /><InlineIcon><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon></Button>
-  <Button radius="full"><InlineIcon><CheckCircleIcon weight="bold" /></InlineIcon><Text id="button.approve" /><InlineIcon><CaretDownIcon weight="bold" /></InlineIcon></Button>
+  <Button loading><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
+  <Button loading><Text id="button.next" /><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></Button>
+  <Button loading radius="full"><CheckCircleIcon weight="bold" /><Text id="button.approve" /><CaretDownIcon weight="bold" /></Button>
+</Example>
+
+### <Text id="common.smart-radius" />
+
+<Example>
+  <Button><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
+  <Button smartRadius={false}><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
 </Example>
 
 <Example>
-  <Button radius="full" size="4" variant="soft"><InlineIcon><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon><Text id="button.back" /></Button>
-  <Button radius="full" size="4" variant="soft"><Text id="button.next" /><InlineIcon><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></InlineIcon></Button>
-  <Button radius="full" size="4" variant="soft"><InlineIcon><CheckCircleIcon weight="bold" /></InlineIcon><Text id="button.approve" /><InlineIcon><CaretDownIcon weight="bold" /></InlineIcon></Button>
+  <Button><Text id="button.next" /><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></Button>
+  <Button smartRadius={false}><Text id="button.next" /><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></Button>
+</Example>
+
+<Example>
+  <Button><CheckCircleIcon weight="bold" /><Text id="button.approve" /><CaretDownIcon weight="bold" /></Button>
+  <Button smartRadius={false}><CheckCircleIcon weight="bold" /><Text id="button.approve" /><CaretDownIcon weight="bold" /></Button>
+</Example>
+
+<Example>
+  <Button radius="full"><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
+  <Button radius="full" smartRadius={false}><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
+</Example>
+
+<Example>
+  <Button radius="full"><Text id="button.next" /><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></Button>
+  <Button radius="full" smartRadius={false}><Text id="button.next" /><ArrowRightIcon className="rtl:-scale-x-100" weight="bold" /></Button>
+</Example>
+
+<Example>
+  <Button radius="full"><CheckCircleIcon weight="bold" /><Text id="button.approve" /><CaretDownIcon weight="bold" /></Button>
+  <Button radius="full" smartRadius={false}><CheckCircleIcon weight="bold" /><Text id="button.approve" /><CaretDownIcon weight="bold" /></Button>
+</Example>
+
+<Example>
+  <Button radius="full"><Text id="button.approve" /></Button>
+  <Button radius="full" smartRadius={false}><Text id="button.approve" /></Button>
+</Example>
+
+<Example>
+  <Button radius="full" size="4" variant="soft"><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
+  <Button radius="full" size="4" variant="soft" smartRadius={false}><ArrowLeftIcon className="rtl:-scale-x-100" weight="bold" /><Text id="button.back" /></Button>
 </Example>
 
 ### <Text id="common.disabled" />

@@ -10,6 +10,7 @@ import { type CSSProperties } from 'react'
 import { type ColorToken } from '#lib/colors.js'
 import { input, inputSizes, inputVariants } from '#lib/input.js'
 import { type RadiusToken, radii } from '#lib/radii.js'
+import { smart } from '#lib/smart-radius.js'
 import { merge } from '#lib/stylex.js'
 
 export type TextFieldRootProps = Omit<
@@ -20,6 +21,7 @@ export type TextFieldRootProps = Omit<
   color?: ColorToken | 'gray'
   radius?: RadiusToken
   size?: '1' | '2' | '3'
+  smartRadius?: boolean
   style?: CSSProperties
   variant?: 'ghost' | 'soft' | 'surface'
 }
@@ -32,6 +34,7 @@ export function Root({
   color,
   radius,
   size = '2',
+  smartRadius,
   style,
   variant = 'surface',
   ...props
@@ -45,6 +48,7 @@ export function Root({
           inputVariants[variant],
           inputSizes[size],
           radius && radii[radius],
+          smart(smartRadius),
         ),
         className,
         style,

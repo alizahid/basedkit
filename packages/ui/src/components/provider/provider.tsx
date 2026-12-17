@@ -16,6 +16,9 @@ export type BaseProviderProps = {
   panelBackground?: 'solid' | 'translucent'
   // scales every component's corners, as radix themes' `radius` does
   radius?: 'none' | 'small' | 'medium' | 'large'
+  // spaces icons and text for the corners of a rounded end, in Button, Badge
+  // and fields. each takes its own `smartRadius` too, which wins
+  smartRadius?: boolean
 }
 
 export function BaseProvider({
@@ -26,6 +29,7 @@ export function BaseProvider({
   gray = getGray(accent),
   panelBackground = 'solid',
   radius = 'medium',
+  smartRadius = true,
 }: BaseProviderProps) {
   return (
     <ThemeContext
@@ -44,6 +48,7 @@ export function BaseProvider({
           data-gray={gray}
           data-panel-background={panelBackground}
           data-radius={radius}
+          data-smart-radius={smartRadius}
         >
           {children}
         </div>

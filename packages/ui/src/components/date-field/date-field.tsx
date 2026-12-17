@@ -18,6 +18,7 @@ import { type ColorToken } from '#lib/colors.js'
 import { CaretDownIcon, CrossIcon, icon } from '#lib/icons.js'
 import { input } from '#lib/input.js'
 import { type RadiusToken, radii } from '#lib/radii.js'
+import { smart } from '#lib/smart-radius.js'
 import { merge } from '#lib/stylex.js'
 import { trigger, triggerSizes, triggerVariants } from '#lib/trigger.js'
 
@@ -77,6 +78,7 @@ export type DateFieldProps = Omit<
     previousLabel?: string
     radius?: RadiusToken
     size?: '1' | '2' | '3'
+    smartRadius?: boolean
     style?: CSSProperties
     variant?: 'ghost' | 'soft' | 'surface'
     weekStart?: WeekStart
@@ -119,6 +121,7 @@ export function DateField({
   side,
   sideOffset,
   size = '2',
+  smartRadius,
   style,
   value,
   variant = 'surface',
@@ -212,6 +215,7 @@ export function DateField({
             triggerVariants[variant],
             triggerSizes[size],
             radius && radii[radius],
+            smart(smartRadius),
           ),
           className,
           style,
@@ -347,16 +351,18 @@ const styles = stylex.create({
     whiteSpace: 'nowrap',
     width: 1,
   },
-  // as tall as the line of text beside it, like the library's own icons
-  // the icon is shown as it comes. an InlineIcon around it moves in to sit as
-  // far from the field's edge as from its top and bottom. as in Button, it
-  // keeps half of the room a rounded end takes
+  // as tall as the line of text beside it, like the library's own icons. an
+  // svg moves in to sit as far from the field's edge as from its top and
+  // bottom. as in Button, it keeps half of the room a rounded end takes
   icon: {
-    '--inline-icon-end': '0px',
-    '--inline-icon-start':
-      'calc((var(--trigger-height) - 1lh) / 2 - var(--trigger-padding) + max(0px, min(var(--outer-radius), var(--trigger-height) / 2) - var(--trigger-height) / 4) * 0.2146)',
+    '--date-field-icon-edge':
+      'calc(((var(--trigger-height) - 1lh) / 2 - var(--trigger-padding) + max(0px, min(var(--outer-radius), var(--trigger-height) / 2) - var(--trigger-height) / 4) * 0.2146) * var(--ui-smart-radius, 1))',
     display: 'flex',
     height: '1lh',
+    marginInlineStart: {
+      ':has(> svg)': 'var(--date-field-icon-edge)',
+      default: null,
+    },
   },
   // as wide as the calendar, not as the field
   popup: {

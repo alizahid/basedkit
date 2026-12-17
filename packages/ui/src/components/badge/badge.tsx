@@ -3,6 +3,7 @@ import { type ComponentProps } from 'react'
 
 import { type ColorToken } from '#lib/colors.js'
 import { type RadiusToken, radii } from '#lib/radii.js'
+import { smart } from '#lib/smart-radius.js'
 import { merge } from '#lib/stylex.js'
 
 export type BadgeProps = Omit<ComponentProps<'span'>, 'color'> & {
@@ -10,6 +11,7 @@ export type BadgeProps = Omit<ComponentProps<'span'>, 'color'> & {
   highContrast?: boolean
   radius?: RadiusToken
   size?: '1' | '2' | '3'
+  smartRadius?: boolean
   variant?: 'solid' | 'soft' | 'surface' | 'outline'
 }
 
@@ -19,6 +21,7 @@ export function Badge({
   highContrast,
   radius,
   size = '1',
+  smartRadius,
   style,
   variant = 'soft',
   ...props
@@ -26,6 +29,7 @@ export function Badge({
   return (
     <span
       data-accent={color}
+      data-smart-icon=""
       {...props}
       {...merge(
         stylex.props(
@@ -34,6 +38,7 @@ export function Badge({
           highContrast && contrast[variant],
           sizes[size],
           radius && radii[radius],
+          smart(smartRadius),
         ),
         className,
         style,
@@ -42,12 +47,13 @@ export function Badge({
   )
 }
 
-// an InlineIcon somewhere inside
-const hasIcon = ':has([data-inline-icon])'
+// an icon beside the text: an svg that starts or ends the badge. text is not
+// an element, so an svg first may as well be last: the padding on both sides
+// moves, whichever edge the icon is at
+const hasIcon = ':has(> svg:is(:first-child, :last-child))'
 
 // ported from radix themes' badge.css, with a tighter gap and extra inline
-// padding on a pill. an icon beside the text goes in an InlineIcon, which
-// works out its own place
+// padding on a pill
 const styles = stylex.create({
   main: {
     // a rounded end cuts into the corners, so the text beside one gets more
@@ -55,21 +61,22 @@ const styles = stylex.create({
     // it that a full pill takes (1 - pi / 4). the pill's radius is half the
     // badge's height
     '--badge-edge':
-      'calc(max(0px, min(var(--outer-radius), var(--badge-pill)) - var(--badge-pill) / 2) * 0.4292)',
-    // with an InlineIcon the padding is halfway between the text's usual
-    // distance from the edge and the icon's: an icon is much closer to its
-    // edge, and the full padding across from it looks lopsided
+      'calc(max(0px, min(var(--outer-radius), var(--badge-pill)) - var(--badge-pill) / 2) * 0.4292 * var(--ui-smart-radius, 1))',
+    // with an icon the padding is halfway between the text's usual distance
+    // from the edge and the icon's: an icon is much closer to its edge, and
+    // the full padding across from it looks lopsided. smartRadius off keeps
+    // the usual padding
     '--badge-padding-balanced':
-      'calc((var(--badge-padding) + var(--badge-edge) * 1.5 + var(--badge-padding-block)) / 2)',
+      'calc(var(--badge-padding) + var(--badge-edge) + (var(--badge-padding-block) / 2 - var(--badge-padding) / 2 - var(--badge-edge) / 4) * var(--ui-smart-radius, 1))',
     '--badge-pill': 'calc(0.5lh + var(--badge-padding-block))',
-    // an InlineIcon moves out of that padding to sit as far from the edge as
-    // from the top and the bottom. in a rounded end it keeps half of the
-    // text's extra room: dead centre suits a round glyph, but leaves the
-    // corners of a square one against the curve. it moves out on both of its
-    // sides, as it can't tell which edge it is at, and the gap makes up for
-    // the side that faces the text
-    '--inline-icon-edge':
-      'calc((var(--badge-padding-block) - var(--badge-padding) - var(--badge-edge) / 2) / 2)',
+    // an icon moves out of that padding to sit as far from the edge as from
+    // the top and the bottom (theme.css applies it). in a rounded end it keeps
+    // half of the text's extra room: dead centre suits a round glyph, but
+    // leaves the corners of a square one against the curve. it moves out on
+    // both of its sides, as it can't tell which edge it is at, and the gap
+    // makes up for the side that faces the text
+    '--smart-icon-edge':
+      'calc((var(--badge-padding-block) - var(--badge-padding) - var(--badge-edge) / 2) / 2 * var(--ui-smart-radius, 1))',
     alignItems: 'center',
     backgroundColor: 'var(--badge-background)',
     boxShadow: 'var(--badge-shadow)',
@@ -78,7 +85,7 @@ const styles = stylex.create({
     flexShrink: 0,
     fontWeight: '500',
     gap: {
-      [hasIcon]: 'calc(var(--badge-gap) - var(--inline-icon-edge))',
+      [hasIcon]: 'calc(var(--badge-gap) - var(--smart-icon-edge))',
       default: 'var(--badge-gap)',
     },
     // not stretched by a flex or grid parent

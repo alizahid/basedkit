@@ -66,28 +66,152 @@ export const generateMetadata = title('text-field')
   </TextField.Root>
 </Example>
 
-### <Text id="common.inline-icon" />
+### <Text id="nav.icons" />
 
 <Example>
   <TextField.Root placeholder={useText('common.search')} size="1">
     <TextField.Slot>
-      <InlineIcon><MagnifyingGlassIcon /></InlineIcon>
+      <MagnifyingGlassIcon />
     </TextField.Slot>
   </TextField.Root>
 
   <TextField.Root placeholder={useText('common.search')}>
     <TextField.Slot>
-      <InlineIcon><MagnifyingGlassIcon /></InlineIcon>
+      <MagnifyingGlassIcon />
     </TextField.Slot>
   </TextField.Root>
 
   <TextField.Root placeholder={useText('common.email')} size="3" type="email" variant="soft">
     <TextField.Slot>
-      <InlineIcon><EnvelopeSimpleIcon /></InlineIcon>
+      <EnvelopeSimpleIcon />
     </TextField.Slot>
 
     <TextField.Slot side="end">
-      <InlineIcon><XIcon /></InlineIcon>
+      <XIcon />
+    </TextField.Slot>
+  </TextField.Root>
+</Example>
+
+### <Text id="common.smart-radius" />
+
+<Example>
+  <TextField.Root placeholder={useText('common.search')}>
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+  </TextField.Root>
+
+  <TextField.Root placeholder={useText('common.search')}  smartRadius={false}>
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+  </TextField.Root>
+</Example>
+
+<Example>
+  <TextField.Root placeholder={useText('common.search')}>
+    <TextField.Slot side="end">
+      <XIcon />
+    </TextField.Slot>
+  </TextField.Root>
+
+  <TextField.Root placeholder={useText('common.search')}  smartRadius={false}>
+    <TextField.Slot side="end">
+      <XIcon />
+    </TextField.Slot>
+  </TextField.Root>
+</Example>
+
+<Example>
+  <TextField.Root placeholder={useText('common.search')}>
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+
+    <TextField.Slot side="end">
+      <XIcon />
+    </TextField.Slot>
+  </TextField.Root>
+
+  <TextField.Root placeholder={useText('common.search')}  smartRadius={false}>
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+
+    <TextField.Slot side="end">
+      <XIcon />
+    </TextField.Slot>
+  </TextField.Root>
+</Example>
+
+<Example>
+  <TextField.Root placeholder={useText('common.search')} radius="full">
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+  </TextField.Root>
+
+  <TextField.Root placeholder={useText('common.search')} radius="full" smartRadius={false}>
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+  </TextField.Root>
+</Example>
+
+<Example>
+  <TextField.Root placeholder={useText('common.search')} radius="full">
+    <TextField.Slot side="end">
+      <XIcon />
+    </TextField.Slot>
+  </TextField.Root>
+
+  <TextField.Root placeholder={useText('common.search')} radius="full" smartRadius={false}>
+    <TextField.Slot side="end">
+      <XIcon />
+    </TextField.Slot>
+  </TextField.Root>
+</Example>
+
+<Example>
+  <TextField.Root placeholder={useText('common.search')} radius="full">
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+
+    <TextField.Slot side="end">
+      <XIcon />
+    </TextField.Slot>
+  </TextField.Root>
+
+  <TextField.Root placeholder={useText('common.search')} radius="full" smartRadius={false}>
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+
+    <TextField.Slot side="end">
+      <XIcon />
+    </TextField.Slot>
+  </TextField.Root>
+</Example>
+
+<Example>
+  <TextField.Root placeholder={useText('common.search')} radius="full" size="3" variant="soft">
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+
+    <TextField.Slot side="end">
+      <XIcon />
+    </TextField.Slot>
+  </TextField.Root>
+
+  <TextField.Root placeholder={useText('common.search')} radius="full" size="3" variant="soft" smartRadius={false}>
+    <TextField.Slot>
+      <MagnifyingGlassIcon />
+    </TextField.Slot>
+
+    <TextField.Slot side="end">
+      <XIcon />
     </TextField.Slot>
   </TextField.Root>
 </Example>

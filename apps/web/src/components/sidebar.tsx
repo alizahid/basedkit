@@ -15,7 +15,7 @@ type Props = {
 }
 
 // pages for components that may still change
-const preview = new Set<Page>(['inline-icon'])
+const preview = new Set<Page>()
 
 export function Sidebar({ sections, onNavigate }: Props) {
   const pathname = usePathname()

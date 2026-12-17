@@ -54,45 +54,61 @@ export const generateMetadata = title('badge')
 ### <Text id="common.with-icons" />
 
 <Example>
-  <Badge className="ps-1" color="green"><SealCheckIcon /><Text id="badge.verified" /></Badge>
-  <Badge className="ps-1.5" color="orange" radius="full"><ClockIcon /><Text id="badge.in-progress" /></Badge>
-  <Badge className="ps-1" color="red"><XCircleIcon /><Text id="badge.rejected" /></Badge>
-  <Badge className="ps-1" color="gray"><PencilSimpleIcon /><Text id="badge.draft" /></Badge>
+  <Badge color="green"><SealCheckIcon /><Text id="badge.verified" /></Badge>
+  <Badge color="orange" radius="full"><ClockIcon /><Text id="badge.in-progress" /></Badge>
+  <Badge color="red"><XCircleIcon /><Text id="badge.rejected" /></Badge>
+  <Badge color="gray"><PencilSimpleIcon /><Text id="badge.draft" /></Badge>
 </Example>
 
 <Example>
-  <Badge className="ps-2" color="green" radius="full" size="2" variant="solid"><SealCheckIcon weight="fill" /><Text id="badge.verified" /></Badge>
-  <Badge className="ps-2" radius="full" size="2" variant="surface"><TrendUpIcon /><Text id="badge.trending" /></Badge>
-  <Badge className="pe-2" color="gray" radius="full" size="2" variant="outline"><Text id="badge.docs" /><ArrowUpRightIcon /></Badge>
-  <Badge className="ps-2.5" color="green" radius="full" size="3"><SealCheckIcon /><Text id="badge.verified" /></Badge>
-</Example>
-
-### <Text id="common.inline-icon" />
-
-<Example>
-  <Badge color="green"><InlineIcon><SealCheckIcon /></InlineIcon><Text id="badge.verified" /></Badge>
-  <Badge color="orange" radius="full"><InlineIcon><ClockIcon /></InlineIcon><Text id="badge.in-progress" /></Badge>
-  <Badge color="red"><InlineIcon><XCircleIcon /></InlineIcon><Text id="badge.rejected" /></Badge>
-  <Badge color="gray"><InlineIcon><PencilSimpleIcon /></InlineIcon><Text id="badge.draft" /></Badge>
+  <Badge color="green" radius="full" size="2" variant="solid"><SealCheckIcon weight="fill" /><Text id="badge.verified" /></Badge>
+  <Badge radius="full" size="2" variant="surface"><TrendUpIcon /><Text id="badge.trending" /></Badge>
+  <Badge color="gray" radius="full" size="2" variant="outline"><Text id="badge.docs" /><ArrowUpRightIcon /></Badge>
+  <Badge color="green" radius="full" size="3"><SealCheckIcon /><Text id="badge.verified" /></Badge>
 </Example>
 
 <Example>
-  <Badge color="green" radius="full" size="2" variant="solid"><InlineIcon><SealCheckIcon weight="fill" /></InlineIcon><Text id="badge.verified" /></Badge>
-  <Badge radius="full" size="2" variant="surface"><InlineIcon><TrendUpIcon /></InlineIcon><Text id="badge.trending" /></Badge>
-  <Badge color="gray" radius="full" size="2" variant="outline"><Text id="badge.docs" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
-  <Badge color="green" radius="full" size="3"><InlineIcon><SealCheckIcon /></InlineIcon><Text id="badge.verified" /></Badge>
+  <Badge color="gray"><Text id="badge.docs" /><ArrowUpRightIcon /></Badge>
+  <Badge color="gray" size="2"><Text id="badge.docs" /><ArrowUpRightIcon /></Badge>
+  <Badge color="gray" size="3"><Text id="badge.docs" /><ArrowUpRightIcon /></Badge>
 </Example>
 
 <Example>
-  <Badge color="gray"><Text id="badge.docs" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
-  <Badge color="gray" size="2"><Text id="badge.docs" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
-  <Badge color="gray" size="3"><Text id="badge.docs" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
+  <Badge radius="full"><Text id="badge.docs" /><ArrowUpRightIcon /></Badge>
+  <Badge radius="full" size="2" variant="surface"><Text id="badge.trending" /><TrendUpIcon /></Badge>
+  <Badge color="green" radius="full" size="3" variant="solid"><SealCheckIcon weight="fill" /><Text id="badge.verified" /><ArrowUpRightIcon /></Badge>
+</Example>
+
+### <Text id="common.smart-radius" />
+
+<Example>
+  <Badge color="green"><SealCheckIcon /><Text id="badge.verified" /></Badge>
+  <Badge color="green" smartRadius={false}><SealCheckIcon /><Text id="badge.verified" /></Badge>
 </Example>
 
 <Example>
-  <Badge radius="full"><Text id="badge.docs" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
-  <Badge radius="full" size="2" variant="surface"><Text id="badge.trending" /><InlineIcon><TrendUpIcon /></InlineIcon></Badge>
-  <Badge color="green" radius="full" size="3" variant="solid"><InlineIcon><SealCheckIcon weight="fill" /></InlineIcon><Text id="badge.verified" /><InlineIcon><ArrowUpRightIcon /></InlineIcon></Badge>
+  <Badge color="gray"><Text id="badge.docs" /><ArrowUpRightIcon /></Badge>
+  <Badge color="gray" smartRadius={false}><Text id="badge.docs" /><ArrowUpRightIcon /></Badge>
+</Example>
+
+<Example>
+  <Badge color="green" radius="full"><SealCheckIcon /><Text id="badge.verified" /></Badge>
+  <Badge color="green" radius="full" smartRadius={false}><SealCheckIcon /><Text id="badge.verified" /></Badge>
+</Example>
+
+<Example>
+  <Badge color="gray" radius="full"><Text id="badge.docs" /><ArrowUpRightIcon /></Badge>
+  <Badge color="gray" radius="full" smartRadius={false}><Text id="badge.docs" /><ArrowUpRightIcon /></Badge>
+</Example>
+
+<Example>
+  <Badge radius="full"><Text id="badge.new" /></Badge>
+  <Badge radius="full" smartRadius={false}><Text id="badge.new" /></Badge>
+</Example>
+
+<Example>
+  <Badge color="green" radius="full" size="3" variant="solid"><SealCheckIcon weight="fill" /><Text id="badge.verified" /></Badge>
+  <Badge color="green" radius="full" size="3" variant="solid" smartRadius={false}><SealCheckIcon weight="fill" /><Text id="badge.verified" /></Badge>
 </Example>
 
 <Props page="badge" />
