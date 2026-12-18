@@ -1,5 +1,6 @@
 import '@/app/main.css'
 
+import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@wrksz/themes/next'
 import {
   BaseProvider,
@@ -160,6 +161,8 @@ export default async function Layout({
             </BaseProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
+
+        <Analytics />
       </body>
     </html>
   )
