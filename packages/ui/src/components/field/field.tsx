@@ -7,6 +7,7 @@ import {
 import * as stylex from '@stylexjs/stylex'
 import { type CSSProperties, type ReactNode } from 'react'
 
+import { FieldContext } from '#lib/field-item.js'
 import { merge } from '#lib/stylex.js'
 
 export type FieldProps = ComponentProps & {
@@ -40,7 +41,7 @@ export function Field({
         </Component.Label>
       ) : null}
 
-      {children}
+      <FieldContext value={true}>{children}</FieldContext>
 
       {hint ? (
         <Component.Description {...stylex.props(styles.hint)}>

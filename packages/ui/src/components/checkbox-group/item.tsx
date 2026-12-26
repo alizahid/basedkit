@@ -1,7 +1,10 @@
+'use client'
+
 import * as stylex from '@stylexjs/stylex'
 
 import { Checkbox, type CheckboxProps } from '#components/checkbox/checkbox.js'
 import { controlStyles, group } from '#lib/control.js'
+import { FieldItem } from '#lib/field-item.js'
 import { merge } from '#lib/stylex.js'
 
 export type CheckboxGroupItemProps = CheckboxProps
@@ -23,7 +26,8 @@ export function Item({
   }
 
   return (
-    <label
+    <FieldItem
+      render={<label />}
       {...merge(
         stylex.props(
           group.item,
@@ -38,6 +42,6 @@ export function Item({
       <Checkbox {...props} />
 
       <span {...stylex.props(group.text)}>{children}</span>
-    </label>
+    </FieldItem>
   )
 }

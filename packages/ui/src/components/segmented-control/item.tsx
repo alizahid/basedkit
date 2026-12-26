@@ -1,3 +1,5 @@
+'use client'
+
 import {
   Radio as Component,
   type RadioRootProps as ComponentProps,
@@ -5,6 +7,7 @@ import {
 import * as stylex from '@stylexjs/stylex'
 import { type CSSProperties } from 'react'
 
+import { FieldItem } from '#lib/field-item.js'
 import { merge } from '#lib/stylex.js'
 
 export type SegmentedControlItemProps = Omit<
@@ -24,13 +27,16 @@ export function Item({
   ...props
 }: SegmentedControlItemProps) {
   return (
-    <Component.Root {...props} {...stylex.props(styles.main)}>
+    <FieldItem
+      render={<Component.Root {...props} />}
+      {...stylex.props(styles.main)}
+    >
       <span {...stylex.props(styles.separator)} />
 
       <span {...merge(stylex.props(styles.label), className, style)}>
         {children}
       </span>
-    </Component.Root>
+    </FieldItem>
   )
 }
 
