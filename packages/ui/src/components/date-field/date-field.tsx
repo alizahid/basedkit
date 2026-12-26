@@ -1,11 +1,13 @@
 'use client'
 
+import { Field, type FieldControlProps } from '@base-ui/react/field'
 import { Popover as Component } from '@base-ui/react/popover'
 import * as stylex from '@stylexjs/stylex'
 import {
   type CSSProperties,
   type ComponentProps as ReactComponentProps,
   type ReactNode,
+  useId,
   useRef,
   useState,
 } from 'react'
@@ -96,8 +98,11 @@ type Value = Array<Date> | Date | DateFieldRange | null | undefined
 // instance. `side`, `align` and `sideOffset` move the calendar. while the
 // calendar is open it keeps the focus: tab goes round the
 // month buttons and the days. with a value, a button beside it clears it,
-// and so does escape, unless `clearable` is false. className and style go to the wrapper, which
-// is what looks like the field; everything else goes to the button inside
+// and so does escape, unless `clearable` is false. in a Field it takes the
+// label, the description, the error and the disabled state, and its value there
+// is the days as a form gets them, joined by commas. className and style go to
+// the wrapper, which is what looks like the field; everything else goes to the
+// button inside
 export function DateField({
   align,
   className,
@@ -130,6 +135,8 @@ export function DateField({
 }: DateFieldProps) {
   const field = useRef<HTMLDivElement>(null)
   const popup = useRef<HTMLDivElement>(null)
+
+  const id = useId()
 
   const [open, setOpen] = useState(false)
 
@@ -185,6 +192,9 @@ export function DateField({
 
   const label = text(mode, selected, locale)
 
+  // Field.Control is typed for an input; here it renders a button
+  const control = props as unknown as FieldControlProps
+
   return (
     <Component.Root
       // tab stays inside the calendar while it is open, going round its
@@ -200,97 +210,129 @@ export function DateField({
       }}
       open={open}
     >
-      {/* a button can't hold another button, so the field is a wrapper with
-          the trigger and the clear button side by side. it carries the
-          trigger's states itself, for the shared trigger styles */}
-      <div
-        data-accent={color}
-        data-disabled={disabled ? '' : undefined}
-        data-placeholder={label ? undefined : ''}
-        data-popup-open={open ? '' : undefined}
-        ref={field}
-        {...merge(
-          stylex.props(
-            trigger.trigger,
-            triggerVariants[variant],
-            triggerSizes[size],
-            radius && radii[radius],
-            smart(smartRadius),
-          ),
-          className,
-          style,
+      <Field.Control
+        {...control}
+        disabled={disabled}
+        name={name}
+        onBlur={(event) => {
+          control.onBlur?.(event)
+
+          // focus went to the calendar, which gives it back when it closes:
+          // the field hasn't been left yet
+          if (open) {
+            event.preventBaseUIHandler()
+          }
+        }}
+        // escape clears the value, as in a combobox: by then the calendar is
+        // shut, as it keeps the focus while open. the event stops here, so a
+        // dialog around the field stays open
+        onKeyDown={(event) => {
+          control.onKeyDown?.(event)
+
+          if (event.key === 'Escape' && clearable && label) {
+            event.stopPropagation()
+
+            commit([])
+          }
+        }}
+        render={(
+          { name: sent, ...button }: ReactComponentProps<'button'>,
+          state,
+        ) => (
+          <>
+            {/* a button can't hold another button, so the field is a wrapper
+                with the trigger and the clear button side by side. it carries
+                the trigger's states itself, for the shared trigger styles */}
+            <div
+              data-accent={color}
+              data-disabled={state.disabled ? '' : undefined}
+              data-invalid={state.valid === false ? '' : undefined}
+              data-placeholder={label ? undefined : ''}
+              data-popup-open={open ? '' : undefined}
+              ref={field}
+              {...merge(
+                stylex.props(
+                  trigger.trigger,
+                  triggerVariants[variant],
+                  triggerSizes[size],
+                  radius && radii[radius],
+                  smart(smartRadius),
+                ),
+                className,
+                style,
+              )}
+            >
+              <Component.Trigger
+                {...button}
+                // a label takes the place of what is in the button, so the
+                // date is added to it
+                aria-labelledby={
+                  button['aria-labelledby'] &&
+                  `${button['aria-labelledby']} ${id}`
+                }
+                {...stylex.props(styles.trigger)}
+              >
+                {glyph ? (
+                  <span {...stylex.props(trigger.icon, styles.icon)}>
+                    {glyph}
+                  </span>
+                ) : null}
+
+                {/* a date is formatted in the reader's time zone, which the
+                    server may not share */}
+                <span
+                  id={id}
+                  suppressHydrationWarning
+                  {...stylex.props(trigger.value, styles.value)}
+                >
+                  {label || placeholder}
+                </span>
+              </Component.Trigger>
+
+              {clearable && label && !state.disabled ? (
+                // for the pointer: out of the tab order, as it has no focus
+                // ring of its own. the keyboard has escape
+                <button
+                  aria-label={clearLabel}
+                  onClick={() => {
+                    commit([])
+
+                    // the button is about to go, and would take the focus
+                    // with it
+                    field.current?.querySelector('button')?.focus()
+                  }}
+                  tabIndex={-1}
+                  type="button"
+                  {...stylex.props(input.action, trigger.icon, styles.clear)}
+                >
+                  <CrossIcon {...stylex.props(icon.small)} />
+                </button>
+              ) : null}
+
+              <CaretDownIcon
+                {...stylex.props(
+                  icon.small,
+                  trigger.icon,
+                  trigger.chevron,
+                  styles.chevron,
+                )}
+              />
+            </div>
+
+            {sent
+              ? selected.map((date) => (
+                  <input
+                    key={key(date)}
+                    name={sent}
+                    type="hidden"
+                    value={key(date)}
+                  />
+                ))
+              : null}
+          </>
         )}
-      >
-        <Component.Trigger
-          disabled={disabled}
-          {...props}
-          // escape clears the value, as in a combobox: by then the calendar
-          // is shut, as it keeps the focus while open. the event stops here,
-          // so a dialog around the field stays open
-          onKeyDown={(event) => {
-            props.onKeyDown?.(event)
-
-            if (event.key === 'Escape' && clearable && label) {
-              event.stopPropagation()
-
-              commit([])
-            }
-          }}
-          {...stylex.props(styles.trigger)}
-        >
-          {glyph ? (
-            <span {...stylex.props(trigger.icon, styles.icon)}>{glyph}</span>
-          ) : null}
-
-          {/* a date is formatted in the reader's time zone, which the server
-              may not share */}
-          <span
-            suppressHydrationWarning
-            {...stylex.props(trigger.value, styles.value)}
-          >
-            {label || placeholder}
-          </span>
-        </Component.Trigger>
-
-        {clearable && label && !disabled ? (
-          // for the pointer: out of the tab order, as it has no focus ring
-          // of its own. the keyboard has escape
-          <button
-            aria-label={clearLabel}
-            onClick={() => {
-              commit([])
-
-              // the button is about to go, and would take the focus with it
-              field.current?.querySelector('button')?.focus()
-            }}
-            tabIndex={-1}
-            type="button"
-            {...stylex.props(input.action, trigger.icon, styles.clear)}
-          >
-            <CrossIcon {...stylex.props(icon.small)} />
-          </button>
-        ) : null}
-
-        <CaretDownIcon
-          {...stylex.props(
-            icon.small,
-            trigger.icon,
-            trigger.chevron,
-            styles.chevron,
-          )}
-        />
-      </div>
-
-      {name
-        ? selected.map((date) => (
-            <input
-              key={key(date)}
-              name={name}
-              type="hidden"
-              value={key(date)}
-            />
-          ))
-        : null}
+        value={selected.map(key).join(',')}
+      />
 
       {/* focus starts on a day, the picked one or today, so the arrow keys
           work straight away */}
