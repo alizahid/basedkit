@@ -23,6 +23,10 @@ const program = ts.createProgram(entries, {
   module: ts.ModuleKind.NodeNext,
   moduleResolution: ts.ModuleResolutionKind.NodeNext,
   noEmit: true,
+  // the library's own imports point at dist; with these typescript reads the
+  // source behind them, built or not
+  outDir: resolve(ui, '../dist'),
+  rootDir: ui,
   skipLibCheck: true,
   strict: true,
   target: ts.ScriptTarget.ES2022,

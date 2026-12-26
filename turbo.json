@@ -11,11 +11,16 @@
       "persistent": true,
       "dependsOn": ["basedkit#build"]
     },
+    "dev:types": {
+      "cache": false,
+      "persistent": true,
+      "dependsOn": ["basedkit#build"]
+    },
     "generate": {
       "cache": false
     },
     "typecheck": {
-      "dependsOn": ["^typecheck"]
+      "dependsOn": ["^build"]
     }
   }
 }

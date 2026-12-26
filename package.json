@@ -7,7 +7,7 @@
   ],
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo run dev",
+    "dev": "turbo run dev dev:types",
     "lint": "ultracite fix",
     "prepare": "husky",
     "release": "bun run --cwd packages/ui release",

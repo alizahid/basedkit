@@ -5,36 +5,30 @@
   "homepage": "https://basedkit.vercel.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alizahid/base-ui.git",
+    "url": "git+https://github.com/alizahid/basedkit.git",
     "directory": "packages/ui"
   },
   "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "type": "module",
   "imports": {
-    "#components/*": {
-      "types": "./src/components/*",
-      "default": "./dist/components/*"
-    },
-    "#hooks/*": {
-      "types": "./src/hooks/*",
-      "default": "./dist/hooks/*"
-    },
-    "#lib/*": {
-      "types": "./src/lib/*",
-      "default": "./dist/lib/*"
-    }
+    "#components/*": "./dist/components/*",
+    "#hooks/*": "./dist/hooks/*",
+    "#lib/*": "./dist/lib/*"
   },
   "exports": {
     ".": {
-      "types": "./src/index.ts",
+      "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
     "./date-field": {
-      "types": "./src/components/date-field/index.ts",
+      "types": "./dist/components/date-field/index.d.ts",
       "default": "./dist/components/date-field/index.js"
     },
     "./phone-field": {
-      "types": "./src/components/phone-field/index.ts",
+      "types": "./dist/components/phone-field/index.d.ts",
       "default": "./dist/components/phone-field/index.js"
     },
     "./changelog.md": "./changelog.md",
@@ -48,8 +42,9 @@
     "changelog.md"
   ],
   "scripts": {
-    "build": "node ./esbuild.config.mjs",
+    "build": "node ./esbuild.config.mjs && tsc --emitDeclarationOnly",
     "dev": "node ./esbuild.config.mjs --watch",
+    "dev:types": "tsc --emitDeclarationOnly --watch --preserveWatchOutput",
     "prepublishOnly": "rm -rf dist && bun run build && cp ../../readme.md ../../license .",
     "release": "GITHUB_TOKEN=$(gh auth token) release-it",
     "typecheck": "tsc --noEmit"

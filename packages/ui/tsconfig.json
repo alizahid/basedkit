@@ -1,6 +1,10 @@
 {
   "extends": "@repo/typescript-config/react.json",
   "compilerOptions": {
+    // the package's own `imports` point at dist; these two let typescript find
+    // the source behind them
+    "outDir": "dist",
+    "rootDir": "src",
     "strictNullChecks": true
   },
   "include": ["src"],
