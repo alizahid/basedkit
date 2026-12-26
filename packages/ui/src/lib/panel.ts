@@ -32,7 +32,8 @@ export const panel = stylex.create({
     borderRadius: 'var(--inset-radius)',
     boxShadow: 'var(--panel-shadow)',
     color: 'var(--gray-12)',
-    maxWidth: 'calc(var(--ui-spacing) * 128)',
+    maxHeight: 'var(--available-height)',
+    maxWidth: 'min(calc(var(--ui-spacing) * 128), var(--available-width))',
     // as wide as its trigger at least, unless what is inside has a width of
     // its own, like a calendar
     minWidth: 'var(--panel-min-width, var(--anchor-width))',

@@ -9,6 +9,7 @@ export const listbox = stylex.create({
     boxShadow: 'var(--panel-shadow)',
     color: 'var(--gray-12)',
     maxHeight: 'var(--available-height)',
+    maxWidth: 'var(--available-width)',
     // a select lines the selected item's text up with the trigger's, which
     // pulls the popup out past the trigger's start edge (data-side is "none"
     // then). the extra width keeps it covering the trigger's far edge too

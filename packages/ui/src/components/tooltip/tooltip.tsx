@@ -112,7 +112,7 @@ const styles = stylex.create({
     cursor: 'default',
     fontSize: 'var(--ui-text-xs)',
     lineHeight: 'var(--ui-text-xs--line-height)',
-    maxWidth: 'calc(var(--ui-spacing) * 96)',
+    maxWidth: 'min(calc(var(--ui-spacing) * 96), var(--available-width))',
     paddingBlock: 'var(--ui-spacing)',
     paddingInline: 'calc(var(--ui-spacing) * 2)',
     // as in radix, only the delayed open animates: closing, and opening
