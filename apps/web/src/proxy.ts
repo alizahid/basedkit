@@ -46,7 +46,8 @@ export default function proxy(request: NextRequest) {
   const response = intl(request)
 
   response.headers.append('vary', 'Accept')
-  response.headers.set(
+  // added to the one next-intl sets, which names the page's other languages
+  response.headers.append(
     'link',
     `<${markdown}>; rel="alternate"; type="text/markdown"`,
   )
