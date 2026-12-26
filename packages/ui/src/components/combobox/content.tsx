@@ -17,7 +17,9 @@ import { merge } from '#lib/stylex.js'
 import { ThemeContext } from '#lib/theme.js'
 
 import { FooterContext, focusable } from './context.js'
+import { Group } from './group.js'
 import { Item } from './item.js'
+import { Label } from './label.js'
 import { itemLabel } from './utils.js'
 
 export type ComboboxContentProps = Omit<ComboboxPopupProps, 'children'> &
@@ -36,15 +38,15 @@ export type ComboboxContentProps = Omit<ComboboxPopupProps, 'children'> &
 
 // children are optional. left out, each of the root's `items` renders as an
 // Item showing its label, which covers a plain list of strings or of
-// { label, value } objects. pass a function, (item) => <Combobox.Item />, for
-// custom rows. `empty` is shown when nothing matches what was typed, and
-// `status` whenever it is set ("Loading…"). `search` takes a Combobox.Search,
-// for a popup that holds its own filter input. `footer` is a row under the
-// results for links and buttons, a way to everything or an action: it stays
-// while the results scroll or run out, and arrow down from the last result
-// moves focus into it. `side`, `align` and
-// `sideOffset` move the popup, and `anchor` positions it against another
-// element than the input or trigger
+// { label, value } objects, and { label, items } renders as a labelled group.
+// pass a function, (item) => <Combobox.Item />, for custom rows. `empty` is
+// shown when nothing matches what was typed, and `status` whenever it is set
+// ("Loading…"). `search` takes a Combobox.Search, for a popup that holds its
+// own filter input. `footer` is a row under the results for links and buttons,
+// a way to everything or an action: it stays while the results scroll or run
+// out, and arrow down from the last result moves focus into it. `side`,
+// `align` and `sideOffset` move the popup, and `anchor` positions it against
+// another element than the input or trigger
 export function Content({
   align,
   anchor,
@@ -169,11 +171,23 @@ function Footer({ children }: { children: ReactNode }) {
   )
 }
 
-function renderItem(item: unknown) {
+// keyed by index, as two items may share a label
+function renderItem(item: unknown, index: number) {
   const label = itemLabel(item)
 
+  // a group: { label, items }
+  if (typeof item === 'object' && item !== null && 'items' in item) {
+    return (
+      <Group items={item.items as Array<unknown>} key={index}>
+        <Label>{label}</Label>
+
+        <Component.Collection>{renderItem}</Component.Collection>
+      </Group>
+    )
+  }
+
   return (
-    <Item key={label} value={item}>
+    <Item key={index} value={item}>
       {label}
     </Item>
   )

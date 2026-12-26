@@ -165,11 +165,11 @@ export function Root({
                           ) : null}
 
                           <Autocomplete.Collection>
-                            {(item: CommandBarItem) => (
+                            {(item: CommandBarItem, position: number) => (
                               <Autocomplete.Item
                                 data-accent={item.color}
                                 disabled={item.disabled}
-                                key={item.label}
+                                key={position}
                                 onClick={() => {
                                   item.onSelect?.()
                                   setOpen(false)

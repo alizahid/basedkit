@@ -85,14 +85,15 @@ export function Input({
         <Component.Chips {...stylex.props(chips.chips)}>
           <Component.Value>
             {(values: ReadonlyArray<unknown>) =>
-              values.map((value) => {
+              values.map((value, index) => {
                 const label = itemLabel(value)
 
                 return (
                   <Component.Chip
                     aria-label={label}
                     data-chip=""
-                    key={label}
+                    // biome-ignore lint/suspicious/noArrayIndexKey: two values may share a label, and a chip has no state to mix up
+                    key={index}
                     {...stylex.props(chips.chip)}
                   >
                     {label}

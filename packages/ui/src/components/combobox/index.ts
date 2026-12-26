@@ -1,3 +1,5 @@
+import { Combobox as Component } from '@base-ui/react/combobox'
+
 import { Content } from './content.js'
 import { Group } from './group.js'
 import { Input } from './input.js'
@@ -9,6 +11,8 @@ import { Separator } from './separator.js'
 import { Trigger } from './trigger.js'
 
 export const Combobox = {
+  // for custom rows inside a Group: (item) => <Combobox.Item />
+  Collection: Component.Collection,
   Content,
   Group,
   Input,

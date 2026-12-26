@@ -107,13 +107,14 @@ export function Content({
   )
 }
 
-function renderItem(item: unknown) {
+// keyed by index, as two items may share a label
+function renderItem(item: unknown, index: number) {
   const label = itemLabel(item)
 
   // a group: { label, items }
   if (typeof item === 'object' && item !== null && 'items' in item) {
     return (
-      <Group items={item.items as Array<unknown>} key={label}>
+      <Group items={item.items as Array<unknown>} key={index}>
         <Label>{label}</Label>
 
         <Component.Collection>{renderItem}</Component.Collection>
@@ -122,7 +123,7 @@ function renderItem(item: unknown) {
   }
 
   return (
-    <Item key={label} value={item}>
+    <Item key={index} value={item}>
       {label}
     </Item>
   )
