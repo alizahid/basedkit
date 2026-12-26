@@ -1,9 +1,11 @@
 'use client'
 
 import { DirectionProvider } from '@base-ui/react/direction-provider'
+import * as stylex from '@stylexjs/stylex'
 import { type ReactNode } from 'react'
 
 import { type ColorToken, type GrayToken, getGray } from '#lib/colors.js'
+import { merge } from '#lib/stylex.js'
 import { ThemeContext } from '#lib/theme.js'
 
 export type BaseProviderProps = {
@@ -43,12 +45,12 @@ export function BaseProvider({
           follow */}
       <DirectionProvider direction={direction}>
         <div
-          className={className}
           data-accent={accent}
           data-gray={gray}
           data-panel-background={panelBackground}
           data-radius={radius}
           data-smart-radius={smartRadius}
+          {...merge(stylex.props(styles.main), className)}
         >
           {children}
         </div>
@@ -56,3 +58,11 @@ export function BaseProvider({
     </ThemeContext>
   )
 }
+
+const styles = stylex.create({
+  // keeps the page's own z-indexes, a sticky header's for instance, under
+  // the popups portaled out of here
+  main: {
+    isolation: 'isolate',
+  },
+})
