@@ -9,9 +9,11 @@ import {
 import * as stylex from '@stylexjs/stylex'
 import { type CSSProperties, type ReactNode, use, useRef } from 'react'
 
+import { useRefs } from '#hooks/use-refs.js'
 import { type ColorToken } from '#lib/colors.js'
 import { listbox, listboxSize, listboxVariants } from '#lib/listbox.js'
 import { panel } from '#lib/panel.js'
+import { popupName } from '#lib/popup-name.js'
 import { SizeContext } from '#lib/size.js'
 import { merge } from '#lib/stylex.js'
 import { ThemeContext } from '#lib/theme.js'
@@ -56,6 +58,7 @@ export function Content({
   empty,
   footer,
   highContrast,
+  ref,
   search,
   side,
   sideOffset = 4,
@@ -81,6 +84,7 @@ export function Content({
           data-accent={color ?? theme.accent}
           data-gray={theme.gray}
           {...props}
+          ref={useRefs(popupName, ref)}
           {...merge(
             stylex.props(
               listbox.content,

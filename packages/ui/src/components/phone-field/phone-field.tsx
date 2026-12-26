@@ -144,6 +144,8 @@ export function PhoneField({
 
   const countries = useMemo(() => list(locale), [locale])
 
+  const selected = countries.find((item) => item.value === state.country)
+
   const invalid = state.text.trim() !== '' && !state.valid
 
   useLayoutEffect(() => {
@@ -272,12 +274,15 @@ export function PhoneField({
               }
             }}
             size={size}
-            value={
-              countries.find((item) => item.value === state.country) ?? null
-            }
+            value={selected ?? null}
           >
             <Component.Trigger
-              aria-label={countryLabel}
+              aria-label={
+                selected ? `${countryLabel}: ${selected.label}` : countryLabel
+              }
+              // the browser may write a country's name another way than the
+              // server
+              suppressHydrationWarning
               {...stylex.props(input.action, styles.trigger)}
             >
               <Flag country={state.country} />

@@ -6,6 +6,7 @@ import { useState } from 'react'
 type Props = {
   back: string
   completed: string
+  completedLabel: string
   linear?: boolean
   next: string
   steps: Array<{
@@ -16,12 +17,24 @@ type Props = {
 
 // a stepper with the back and next buttons that usually drive one. the state
 // is why this is a client component
-export function StepperDemo({ back, completed, linear, next, steps }: Props) {
+export function StepperDemo({
+  back,
+  completed,
+  completedLabel,
+  linear,
+  next,
+  steps,
+}: Props) {
   const [value, setValue] = useState(1)
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
-      <Stepper.Root linear={linear} onValueChange={setValue} value={value}>
+      <Stepper.Root
+        completedLabel={completedLabel}
+        linear={linear}
+        onValueChange={setValue}
+        value={value}
+      >
         {steps.map((step) => (
           <Stepper.Step key={step.label} label={step.label}>
             {step.content}

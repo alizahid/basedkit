@@ -29,6 +29,8 @@ export type StepperRootProps = Omit<
   // the check a finished step shows, unless the step has its own. null
   // leaves the step's number or icon in place
   completedIcon?: ReactNode
+  // what screen readers hear for a finished step's indicator
+  completedLabel?: string
   // steps ahead of the active one can't be clicked, only the ones behind
   linear?: boolean
   onValueChange?: (value: number) => void
@@ -54,6 +56,7 @@ export function Root({
   className,
   color,
   completedIcon,
+  completedLabel = 'Completed',
   linear,
   onValueChange,
   orientation = 'horizontal',
@@ -90,10 +93,16 @@ export function Root({
       <Scroller as="ol" {...stylex.props(styles.list)}>
         {steps.map((step, index) => {
           const state = stateOf(index, value)
+          const done = state === 'completed'
+          const name = step.props['aria-label']
 
           const inner = (
             <>
               <span
+                {...(done && {
+                  'aria-label': completedLabel,
+                  role: 'img',
+                })}
                 {...stylex.props(styles.indicator, radius && radii[radius])}
               >
                 {mark(step.props, state, index, size, completedIcon)}
@@ -108,7 +117,8 @@ export function Root({
           const shared = {
             'aria-busy': step.props.loading || undefined,
             'aria-current': state === 'active' ? ('step' as const) : undefined,
-            'aria-label': step.props['aria-label'],
+            // it takes the place of everything inside, the indicator too
+            'aria-label': name && done ? `${name}, ${completedLabel}` : name,
             ...stylex.props(styles.step),
           }
 

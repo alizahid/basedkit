@@ -17,6 +17,8 @@ export type NumberFieldProps = Omit<
 > & {
   className?: string
   color?: ColorToken | 'gray'
+  decreaseLabel?: string
+  increaseLabel?: string
   placeholder?: string
   radius?: RadiusToken
   ref?: Ref<HTMLInputElement>
@@ -26,13 +28,16 @@ export type NumberFieldProps = Omit<
 }
 
 // the TextField look around base ui's number field. className and style go to
-// the visible wrapper, the label, the placeholder and the ref to the input,
-// so focusing the ref focuses the field
+// the visible wrapper, the label, the role description, the placeholder and
+// the ref to the input, so focusing the ref focuses the field
 export function NumberField({
   'aria-label': label,
   'aria-labelledby': labelledBy,
+  'aria-roledescription': description = 'Number field',
   className,
   color,
+  decreaseLabel = 'Decrease',
+  increaseLabel = 'Increase',
   placeholder,
   radius,
   ref,
@@ -56,19 +61,26 @@ export function NumberField({
           style,
         )}
       >
-        <Component.Decrement {...stylex.props(styles.button, styles.start)}>
+        <Component.Decrement
+          aria-label={decreaseLabel}
+          {...stylex.props(styles.button, styles.start)}
+        >
           <MinusIcon {...stylex.props(icon.line)} />
         </Component.Decrement>
 
         <Component.Input
           aria-label={label}
           aria-labelledby={labelledBy}
+          aria-roledescription={description}
           placeholder={placeholder}
           ref={ref}
           {...stylex.props(input.input, styles.input)}
         />
 
-        <Component.Increment {...stylex.props(styles.button, styles.end)}>
+        <Component.Increment
+          aria-label={increaseLabel}
+          {...stylex.props(styles.button, styles.end)}
+        >
           <PlusIcon {...stylex.props(icon.line)} />
         </Component.Increment>
       </Component.Group>

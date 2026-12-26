@@ -26,6 +26,7 @@ import {
   Menu,
   NavigationMenu,
   NumberField,
+  type NumberFieldProps,
   OTPField,
   Overlay,
   Popover,
@@ -42,6 +43,7 @@ import {
   Slot,
   Spinner,
   Stepper,
+  type StepperRootProps,
   Switch,
   Table,
   TabNav,
@@ -75,7 +77,29 @@ import { Example } from './components/example'
 import { Pre } from './components/pre'
 import { Props } from './components/props'
 import { Source } from './components/source'
-import { Text } from './components/text'
+import { Text, useText } from './components/text'
+
+// these two have labels only screen readers hear. they are set here, in the
+// page's language, to keep them out of every example's code
+function LabelledNumberField(props: NumberFieldProps) {
+  return (
+    <NumberField
+      aria-roledescription={useText('number-field.number-field')}
+      decreaseLabel={useText('number-field.decrease')}
+      increaseLabel={useText('number-field.increase')}
+      {...props}
+    />
+  )
+}
+
+function LabelledStepper(props: StepperRootProps) {
+  return (
+    <Stepper.Root
+      completedLabel={useText('stepper.completed-label')}
+      {...props}
+    />
+  )
+}
 
 const components: MDXComponents = {
   AsyncCombobox,
@@ -111,7 +135,7 @@ const components: MDXComponents = {
   LoadingOverlay,
   LoadingOverlayDemo,
   NavigationMenuAnchorDemo,
-  NumberField,
+  NumberField: LabelledNumberField,
   OTPField,
   Overlay,
   PhoneField,
@@ -214,7 +238,10 @@ export function useMDXComponents(): MDXComponents {
       Separator: Select.Separator,
       Trigger: Select.Trigger,
     },
-    Stepper,
+    Stepper: {
+      ...Stepper,
+      Root: LabelledStepper,
+    },
     Table,
     TabNav: {
       Link: TabNav.Link,

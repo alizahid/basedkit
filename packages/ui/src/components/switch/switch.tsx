@@ -54,6 +54,7 @@ export function Switch({
 // uses more than one of them they must not overlap
 const checked = ':is([data-checked])'
 const disabled = ':is([data-disabled])'
+const invalid = ':is([data-invalid]:not([data-disabled]))'
 const active = ':is(:active:not([data-checked], [data-disabled]))'
 const checkedIdle = ':is([data-checked]:not(:active, [data-disabled]))'
 const checkedActive = ':is([data-checked]:active:not([data-disabled]))'
@@ -61,7 +62,7 @@ const still = '@media (prefers-reduced-motion: reduce)'
 
 // radix themes' switch, with its sliding gradient track, filters and stacked
 // thumb shadows reduced to a colour fade and a thumb that moves on the
-// compositor
+// compositor. the invalid state is ours, for Field
 const styles = stylex.create({
   main: {
     // the thumb travels the other way in rtl
@@ -79,6 +80,7 @@ const styles = stylex.create({
     borderRadius: 'calc(infinity * 1px)',
     boxShadow: {
       [disabled]: 'var(--switch-shadow-disabled, none)',
+      [invalid]: 'inset 0 0 0 1px var(--red-8)',
       default: 'var(--switch-shadow, none)',
     },
     cursor: {
@@ -89,7 +91,8 @@ const styles = stylex.create({
     flexShrink: 0,
     height: 'var(--switch-height)',
     outline: {
-      ':focus-visible': '2px solid var(--focus-8)',
+      ':focus-visible:not([data-invalid])': '2px solid var(--focus-8)',
+      ':is([data-invalid]):focus-visible': '2px solid var(--red-8)',
       default: 'none',
     },
     outlineOffset: 2,

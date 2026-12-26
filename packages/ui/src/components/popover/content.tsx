@@ -8,7 +8,9 @@ import {
 import * as stylex from '@stylexjs/stylex'
 import { type CSSProperties, use } from 'react'
 
+import { useRefs } from '#hooks/use-refs.js'
 import { panel, panelSizes } from '#lib/panel.js'
+import { popupName } from '#lib/popup-name.js'
 import { merge } from '#lib/stylex.js'
 import { ThemeContext } from '#lib/theme.js'
 
@@ -21,11 +23,12 @@ export type PopoverContentProps = PopoverPopupProps &
 
 // opens below the trigger, lined up with its start edge, as in radix. `side`,
 // `align` and `sideOffset` move it. capped at 512px wide; a max-w class
-// changes that
+// changes that. it is named after its trigger, unless it has an aria-label
 export function Content({
   align = 'start',
   anchor,
   className,
+  ref,
   side,
   sideOffset = 8,
   size = '2',
@@ -50,6 +53,7 @@ export function Content({
           data-accent={theme.accent}
           data-gray={theme.gray}
           {...props}
+          ref={useRefs(popupName, ref)}
           {...merge(
             stylex.props(panel.content, panel.motion, panelSizes[size]),
             className,

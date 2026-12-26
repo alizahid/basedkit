@@ -395,9 +395,12 @@
   },
   "number-field": {
     "between-1-and-10": "بين 1 و10.",
+    "decrease": "إنقاص",
     "format": "التنسيق",
     "guests": "الضيوف",
+    "increase": "زيادة",
     "min-max-and-step": "الحد الأدنى والأقصى والخطوة",
+    "number-field": "حقل رقمي",
     "price": "السعر",
     "quantity": "الكمية"
   },
@@ -526,6 +529,7 @@
   "stepper": {
     "back": "رجوع",
     "completed": "اكتملت كل الخطوات. ارجع لتغيير شيء ما.",
+    "completed-label": "مكتملة",
     "create-an-account": "أنشئ حسابًا",
     "final-step": "الخطوة الأخيرة",
     "first-step": "الخطوة الأولى",

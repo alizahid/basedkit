@@ -15,9 +15,13 @@ export type ControlProps = {
 
 // stylex doesn't order these against each other, so they must not overlap
 const on = ':is(:is([data-checked], [data-indeterminate]):not([data-disabled]))'
+const onValid =
+  ':is(:is([data-checked], [data-indeterminate]):not([data-disabled], [data-invalid]))'
 const disabled = ':is([data-disabled])'
+const invalid = ':is([data-invalid]:not([data-disabled]))'
 
-// ported from radix themes' base-checkbox.css and base-radio.css
+// ported from radix themes' base-checkbox.css and base-radio.css. the invalid
+// state is ours, for Field
 
 export const control = stylex.create({
   main: {
@@ -30,7 +34,8 @@ export const control = stylex.create({
     boxShadow: {
       [disabled]:
         'inset 0 0 0 1px var(--control-border-disabled, var(--gray-a6))',
-      [on]: 'none',
+      [invalid]: 'inset 0 0 0 1px var(--red-8)',
+      [onValid]: 'none',
       default: 'inset 0 0 0 1px var(--control-border, var(--gray-a7))',
     },
     color: {
@@ -48,7 +53,8 @@ export const control = stylex.create({
     // in a group item this centres the control on the first line of text
     marginBlock: 'var(--control-offset, 0px)',
     outline: {
-      ':focus-visible': '2px solid var(--focus-8)',
+      ':focus-visible:not([data-invalid])': '2px solid var(--focus-8)',
+      ':is([data-invalid]):focus-visible': '2px solid var(--red-8)',
       default: 'none',
     },
     outlineOffset: 2,

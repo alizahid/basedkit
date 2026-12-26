@@ -395,9 +395,12 @@
   },
   "number-field": {
     "between-1-and-10": "Between 1 and 10.",
+    "decrease": "Decrease",
     "format": "Format",
     "guests": "Guests",
+    "increase": "Increase",
     "min-max-and-step": "Min, max and step",
+    "number-field": "Number field",
     "price": "Price",
     "quantity": "Quantity"
   },
@@ -526,6 +529,7 @@
   "stepper": {
     "back": "Back",
     "completed": "All steps completed. Go back to change something.",
+    "completed-label": "Completed",
     "create-an-account": "Create an account",
     "final-step": "Final step",
     "first-step": "First step",

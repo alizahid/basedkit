@@ -1935,6 +1935,11 @@
           "type": "ColorToken | 'gray'"
         },
         {
+          "default": "'Decrease'",
+          "name": "decreaseLabel",
+          "type": "string"
+        },
+        {
           "name": "defaultValue",
           "type": "number"
         },
@@ -1942,6 +1947,11 @@
           "default": "false",
           "name": "disabled",
           "type": "boolean"
+        },
+        {
+          "default": "'Increase'",
+          "name": "increaseLabel",
+          "type": "string"
         },
         {
           "name": "max",
@@ -2916,6 +2926,11 @@
         {
           "name": "completedIcon",
           "type": "ReactNode"
+        },
+        {
+          "default": "'Completed'",
+          "name": "completedLabel",
+          "type": "string"
         },
         {
           "name": "linear",
