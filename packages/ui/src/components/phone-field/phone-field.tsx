@@ -121,15 +121,19 @@ export function PhoneField({
     read(value ?? defaultValue ?? '', defaultCountry),
   )
 
-  // a `value` from outside that isn't what was last reported replaces the text
+  // a `value` from outside that isn't what was last reported replaces the
+  // text. it may be the same number written another way, with spaces or
+  // without its country code, so it is compared once it has been read
   const reported = useRef(state.number)
 
   if (value !== undefined && value !== reported.current) {
     const next = read(value, state.country)
 
-    reported.current = next.number
+    if (next.number !== reported.current) {
+      reported.current = next.number
 
-    setState(next)
+      setState(next)
+    }
   }
 
   // an invalid number only shows as invalid once the field has been left
@@ -309,8 +313,14 @@ export function PhoneField({
         autoComplete="tel"
         inputMode="tel"
         {...props}
-        aria-invalid={touched && invalid ? true : undefined}
-        data-invalid={touched && invalid ? '' : undefined}
+        // only while there is something to add: an undefined here would undo
+        // the invalid state a Field around it sets
+        {...(touched && invalid
+          ? {
+              'aria-invalid': true,
+              'data-invalid': '',
+            }
+          : null)}
         onBlur={(event) => {
           setFocused(false)
           setTouched(true)
