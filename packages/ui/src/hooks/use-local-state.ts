@@ -15,6 +15,8 @@ function subscribe(listener: () => void) {
   return () => window.removeEventListener('storage', listener)
 }
 
+// undefined when nothing is stored. null is a value like any other, so
+// callers check for undefined rather than use ??
 function parse(raw: string | null) {
   try {
     return raw === null ? undefined : JSON.parse(raw)
@@ -58,11 +60,13 @@ export function useLocalState<T>(key: string, initial?: T) {
 
   const set = useCallback<Dispatch<SetStateAction<T | undefined>>>(
     (value) => {
+      const previous = parse(localStorage.getItem(key))
+
       write(
         key,
         typeof value === 'function'
           ? (value as (previous: T | undefined) => T | undefined)(
-              parse(localStorage.getItem(key)) ?? initial,
+              previous === undefined ? initial : previous,
             )
           : value,
       )
@@ -70,5 +74,5 @@ export function useLocalState<T>(key: string, initial?: T) {
     [key, initial],
   )
 
-  return [stored ?? initial, set]
+  return [stored === undefined ? initial : stored, set]
 }
