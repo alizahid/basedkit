@@ -41,7 +41,11 @@ export function Skeleton({
     return cloneElement(child, {
       ...shared,
       ...merge(
-        merge(stylex.props(styles.main), child.props.className),
+        merge(
+          stylex.props(styles.main),
+          child.props.className,
+          child.props.style,
+        ),
         className,
         style,
       ),
