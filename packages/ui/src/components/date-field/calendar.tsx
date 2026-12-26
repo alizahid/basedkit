@@ -48,15 +48,19 @@ export function Calendar({
   // set when an arrow key moved the day, so focus follows it after the render
   const moved = useRef<boolean>(false)
 
-  const { calendar, setViewing, viewing, viewNextMonth, viewPreviousMonth } =
-    useLilius({
-      viewing: selected.at(0),
-      weekStartsOn: (weekStart ?? firstDay(locale)) as Day,
-    })
-
   const now = new Date()
 
-  const [focus, setFocus] = useState(() => selected.at(0) ?? new Date())
+  // starts on the picked day or today, or the nearest to it that can be picked
+  const [focus, setFocus] = useState(() =>
+    nearest(selected.at(0) ?? now, min, max),
+  )
+
+  // `viewing` is only where it starts
+  const { calendar, setViewing, viewing, viewNextMonth, viewPreviousMonth } =
+    useLilius({
+      viewing: focus,
+      weekStartsOn: (weekStart ?? firstDay(locale)) as Day,
+    })
 
   useEffect(() => {
     if (!moved.current) {
@@ -76,10 +80,15 @@ export function Calendar({
   const days = weeks.flat()
 
   // the day arrow keys last landed on, or the first of the month once the
-  // month buttons have moved away from it
-  const tabbable = days.some((day) => same(day, focus))
-    ? focus
-    : new Date(viewing.getFullYear(), viewing.getMonth(), 1)
+  // month buttons have moved away from it. a disabled day can't take focus, so
+  // it is the nearest that can be picked
+  const tabbable = nearest(
+    days.some((day) => same(day, focus))
+      ? focus
+      : new Date(viewing.getFullYear(), viewing.getMonth(), 1),
+    min,
+    max,
+  )
 
   const [start, end] = mode === 'range' ? selected : []
 
@@ -238,11 +247,17 @@ export function key(date: Date) {
   ].join('-')
 }
 
+// the day itself, or the end of the range it falls outside of
+function nearest(date: Date, min?: Date, max?: Date) {
+  if (min && key(date) < key(min)) {
+    return min
+  }
+
+  return max && key(date) > key(max) ? max : date
+}
+
 function outside(date: Date, min?: Date, max?: Date) {
-  return (
-    (min !== undefined && key(date) < key(min)) ||
-    (max !== undefined && key(date) > key(max))
-  )
+  return nearest(date, min, max) !== date
 }
 
 // where a day sits in the range being shown, for the band behind it
