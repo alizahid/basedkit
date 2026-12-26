@@ -161,6 +161,13 @@
   --segmented-control-indicator: white;
 }
 
+/* native controls and scrollbars follow the theme. dark is set with the dark
+   tokens below */
+.light,
+.light-theme {
+  color-scheme: light;
+}
+
 /* set on the root, where the radii above are worked out, so popups portaled
    out of the provider follow too. so it is one radius per page, not per
    provider */
@@ -1336,6 +1343,7 @@
   --sage-surface: #1e201f80;
   --olive-surface: #1f201e80;
   --sand-surface: #21212080;
+  color-scheme: dark;
   @supports (color: color(display-p3 1 1 1)) {
     @media (color-gamut: p3) {
       --tomato-surface: color(display-p3 0.1569 0.0941 0.0784 / 0.5);
