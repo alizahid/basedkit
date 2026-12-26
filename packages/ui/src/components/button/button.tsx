@@ -47,9 +47,12 @@ export function ButtonBase({
 }) {
   return (
     <Component
+      aria-busy={loading || undefined}
       data-accent={color}
       data-smart-icon=""
       disabled={loading || disabled}
+      // or it would drop the focus when it starts to load
+      focusableWhenDisabled={loading}
       {...props}
       {...merge(
         stylex.props(
@@ -69,6 +72,10 @@ export function ButtonBase({
       <Spinner loading={Boolean(loading)} size={size}>
         {children}
       </Spinner>
+
+      {/* the spinner hides them from screen readers too, and they are the
+          button's name */}
+      {loading ? <span {...stylex.props(styles.name)}>{children}</span> : null}
     </Component>
   )
 }
@@ -191,6 +198,15 @@ const styles = stylex.create({
     textAlign: 'center',
     userSelect: 'none',
     verticalAlign: 'top',
+  },
+  // there for screen readers only
+  name: {
+    clipPath: 'inset(50%)',
+    height: 1,
+    overflow: 'hidden',
+    position: 'absolute',
+    whiteSpace: 'nowrap',
+    width: 1,
   },
 })
 
